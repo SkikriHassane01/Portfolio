@@ -13,8 +13,9 @@ export interface PreloadResult {
 
 const DARK_COUNT  = 77;
 const LIGHT_COUNT = 64;
-const DARK_PATH   = '/Frames/Dark/scene';
-const LIGHT_PATH  = '/Frames/White/scene';
+const BASE_URL    = import.meta.env.BASE_URL;
+const DARK_PATH   = `${BASE_URL}Frames/Dark/scene`;
+const LIGHT_PATH  = `${BASE_URL}Frames/White/scene`;
 
 /** Zero-pad a number to 5 digits: 1 → "00001" */
 const pad = (n: number): string => String(n).padStart(5, '0');

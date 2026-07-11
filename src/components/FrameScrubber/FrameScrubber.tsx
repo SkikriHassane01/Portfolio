@@ -247,7 +247,7 @@ export const FrameScrubber: React.FC<FrameScrubberProps> = ({ theme, frames }) =
   useEffect(() => {
     if (!showCVPreview) return;
 
-    const handleWindowWheel = (e: WheelEvent) => {
+    const handleWindowWheel = (e: Event) => {
       if (modalRef.current && modalRef.current.contains(e.target as Node)) {
         // Stop the scroll event from reaching Lenis, but allow normal scrolling inside the modal
         e.stopPropagation();
@@ -322,7 +322,7 @@ export const FrameScrubber: React.FC<FrameScrubberProps> = ({ theme, frames }) =
               Get in touch <span className="btn-arrow">→</span>
             </a>
             <a
-              href="/Skikri_Hassane_CV.pdf"
+              href={`${import.meta.env.BASE_URL}Skikri_Hassane_CV.pdf`}
               download
               className="btn btn-secondary"
               onMouseEnter={handleButtonMouseEnter}
@@ -351,7 +351,7 @@ export const FrameScrubber: React.FC<FrameScrubberProps> = ({ theme, frames }) =
               </div>
               <div className="cv-preview-body">
                 <iframe
-                  src="/Skikri_Hassane_CV.pdf#toolbar=0&navpanes=0&scrollbar=1"
+                  src={`${import.meta.env.BASE_URL}Skikri_Hassane_CV.pdf#toolbar=0&navpanes=0&scrollbar=1`}
                   title="Hassane Skikri CV Preview"
                   className="cv-iframe"
                 />
