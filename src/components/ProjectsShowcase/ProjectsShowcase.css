@@ -1,0 +1,276 @@
+/* ─── Projects Section Layout ─────────────────────────────── */
+.projects-section {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.projects-header {
+  margin-bottom: 60px;
+  padding-left: 5vw;
+}
+
+.projects-tagline-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.projects-num-tag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--clr-accent);
+  letter-spacing: 0.1em;
+}
+
+.projects-tagline-line {
+  width: 32px;
+  height: 1px;
+  background: var(--clr-border);
+}
+
+.projects-tagline-text {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: var(--clr-accent);
+  text-transform: uppercase;
+}
+
+.projects-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  color: var(--clr-text);
+  margin-bottom: 12px;
+  line-height: 1.1;
+}
+
+.projects-underline {
+  width: 40px;
+  height: 3px;
+  background: var(--clr-accent);
+  border-radius: var(--radius-full);
+}
+
+/* ─── Horizontal Viewport & Track ────────────────────────── */
+.projects-viewport {
+  width: 100%;
+  overflow: visible;
+  padding-left: 5vw;
+}
+
+.projects-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 32px;
+  width: max-content;
+  padding-right: 80px; /* End gap spacer */
+}
+
+/* ─── Project Card Design (Clean Minimalist Cards) ──────── */
+.project-card {
+  width: 480px;
+  height: 440px;
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.4s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  border: var(--glass-border);
+  will-change: transform;
+}
+
+.project-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--clr-accent);
+  box-shadow: 0 12px 30px rgba(var(--clr-bg-rgb), 0.35);
+}
+
+/* Card Header elements */
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.project-number {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--clr-accent);
+  opacity: 0.15;
+  line-height: 0.8;
+}
+
+.company-badge {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--clr-accent);
+  color: var(--clr-bg);
+  border-radius: var(--radius-full);
+  padding: 5px 14px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+/* Card Content details */
+.project-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.5vw, 22px);
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1.25;
+}
+
+.project-desc {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--clr-text-dim);
+}
+
+/* Tech tag pills stack */
+.project-tech-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  margin-bottom: auto; /* Push footer actions to bottom */
+  transition: transform 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
+}
+
+.project-tech-stack .tech-tag {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  color: var(--clr-accent);
+  letter-spacing: 0.05em;
+  will-change: opacity, transform;
+}
+
+/* ─── Bottom Actions Buttons (Hidden by default, reveals on hover) ─── */
+.project-footer-action {
+  width: 100%;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: transform 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
+  margin-top: 20px;
+}
+
+/* On hover, slide up and fade in button */
+.project-card:hover .project-footer-action {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Move tags up slightly when button appears */
+.project-card:hover .project-tech-stack {
+  transform: translateY(-8px);
+}
+
+.project-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: transform 0.2s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Public Repo Link button */
+.project-btn.public {
+  background: transparent;
+  border: 1.5px solid var(--clr-accent);
+  color: var(--clr-accent);
+}
+
+.project-btn.public:hover {
+  background: var(--clr-accent);
+  color: var(--clr-bg);
+  transform: scale(1.02);
+}
+
+/* Private NDA Restricted button */
+.project-btn.private {
+  background: var(--clr-surface);
+  border: 1.5px solid var(--clr-border);
+  color: var(--clr-text-dim);
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* ─── Responsive Breakpoints ────────────────────────────── */
+@media (max-width: 768px) {
+  .projects-section {
+    padding: 80px 5vw;
+    min-height: auto;
+  }
+  .projects-header {
+    padding-left: 0;
+    margin-bottom: 40px;
+  }
+  .projects-viewport {
+    padding-left: 0;
+  }
+  .projects-track {
+    flex-direction: column;
+    width: 100%;
+    gap: 24px;
+    padding-right: 0;
+  }
+  .project-card {
+    width: 100%;
+    height: auto;
+    min-height: 380px;
+    padding: 32px 24px;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+  }
+  .project-footer-action {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    margin-top: 24px;
+  }
+  .project-card:hover .project-tech-stack {
+    transform: none;
+  }
+}

@@ -1,0 +1,151 @@
+/* ─── Certifications Section Layout ───────────────────────── */
+.certs-section {
+  padding: 100px 0;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+.certs-container {
+  width: 100%;
+}
+
+.certs-header {
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.certs-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  color: var(--clr-text);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.certs-underline {
+  width: 40px;
+  height: 3px;
+  background: var(--clr-accent);
+  border-radius: var(--radius-full);
+}
+
+/* ─── Dual Row Marquee Track ────────────────────────────── */
+.certs-marquee-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.certs-marquee-row {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  user-select: none;
+  mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 24px;
+}
+
+/* Keyframes for seamless looping translation */
+.certs-marquee-row.left .marquee-track {
+  animation: marquee-scroll-left 35s linear infinite;
+}
+
+.certs-marquee-row.right .marquee-track {
+  animation: marquee-scroll-right 30s linear infinite;
+}
+
+@keyframes marquee-scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 12px));
+  }
+}
+
+@keyframes marquee-scroll-right {
+  0% {
+    transform: translateX(calc(-50% - 12px));
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Pause marquee tracks on hover */
+.certs-marquee-row:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ─── Certification Badge Design ────────────────────────── */
+.cert-badge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  border-radius: var(--radius-lg);
+  min-width: 320px;
+  max-width: 380px;
+  transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+  border: var(--glass-border);
+  will-change: transform;
+}
+
+.cert-badge:hover {
+  transform: scale(1.04);
+  border-color: var(--clr-accent);
+}
+
+.cert-icon {
+  font-size: 28px;
+}
+
+.cert-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cert-title {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--clr-text);
+  line-height: 1.35;
+}
+
+.cert-issuer {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--clr-text-dim);
+}
+
+/* ─── Responsive Breakpoints ────────────────────────────── */
+@media (max-width: 768px) {
+  .certs-section {
+    padding: 80px 0;
+  }
+  .certs-marquee-row.left .marquee-track {
+    animation-duration: 25s;
+  }
+  .certs-marquee-row.right .marquee-track {
+    animation-duration: 22s;
+  }
+  .cert-badge {
+    min-width: 280px;
+    padding: 16px 20px;
+  }
+}

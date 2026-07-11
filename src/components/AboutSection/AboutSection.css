@@ -1,0 +1,185 @@
+/* ─── About Section Layout ───────────────────────────────── */
+.about-section {
+  padding: 120px 5vw;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-container {
+  width: 100%;
+}
+
+.about-header {
+  margin-bottom: 60px;
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  color: var(--clr-text);
+  margin-bottom: 12px;
+}
+
+.about-underline {
+  width: 40px;
+  height: 3px;
+  background: var(--clr-accent);
+  border-radius: var(--radius-full);
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(40px, 6vw, 100px);
+  align-items: start;
+}
+
+/* ─── Left Side: Bio & Education ────────────────────────── */
+.about-left {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.about-bio {
+  font-family: var(--font-serif);
+  font-size: clamp(16px, 1.8vw, 20px);
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--clr-text-dim);
+}
+
+.about-education {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.education-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--clr-text);
+}
+
+.education-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.education-item {
+  border-left: 2px solid var(--clr-border);
+  padding-left: 20px;
+  position: relative;
+}
+
+.education-item::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--clr-accent);
+  box-shadow: 0 0 8px var(--clr-accent);
+}
+
+.edu-period {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--clr-accent);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.edu-degree {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 4px;
+}
+
+.edu-inst {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--clr-text-dim);
+}
+
+/* ─── Right Side: Stat Cards ───────────────────────────── */
+.about-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  perspective: 1000px;
+}
+
+.stat-card {
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-left: 3px solid var(--clr-accent) !important;
+  transition: transform 0.4s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  will-change: transform;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 900;
+  color: var(--clr-accent);
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--clr-text-dim);
+}
+
+/* ─── Responsive Breakpoints ────────────────────────────── */
+@media (max-width: 1024px) {
+  .about-content {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 80px 5vw;
+  }
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .about-right {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .stat-card {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 150px;
+    padding: 20px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-right {
+    flex-direction: column;
+  }
+  .stat-card {
+    flex: 1 1 100%;
+  }
+}

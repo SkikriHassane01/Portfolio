@@ -1,0 +1,243 @@
+/* ─── Skills Section Layout ──────────────────────────────── */
+.skills-section {
+  padding: 120px 5vw;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.skills-container {
+  width: 100%;
+}
+
+/* ─── Section Header (Premium Editorial Style) ──────────── */
+.skills-header {
+  margin-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 800px;
+}
+
+.skills-tagline-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.skills-num-tag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--clr-accent);
+  letter-spacing: 0.1em;
+}
+
+.skills-tagline-line {
+  width: 32px;
+  height: 1px;
+  background: var(--clr-border);
+}
+
+.skills-tagline-text {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: var(--clr-accent);
+  text-transform: uppercase;
+}
+
+.skills-main-title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--clr-text);
+  margin-bottom: 24px;
+}
+
+.title-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--clr-accent);
+}
+
+.skills-subtitle {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--clr-text-dim);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ─── Cards Grid ────────────────────────────────────────── */
+.skills-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  width: 100%;
+}
+
+/* ─── Individual Skill Card ─────────────────────────────── */
+.skill-card {
+  border-radius: var(--radius-lg);
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  border: var(--glass-border);
+  transition: transform 0.4s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  will-change: transform;
+  min-height: 300px;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--clr-accent);
+  box-shadow: 0 16px 48px rgba(197, 168, 128, 0.15), 
+              inset 0 0 24px rgba(197, 168, 128, 0.06);
+}
+
+/* Card Header elements */
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  z-index: 2;
+}
+
+.card-index {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--clr-accent);
+  letter-spacing: 0.05em;
+}
+
+.card-stars {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--clr-text-dim);
+}
+
+/* Card Title */
+.card-title-text {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.5vw, 24px);
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 24px;
+  line-height: 1.2;
+  z-index: 2;
+}
+
+/* Card Tech tags pills */
+.card-tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto; /* Push tags to bottom */
+  z-index: 2;
+}
+
+.tech-pill-tag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  padding: 5px 12px;
+  color: var(--clr-text);
+  letter-spacing: 0.03em;
+  transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+}
+
+.skill-card:hover .tech-pill-tag {
+  background: rgba(var(--clr-bg-rgb), 0.65);
+  border-color: rgba(197, 168, 128, 0.25);
+}
+
+.tech-pill-tag:hover {
+  transform: translateY(-2px);
+  border-color: var(--clr-accent) !important;
+  color: var(--clr-accent);
+}
+
+/* ─── Constellation SVG & Drawing Hover Effect ──────────── */
+.constellation-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Constellation Line Draw */
+.constellation-line {
+  stroke: var(--clr-accent);
+  stroke-width: 1.2;
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  opacity: 0;
+  transition: stroke-dashoffset 4.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s var(--ease-out);
+}
+
+.skill-card:hover .constellation-line {
+  stroke-dashoffset: 0;
+  opacity: 0.45;
+}
+
+/* Constellation Glowing dots */
+.constellation-dot {
+  fill: var(--clr-text);
+  r: 3.5;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out), r 0.4s var(--ease-out), fill 0.4s var(--ease-out);
+}
+
+.skill-card:hover .constellation-dot {
+  opacity: 1;
+  r: 4.5;
+  fill: var(--clr-accent);
+  filter: drop-shadow(0 0 4px var(--clr-accent));
+}
+
+/* ─── Responsive Breakpoints ────────────────────────────── */
+@media (max-width: 1024px) {
+  .skills-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .skills-section {
+    padding: 80px 5vw;
+  }
+  .skills-header {
+    margin-bottom: 48px;
+  }
+  .skills-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .skill-card {
+    min-height: auto;
+    padding: 32px 24px;
+  }
+}
