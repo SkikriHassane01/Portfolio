@@ -1,0 +1,147 @@
+/* =========================================================
+   SKIKRI PORTFOLIO — GLOBAL DESIGN SYSTEM
+   Antigravity Design · scroll-experience · ui-ux-designer
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;900&family=Outfit:wght@100;200;300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+/* ─── Design Tokens ──────────────────────────────────────── */
+:root {
+  /* Palette — Dark (default) */
+  --clr-bg:          #040406; /* Obsidian Void */
+  --clr-bg-rgb:      4, 4, 6;
+  --clr-bg-mid:      #0D0D14;
+  --clr-surface:     rgba(255,255,255,0.04);
+  --clr-border:      rgba(245, 245, 240, 0.10);
+  --clr-accent:      #C5A880; /* Burnished Gold-Bronze */
+  --clr-accent-2:    #8B5CF6;
+  --clr-accent-3:    #A78BFA;
+  --clr-white:       #FFFFFF;
+  --clr-text:        #F5F5F0; /* Linen White */
+  --clr-text-dim:    #D9D9D3; /* Warm Linen-Grey */
+  --clr-particle:    rgba(197, 168, 128, 0.45);
+
+  /* Countdown colour sequence */
+  --clr-count-3:     #C5A880;
+  --clr-count-2:     #8B5CF6;
+  --clr-count-1:     #E2E8F0;
+
+  /* Typography */
+  --font-sans:       'Inter', system-ui, -apple-system, sans-serif;
+  --font-display:    'Outfit', sans-serif;
+  --font-serif:      'Lora', Georgia, serif;
+
+  /* Spacing */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   32px;
+  --space-xl:   64px;
+
+  /* Radius */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  24px;
+  --radius-full:9999px;
+
+  /* Motion */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:    cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast:    0.15s;
+  --duration-base:    0.35s;
+  --duration-slow:    0.65s;
+  --duration-xslow:   1.0s;
+
+  /* Glass */
+  --glass-blur:    blur(16px);
+  --glass-border:  1px solid rgba(255,255,255,0.10);
+  --glass-bg:      rgba(255,255,255,0.06);
+}
+
+/* Light theme overrides */
+[data-theme='light'] {
+  --clr-bg:          #FBFBFA; /* Warm Alabaster */
+  --clr-bg-rgb:      251, 251, 250;
+  --clr-bg-mid:      #EEF2FF;
+  --clr-surface:     rgba(0,0,0,0.04);
+  --clr-border:      rgba(30, 27, 24, 0.12);
+  --clr-accent:      #8C7355; /* Linen Camel */
+  --clr-accent-2:    #7C3AED;
+  --clr-accent-3:    #6D28D9;
+  --clr-white:       #1E1B18;
+  --clr-text:        #1E1B18; /* Dark Espresso */
+  --clr-text-dim:    #4A4540; /* Warm Charcoal */
+  --clr-particle:    rgba(140, 115, 85, 0.4);
+  --glass-bg:        rgba(255,255,255,0.55);
+  --glass-border:    1px solid rgba(140, 115, 85, 0.12);
+}
+
+/* ─── Reset & Base ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--clr-bg);
+  transition: background var(--duration-slow) var(--ease-out);
+}
+
+/* ─── GPU Acceleration Utilities ────────────────────────── */
+.gpu {
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* ─── Glassmorphism utility ──────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+}
+
+/* ─── Accessibility — Reduced Motion ─────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ─── Lenis Smooth Scrolling Styles ─────────────────────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
