@@ -25,11 +25,6 @@ gsap.registerPlugin(ScrollTrigger);
  * idea survives as size and opacity, without the pin.
  */
 
-/** Spacing between roles along the Z axis, in px of the perspective space. */
-const DEPTH_STEP = 620;
-/** How close to the camera a role sits at the moment it is in focus. */
-const NEAR_PLANE = 340;
-
 export const ExperienceTimeline: React.FC = () => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [isCompact, setIsCompact] = useState(false);
@@ -44,16 +39,16 @@ export const ExperienceTimeline: React.FC = () => {
 
   const flat = isCompact || prefersReducedMotion;
 
-  // Travel far enough to bring every role from distance to past-camera.
+  // Travel far enough to bring every role through focus sequentially.
   const { ref, progressRef } = useSectionProgress<HTMLElement>({
-    distance: EXPERIENCES.length * 0.85,
+    distance: EXPERIENCES.length,
     enabled: !flat,
   });
 
   const cardsRef = useRef<(HTMLElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  // ── Depth track ────────────────────────────────────────────
+  // ── Sequential card reveal ──────────────────────────────────
   useEffect(() => {
     if (flat) return;
 
@@ -61,51 +56,70 @@ export const ExperienceTimeline: React.FC = () => {
     let lastActive = -1;
 
     const render = () => {
-      // Camera position, measured in role-units along Z.
-      const camera = progressRef.current * (EXPERIENCES.length - 1 + 0.6);
+      const N = EXPERIENCES.length;
+      // Map scroll progress (0..1) to segment index across cards
+      const segment = progressRef.current * N;
+      const idx = Math.min(N - 1, Math.floor(segment));
+      const t = segment - idx; // 0..1 position within this card's slot
 
-      let nearest = 0;
-      let nearestDist = Infinity;
+      // Transition window at the end of each card's slot (final 30%)
+      const TRANSITION = 0.3;
+      const MAX_BLUR = 12; // px
 
       cardsRef.current.forEach((card, i) => {
         if (!card) return;
 
-        // Distance from camera in role units; positive means still ahead.
-        const units = i - camera;
-        const z = -units * DEPTH_STEP + NEAR_PLANE;
+        let opacity = 0;
+        let blur = 0;
+        let scale = 1;
+        let translateY = 0;
 
-        // Past the camera, or too distant to read — skip the paint.
-        if (units < -0.9 || units > 3.6) {
+        if (i === idx) {
+          // Active card
+          if (t < 1 - TRANSITION || idx === N - 1) {
+            // Dwell phase (or final card): fully sharp & focused
+            opacity = 1;
+            blur = 0;
+            scale = 1;
+            translateY = 0;
+          } else {
+            // Out-transition phase: fading/blurring out as next card approaches
+            const p = (t - (1 - TRANSITION)) / TRANSITION; // 0..1
+            opacity = 1 - p;
+            blur = p * MAX_BLUR;
+            scale = 1 - p * 0.05;
+            translateY = -p * 20;
+          }
+        } else if (i === idx + 1 && t >= 1 - TRANSITION) {
+          // Next card fading/blurring in during transition phase
+          const p = (t - (1 - TRANSITION)) / TRANSITION; // 0..1
+          opacity = p;
+          blur = (1 - p) * MAX_BLUR;
+          scale = 0.95 + p * 0.05;
+          translateY = 20 * (1 - p);
+        } else {
+          // Inactive cards: strictly hidden
+          opacity = 0;
+        }
+
+        if (opacity <= 0.001) {
           card.style.opacity = '0';
           card.style.visibility = 'hidden';
+          card.style.pointerEvents = 'none';
           return;
         }
+
         card.style.visibility = 'visible';
-
-        // Fade up from the distance, and out as it passes.
-        const far = gsap.utils.clamp(0, 1, 1 - Math.max(0, units - 2.2) / 1.4);
-        const near = gsap.utils.clamp(0, 1, 1 + units / 0.85);
-        const opacity = far * near;
-
-        // Focus falls off with distance in both directions — a lens, not fog.
-        const blur = Math.min(9, Math.abs(units) * 2.6);
-
-        card.style.transform = `translate(-50%, -50%) translateZ(${z.toFixed(1)}px)`;
+        card.style.pointerEvents = 'auto';
         card.style.opacity = opacity.toFixed(3);
-        card.style.filter = `blur(${blur.toFixed(2)}px)`;
-        // Nearer roles paint over further ones.
-        card.style.zIndex = String(100 - Math.round(Math.abs(units) * 10));
-
-        const d = Math.abs(units);
-        if (d < nearestDist) {
-          nearestDist = d;
-          nearest = i;
-        }
+        card.style.filter = blur > 0.1 ? `blur(${blur.toFixed(1)}px)` : 'none';
+        card.style.transform = `translate(-50%, -50%) translateY(${translateY.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        card.style.zIndex = String(i === idx ? 10 : 20);
       });
 
-      if (nearest !== lastActive) {
-        lastActive = nearest;
-        setActiveIndex(nearest);
+      if (idx !== lastActive) {
+        lastActive = idx;
+        setActiveIndex(idx);
       }
 
       raf = requestAnimationFrame(render);
@@ -181,6 +195,8 @@ export const ExperienceTimeline: React.FC = () => {
 
               <h3 className="depth-card-company">{exp.company}</h3>
               <p className="depth-card-role">{exp.role}</p>
+
+              <div className="peek-card-divider" />
 
               <ul className="depth-card-bullets">
                 {exp.bullets.map((b, bi) => (
