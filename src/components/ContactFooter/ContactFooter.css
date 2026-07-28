@@ -90,9 +90,9 @@
 
 .contact-heading {
   font-family: var(--font-display);
-  font-size: clamp(40px, 5.5vw, 68px);
+  font-size: clamp(28px, 6.5vw, 68px);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 0.98;
   letter-spacing: -0.04em;
   color: var(--clr-text);
   margin-bottom: 24px;
@@ -501,6 +501,37 @@
   }
   .footer-giant-name {
     margin: 40px 0 24px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-section {
+    padding: 60px 4vw 24px 4vw;
+  }
+  .contact-envelope {
+    padding: 24px 16px;
+    border-radius: 16px;
+    margin-bottom: 32px;
+  }
+  .envelope-top-bar {
+    margin-bottom: 24px;
+  }
+  .contact-intro {
+    margin-bottom: 24px;
+  }
+  .contact-panel {
+    padding: 20px 14px;
+    border-radius: 16px;
+  }
+  .btn-send-message,
+  .btn-copy-email {
+    min-height: 46px;
+  }
+  .form-field input,
+  .form-field textarea,
+  .form-input,
+  .form-textarea {
+    font-size: 14px; /* Prevents iOS auto-zoom on form focus */
   }
 }
 
