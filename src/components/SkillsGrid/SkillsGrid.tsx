@@ -3,41 +3,104 @@ import { SKILLS, EXPERIENCES } from '../../data/portfolio-data';
 import { computeSkillUsage } from '../../hooks/useSkillUsage';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useReveal } from '../../hooks/useReveal';
+import { WaveVisualizerCanvas } from './WaveVisualizerCanvas';
 import './SkillsGrid.css';
-
-const DEFAULT_FLIPPED = 'genai';
 
 const usage = computeSkillUsage(SKILLS, EXPERIENCES);
 const usageMap = new Map(usage.map((u) => [`${u.categoryId}:${u.skill}`, u]));
 
 export const SkillsGrid: React.FC = () => {
-  const [flippedId, setFlippedId] = useState<string | null>(DEFAULT_FLIPPED);
-  const [isTouch, setIsTouch] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeftState, setScrollLeftState] = useState(0);
+
   const prefersReducedMotion = usePrefersReducedMotion();
   const titleRef = useReveal<HTMLHeadingElement>();
-  const gridRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const autoPlayTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
+  const activeCategory = SKILLS[activeIndex];
+
+  // Auto-play 5-second interval
   useEffect(() => {
-    const mq = window.matchMedia('(pointer: coarse)');
-    setIsTouch(mq.matches);
-    const update = (e: MediaQueryListEvent) => setIsTouch(e.matches);
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
+    if (prefersReducedMotion || isPaused || isDragging) return;
 
-  const handleEnter = useCallback((id: string) => setFlippedId(id), []);
+    autoPlayTimerRef.current = setInterval(() => {
+      setActiveIndex((prevIndex) => (prevIndex + 1) % SKILLS.length);
+    }, 5000);
 
-  const handleGridLeave = useCallback(() => setFlippedId(DEFAULT_FLIPPED), []);
+    return () => {
+      if (autoPlayTimerRef.current) {
+        clearInterval(autoPlayTimerRef.current);
+      }
+    };
+  }, [isPaused, isDragging, prefersReducedMotion]);
 
-  const handleClick = useCallback(
-    (id: string) => setFlippedId((prev) => (prev === id ? null : id)),
-    [],
-  );
+  // Scroll active card into view smoothly
+  useEffect(() => {
+    if (!trackRef.current) return;
+    const cardEl = trackRef.current.children[activeIndex] as HTMLElement;
+    if (cardEl) {
+      const track = trackRef.current;
+      const cardOffsetLeft = cardEl.offsetLeft;
+      const cardWidth = cardEl.clientWidth;
+      const trackWidth = track.clientWidth;
+      const targetScroll = cardOffsetLeft - trackWidth / 2 + cardWidth / 2;
 
-  const handleGridBlur = useCallback((e: React.FocusEvent<HTMLDivElement>) => {
-    if (!gridRef.current?.contains(e.relatedTarget as Node)) {
-      setFlippedId(DEFAULT_FLIPPED);
+      track.scrollTo({
+        left: targetScroll,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
     }
+  }, [activeIndex, prefersReducedMotion]);
+
+  // Drag controls
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!trackRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX - trackRef.current.offsetLeft);
+    setScrollLeftState(trackRef.current.scrollLeft);
+  };
+
+  const handleMouseLeave = () => {
+    setIsDragging(false);
+    setIsPaused(false);
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging || !trackRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - trackRef.current.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    trackRef.current.scrollLeft = scrollLeftState - walk;
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (!trackRef.current) return;
+    setIsDragging(true);
+    setStartX(e.touches[0].pageX - trackRef.current.offsetLeft);
+    setScrollLeftState(trackRef.current.scrollLeft);
+  };
+
+  const handleTouchEnd = () => {
+    setIsDragging(false);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDragging || !trackRef.current) return;
+    const x = e.touches[0].pageX - trackRef.current.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    trackRef.current.scrollLeft = scrollLeftState - walk;
+  };
+
+  const handleSelectCard = useCallback((index: number) => {
+    setActiveIndex(index);
   }, []);
 
   return (
@@ -47,85 +110,140 @@ export const SkillsGrid: React.FC = () => {
           CHART II · TECHNICAL TOOLKIT · {SKILLS.length} DOMAINS
         </p>
         <h2 ref={titleRef} className="skills-grid-title reveal-mask">
-          The stack, <em>explored</em>.
+          The stack, <em>visualized</em>.
         </h2>
         <p className="skills-grid-note">
-          Hover any domain to reveal the tools inside.
+          Explore technical domains, tool usage metrics, and live signal waves.
         </p>
       </header>
 
+      {/* Main Showcase Stage with Animated Wave Canvas */}
       <div
-        ref={gridRef}
-        className="skills-grid"
-        onMouseLeave={isTouch ? undefined : handleGridLeave}
-        onBlur={handleGridBlur}
+        className="schema-showcase-stage"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
       >
-        {SKILLS.map((cat) => {
-          const isFlipped = flippedId === cat.id;
+        <WaveVisualizerCanvas className="schema-stage-canvas" />
+
+        <div className="schema-stage-overlay">
+          <div className="schema-stage-header">
+            <div className="schema-stage-badge">
+              <span className="schema-stage-icon">{activeCategory.icon}</span>
+              <span className="schema-stage-domain">{activeCategory.name}</span>
+            </div>
+            <div className="schema-stage-status">
+              <span className="live-signal-pulse"></span>
+              <span className="live-signal-label">WAVE HARMONICS</span>
+            </div>
+          </div>
+
+          <div className="schema-stage-body">
+            <div className="schema-stage-chips">
+              {activeCategory.items.map((skill) => {
+                const u = usageMap.get(`${activeCategory.id}:${skill}`);
+                const used = Boolean(u && u.usageCount > 0);
+                return (
+                  <span
+                    key={skill}
+                    className={`schema-chip${used ? ' schema-chip-used' : ''}`}
+                    title={used ? `Used at: ${u!.usedIn.join(', ')}` : undefined}
+                  >
+                    {skill}
+                    {used && <span className="schema-chip-indicator" />}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="schema-stage-footer">
+            <span className="schema-meta-count">
+              {String(activeCategory.items.length).padStart(2, '0')} ACTIVE TOOLS
+            </span>
+            <div className="schema-carousel-nav">
+              {SKILLS.map((cat, idx) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  className={`carousel-dot${idx === activeIndex ? ' is-active' : ''}`}
+                  onClick={() => handleSelectCard(idx)}
+                  aria-label={`Go to ${cat.name}`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Horizontal Scrollable Carousel Cards Track */}
+      <div
+        ref={trackRef}
+        className={`skills-carousel-track${isDragging ? ' is-dragging' : ''}`}
+        onMouseDown={handleMouseDown}
+        onMouseLeave={handleMouseLeave}
+        onMouseUp={handleMouseUp}
+        onMouseMove={handleMouseMove}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onTouchMove={handleTouchMove}
+        onMouseEnter={() => setIsPaused(true)}
+      >
+        {SKILLS.map((cat, index) => {
+          const isActive = index === activeIndex;
           const count = cat.items.length;
 
           return (
             <article
               key={cat.id}
               className={[
-                'skill-card',
+                'schema-card-item',
                 `domain-${cat.id}`,
-                isFlipped ? 'is-flipped' : '',
+                isActive ? 'is-active' : '',
                 prefersReducedMotion ? 'reduced-motion' : '',
               ]
                 .filter(Boolean)
                 .join(' ')}
               role="button"
               tabIndex={0}
-              aria-expanded={isFlipped}
+              aria-selected={isActive}
               aria-label={`${cat.name} — ${count} skills`}
-              onMouseEnter={isTouch ? undefined : () => handleEnter(cat.id)}
-              onClick={isTouch ? () => handleClick(cat.id) : undefined}
-              onFocus={() => handleEnter(cat.id)}
+              onClick={() => handleSelectCard(index)}
+              onFocus={() => {
+                setIsPaused(true);
+                handleSelectCard(index);
+              }}
+              onBlur={() => setIsPaused(false)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  handleClick(cat.id);
+                  handleSelectCard(index);
                 }
               }}
             >
-              <div className="skill-card-inner">
-                {/* ── Front face ─────────────────────────── */}
-                <div className="skill-card-face skill-card-front">
-                  <div className="skill-card-icon-ring">
-                    <span className="skill-card-emoji" role="img" aria-hidden="true">
+              <div className="schema-card-inner">
+                <div className="schema-card-glow" />
+                <div className="schema-card-top">
+                  <div className="schema-card-icon-ring">
+                    <span className="schema-card-emoji" role="img" aria-hidden="true">
                       {cat.icon}
                     </span>
                   </div>
-                  <span className="skill-card-name">{cat.name}</span>
-                  <span className="skill-card-count">
+                  <span className="schema-card-count">
                     {String(count).padStart(2, '0')} SKILLS
                   </span>
                 </div>
-
-                {/* ── Back face ──────────────────────────── */}
-                <div className="skill-card-face skill-card-back">
-                  <div className="skill-card-back-header">
-                    <span className="skill-card-back-icon" role="img" aria-hidden="true">
-                      {cat.icon}
+                <h3 className="schema-card-title">{cat.name}</h3>
+                <div className="schema-card-chips-preview">
+                  {cat.items.slice(0, 3).map((skill) => (
+                    <span key={skill} className="schema-mini-pill">
+                      {skill}
                     </span>
-                    <span className="skill-card-back-name chart-label">{cat.name}</span>
-                  </div>
-                  <div className="skill-card-chips">
-                    {cat.items.map((skill) => {
-                      const u = usageMap.get(`${cat.id}:${skill}`);
-                      const used = Boolean(u && u.usageCount > 0);
-                      return (
-                        <span
-                          key={skill}
-                          className={`skill-chip${used ? ' skill-chip-used' : ''}`}
-                          title={used ? `Used at: ${u!.usedIn.join(', ')}` : undefined}
-                        >
-                          {skill}
-                        </span>
-                      );
-                    })}
-                  </div>
+                  ))}
+                  {cat.items.length > 3 && (
+                    <span className="schema-mini-pill schema-mini-more">
+                      +{cat.items.length - 3}
+                    </span>
+                  )}
                 </div>
               </div>
             </article>

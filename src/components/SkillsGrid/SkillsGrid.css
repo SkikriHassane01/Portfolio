@@ -1,26 +1,6 @@
-/* ─── Skills — 3D Flip Card Grid ─────────────────────────────
-   8 category cards in a responsive grid. Front: icon ring +
-   name + count. Back: skill chips. One card open at a time.  */
+/* ─── Skills — Wave Visualizer & Carousel Showcase ─────────── */
 
-/* ─── Section ────────────────────────────────────────────── */
-@keyframes schemaFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.wave-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
+/* ─── Section Layout ─────────────────────────────────────── */
 .skills-grid-section {
   position: relative;
   width: 100%;
@@ -28,7 +8,7 @@
   padding: 12vh 6vw 10vh;
   display: flex;
   flex-direction: column;
-  gap: 4vh;
+  gap: 3.5vh;
 }
 
 /* ─── Header ─────────────────────────────────────────────── */
@@ -63,321 +43,349 @@
   max-width: 46ch;
 }
 
-/* ─── Grid ───────────────────────────────────────────────── */
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  align-items: stretch;
-}
-
-@media (max-width: 1023px) {
-  .skills-grid {
-    grid-template-columns: repeat(3, 1fr);
+/* ─── Floating Canvas Keyframes ──────────────────────────── */
+@keyframes schemaFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
   }
 }
 
-@media (max-width: 767px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-}
-
-@media (max-width: 479px) {
-  .skills-grid-section {
-    padding: 60px 5vw;
-  }
-
-  .skills-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .skill-card {
-    min-height: 220px;
-  }
-}
-
-/* ─── Card (perspective host) ───────────────────────────── */
-.skill-card {
-  min-height: 240px;
-  perspective: 1000px;
-  cursor: pointer;
-  display: block;
-  width: 100%;
-  border: none;
-  background: none;
-  padding: 0;
-  text-align: left;
-  outline: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-@media (max-width: 1023px) {
-  .skill-card { min-height: 250px; }
-}
-
-@media (max-width: 639px) {
-  .skill-card { min-height: 260px; }
-}
-
-.skill-card:focus-visible {
-  outline: 2px solid var(--clr-accent);
-  outline-offset: 3px;
-  border-radius: var(--radius-lg);
-}
-
-/* ─── Inner (the rotating layer) ───────────────────────── */
-.skill-card-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: inherit;
-  transform-style: preserve-3d;
-  transition: transform 0.55s var(--ease-out);
-  border-radius: var(--radius-lg);
-}
-
-.skill-card.is-flipped .skill-card-inner {
-  transform: rotateY(180deg);
-}
-
-/* Lift on hover (non-flipped only) */
-.skill-card:not(.is-flipped):hover .skill-card-inner {
-  transform: translateY(-6px);
-}
-
-/* ─── Both faces ────────────────────────────────────────── */
-.skill-card-face {
+.wave-canvas {
   position: absolute;
   inset: 0;
-  border-radius: var(--radius-lg);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
 }
 
-/* ─── Front face ────────────────────────────────────────── */
-.skill-card-front {
+/* ─── Main Stage (21SDDOTEV / Schema Visualizer Card) ───── */
+.schema-showcase-stage {
+  position: relative;
+  width: 100%;
+  min-height: 320px;
+  border-radius: var(--radius-xl, 24px);
+  overflow: hidden;
+  background: rgba(10, 8, 16, 0.7);
+  backdrop-filter: var(--glass-blur, blur(16px));
+  -webkit-backdrop-filter: var(--glass-blur, blur(16px));
+  border: 1px solid rgba(197, 168, 128, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+  animation: schemaFloat 6s ease-in-out infinite;
+}
+
+[data-theme='light'] .schema-showcase-stage {
+  background: rgba(248, 246, 242, 0.85);
+  border-color: rgba(140, 115, 85, 0.25);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+}
+
+.schema-stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.85;
+}
+
+.schema-stage-overlay {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.schema-stage-header {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 32px 20px;
+  justify-content: space-between;
+}
+
+.schema-stage-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.schema-stage-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.schema-stage-domain {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  letter-spacing: -0.01em;
+}
+
+.schema-stage-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(197, 168, 128, 0.1);
+  padding: 6px 14px;
+  border-radius: var(--radius-full, 9999px);
+  border: 1px solid rgba(197, 168, 128, 0.25);
+}
+
+.live-signal-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  animation: availPulse 2s ease-in-out infinite;
+}
+
+.live-signal-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--clr-text-dim);
+}
+
+.schema-stage-body {
+  margin: 16px 0;
+}
+
+.schema-stage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.schema-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+  color: var(--clr-text);
+  background: rgba(15, 12, 24, 0.65);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full, 9999px);
+  backdrop-filter: blur(4px);
+  transition: all 0.25s ease;
+}
+
+[data-theme='light'] .schema-chip {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.schema-chip-used {
+  border-color: rgba(197, 168, 128, 0.5);
+  box-shadow: 0 0 14px rgba(197, 168, 128, 0.15);
+}
+
+.schema-chip-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clr-accent);
+}
+
+.schema-stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--clr-border);
+}
+
+.schema-meta-count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: var(--tracking-mono);
+  color: var(--clr-text-dim);
+}
+
+.schema-carousel-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(197, 168, 128, 0.3);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot.is-active {
+  width: 28px;
+  border-radius: 6px;
+  background: var(--clr-accent);
+  box-shadow: 0 0 12px var(--clr-accent);
+}
+
+/* ─── Carousel Track & Cards ─────────────────────────────── */
+.skills-carousel-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 12px 4px 24px;
+  scroll-behavior: smooth;
+  cursor: grab;
+  user-select: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.skills-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.skills-carousel-track.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+
+.schema-card-item {
+  flex: 0 0 260px;
+  min-height: 180px;
+  border-radius: var(--radius-lg, 16px);
+  position: relative;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--clr-border);
-  border-top: 2px solid rgba(197, 168, 128, 0.35);
-  transition:
-    border-color 0.3s var(--ease-out),
-    box-shadow 0.3s var(--ease-out);
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.35s var(--ease-out);
+  outline: none;
 }
 
-[data-theme='light'] .skill-card-front {
-  border-top-color: rgba(140, 115, 85, 0.35);
+.schema-card-item.is-active {
+  border-color: var(--clr-accent);
+  background: rgba(197, 168, 128, 0.08);
+  box-shadow: 0 12px 32px rgba(197, 168, 128, 0.18);
+  transform: translateY(-4px);
 }
 
-.skill-card:not(.is-flipped):hover .skill-card-front {
-  border-color: rgba(197, 168, 128, 0.3);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+.schema-card-item:hover:not(.is-active) {
+  border-color: rgba(197, 168, 128, 0.4);
+  transform: translateY(-2px);
 }
 
-[data-theme='light'] .skill-card:not(.is-flipped):hover .skill-card-front {
-  border-color: rgba(140, 115, 85, 0.3);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+.schema-card-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  background: radial-gradient(circle at top right, rgba(197, 168, 128, 0.15), transparent 70%);
 }
 
-/* ─── Icon ring ─────────────────────────────────────────── */
-.skill-card-icon-ring {
-  width: 92px;
-  height: 92px;
+.schema-card-item.is-active .schema-card-glow {
+  opacity: 1;
+}
+
+.schema-card-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.schema-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.schema-card-icon-ring {
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  /* Default: gold domain (lang, dl, db) */
-  background: rgba(197, 168, 128, 0.1);
-  box-shadow: 0 0 28px rgba(197, 168, 128, 0.14);
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  background: rgba(197, 168, 128, 0.12);
+  border: 1px solid rgba(197, 168, 128, 0.2);
 }
 
-/* Blue-white domain (ml, genai) */
-.skill-card.domain-ml .skill-card-icon-ring,
-.skill-card.domain-genai .skill-card-icon-ring {
-  background: rgba(168, 192, 232, 0.1);
-  box-shadow: 0 0 28px rgba(168, 192, 232, 0.14);
-}
-
-/* Warm-orange domain (viz, fw, devops) */
-.skill-card.domain-viz .skill-card-icon-ring,
-.skill-card.domain-fw .skill-card-icon-ring,
-.skill-card.domain-devops .skill-card-icon-ring {
-  background: rgba(232, 168, 124, 0.1);
-  box-shadow: 0 0 28px rgba(232, 168, 124, 0.14);
-}
-
-.skill-card:hover .skill-card-icon-ring {
-  background: rgba(197, 168, 128, 0.18);
-  box-shadow: 0 0 40px rgba(197, 168, 128, 0.24);
-}
-.skill-card.domain-ml:hover .skill-card-icon-ring,
-.skill-card.domain-genai:hover .skill-card-icon-ring {
-  background: rgba(168, 192, 232, 0.18);
-  box-shadow: 0 0 40px rgba(168, 192, 232, 0.24);
-}
-.skill-card.domain-viz:hover .skill-card-icon-ring,
-.skill-card.domain-fw:hover .skill-card-icon-ring,
-.skill-card.domain-devops:hover .skill-card-icon-ring {
-  background: rgba(232, 168, 124, 0.18);
-  box-shadow: 0 0 40px rgba(232, 168, 124, 0.24);
-}
-
-.skill-card-emoji {
-  font-size: 40px;
+.schema-card-emoji {
+  font-size: 22px;
   line-height: 1;
-  user-select: none;
 }
 
-.skill-card-name {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--clr-text);
-  text-align: center;
-  line-height: 1.25;
-}
-
-.skill-card-count {
+.schema-card-count {
   font-family: var(--font-mono);
   font-size: 0.65rem;
   letter-spacing: var(--tracking-mono);
   color: var(--clr-text-dim);
 }
 
-/* ─── Back face ─────────────────────────────────────────── */
-.skill-card-back {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 20px 18px 18px;
-  background: rgba(5, 3, 8, 0.92);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(197, 168, 128, 0.22);
-  /* Pre-rotated so it's hidden at rest */
-  transform: rotateY(180deg);
+.schema-card-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  margin: 4px 0 0;
 }
 
-[data-theme='light'] .skill-card-back {
-  background: rgba(251, 251, 250, 0.97);
-  border-color: rgba(140, 115, 85, 0.22);
-}
-
-.skill-card-back-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--clr-border);
-  flex-shrink: 0;
-}
-
-.skill-card-back-icon {
-  font-size: 15px;
-  line-height: 1;
-}
-
-.skill-card-back-name {
-  color: var(--clr-accent);
-  font-size: 0.62rem;
-}
-
-/* ─── Skill chips ───────────────────────────────────────── */
-.skill-card-chips {
+.schema-card-chips-preview {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  align-content: flex-start;
-  overflow: hidden;
 }
 
-.skill-chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 11px;
+.schema-mini-pill {
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  letter-spacing: 0.04em;
-  color: var(--clr-text);
-  background: rgba(5, 3, 8, 0.5);
+  padding: 3px 8px;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--clr-border);
-  border-radius: var(--radius-full);
-  white-space: nowrap;
-  transition: border-color 0.2s ease;
+  color: var(--clr-text-dim);
 }
 
-[data-theme='light'] .skill-chip {
-  background: rgba(251, 251, 250, 0.5);
+.schema-mini-more {
+  color: var(--clr-accent);
+  border-color: rgba(197, 168, 128, 0.3);
 }
 
-/* Battle-tested: appears in real experience */
-.skill-chip-used {
-  border-color: rgba(197, 168, 128, 0.4);
-}
+/* ─── Media Queries ──────────────────────────────────────── */
+@media (max-width: 767px) {
+  .skills-grid-section {
+    padding: 60px 5vw;
+  }
 
-.skill-chip-used::after {
-  content: '';
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--clr-accent-3);
-  animation: availPulse 2.4s var(--ease-out) infinite;
-}
+  .schema-showcase-stage {
+    min-height: 280px;
+    padding: 24px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .skill-chip-used::after { animation: none; }
-}
+  .schema-stage-domain {
+    font-size: 1.25rem;
+  }
 
-/* ─── Reduced-motion: crossfade instead of rotation ──────── */
-.skill-card.reduced-motion .skill-card-inner {
-  transform-style: flat;
-  transition: none;
-}
-
-.skill-card.reduced-motion .skill-card-face {
-  backface-visibility: visible;
-  -webkit-backface-visibility: visible;
-  transition: opacity 0.25s ease;
-}
-
-.skill-card.reduced-motion .skill-card-back {
-  transform: none;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.skill-card.reduced-motion .skill-card-front {
-  opacity: 1;
-}
-
-.skill-card.reduced-motion.is-flipped .skill-card-inner {
-  transform: none;
-}
-
-.skill-card.reduced-motion.is-flipped .skill-card-front {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.skill-card.reduced-motion.is-flipped .skill-card-back {
-  opacity: 1;
-  pointer-events: auto;
+  .schema-card-item {
+    flex: 0 0 220px;
+    padding: 16px;
+  }
 }
