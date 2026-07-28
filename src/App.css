@@ -1,9 +1,10 @@
 /* ─── App Root ───────────────────────────────────────────── */
+/* Transparent so SkyField (fixed, z-index -1) shows through. The base colour
+   lives on html/body in index.css, which is what the fallback resolves to. */
 .app {
   width: 100%;
   min-height: 100vh;
-  background: var(--clr-bg);
-  transition: background 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  background: transparent;
 }
 
 .app-main {

@@ -5,20 +5,88 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- SEO -->
-    <title>Skikri Hassane — Portfolio</title>
-    <meta name="description" content="The interactive portfolio of Skikri Hassane — scroll to explore." />
+    <title>Skikri Hassane — AI &amp; Machine Learning Engineer</title>
+    <meta
+      name="description"
+      content="AI and machine learning engineer building LLM pipelines, computer vision systems, and autonomous agents. Portfolio of Skikri Hassane — Fez, Morocco."
+    />
     <meta name="author" content="Skikri Hassane" />
+    <meta name="theme-color" content="#050308" />
+    <link rel="canonical" href="https://skikrihassane01.github.io/SkikriHassane/" />
 
-    <!-- Favicon placeholder -->
+    <!-- Open Graph — controls how the site renders when shared -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Skikri Hassane" />
+    <meta property="og:title" content="Skikri Hassane — AI &amp; Machine Learning Engineer" />
+    <meta
+      property="og:description"
+      content="Building LLM pipelines, computer vision systems, and autonomous agents. Scroll to explore."
+    />
+    <meta property="og:url" content="https://skikrihassane01.github.io/SkikriHassane/" />
+    <meta property="og:image" content="https://skikrihassane01.github.io/SkikriHassane/og-image.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="Skikri Hassane holding a lens to his eye, revealing an H constellation in a starfield." />
+
+    <!-- Twitter/X card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Skikri Hassane — AI &amp; Machine Learning Engineer" />
+    <meta
+      name="twitter:description"
+      content="Building LLM pipelines, computer vision systems, and autonomous agents."
+    />
+    <meta name="twitter:image" content="https://skikrihassane01.github.io/SkikriHassane/og-image.jpg" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Performance: preconnect to Google Fonts -->
+    <!-- First hero frame. Starts downloading during HTML parse rather than
+         after the JS bundle boots, which is the biggest single win on the
+         critical path. The preloader's format probe requests the same URL, so
+         a supporting browser gets it from cache.
+         `media` keeps phones off the desktop-sized file — without it, mobile
+         would download a full-res frame it never draws. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="/SkikriHassane/frames/dark/full/000.avif"
+      media="(min-width: 769px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="/SkikriHassane/frames/dark/half/000.avif"
+      media="(max-width: 768px)"
+      fetchpriority="high"
+    />
+
+    <!-- Fonts. Loaded here rather than via @import in CSS: an @import
+         serializes the font request behind the stylesheet parse. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
 
     <!-- Dark background immediately — prevents flash of white -->
     <style>
-      html, body { background: #050508; margin: 0; padding: 0; }
+      html, body { background: #050308; margin: 0; padding: 0; }
     </style>
   </head>
   <body>

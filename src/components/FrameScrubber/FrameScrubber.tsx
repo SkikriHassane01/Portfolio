@@ -8,9 +8,15 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import type { FrameStore } from '../../hooks/useFramePreloader';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { useMagneticButton } from '../../hooks/useMagneticButton';
+import { LottieMark } from '../LottieMark/LottieMark';
 import './FrameScrubber.css';
 
 gsap.registerPlugin(ScrollTrigger);
+
+/** Source frames are 1280x720 — rendering past this only upscales harder. */
+const MAX_DPR = 1.75;
 
 interface FrameScrubberProps {
   theme: 'dark' | 'light';
@@ -18,6 +24,14 @@ interface FrameScrubberProps {
 }
 
 export const FrameScrubber: React.FC<FrameScrubberProps> = ({ theme, frames }) => {
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const reducedMotionRef = useRef(prefersReducedMotion);
+  reducedMotionRef.current = prefersReducedMotion;
+
+  // Magnetic pull on the primary CTA — the one place on the hero the cursor
+  // is meant to end up.
+  const heroCta = useMagneticButton<HTMLAnchorElement>(0.28);
+
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef    = useRef<HTMLCanvasElement>(null);
   const ctxRef       = useRef<CanvasRenderingContext2D | null>(null);
@@ -69,12 +83,26 @@ export const FrameScrubber: React.FC<FrameScrubberProps> = ({ theme, frames }) =
     const activeFrames  = currentTheme === 'dark' ? currentFrames.dark : currentFrames.light;
     const clampedIndex  = Math.max(0, Math.min(index, activeFrames.length - 1));
 
+    // Frames stream in, so the exact one asked for may not have arrived.
+    // Search outward for the nearest loaded frame rather than dropping the
+    // draw — that keeps scrubbing continuous during loading.
+    let drawIndex = clampedIndex;
+    if (!activeFrames[drawIndex]) {
+      let found = -1;
+      for (let d = 1; d < activeFrames.length; d++) {
+        if (activeFrames[clampedIndex - d]) { found = clampedIndex - d; break; }
+        if (activeFrames[clampedIndex + d]) { found = clampedIndex + d; break; }
+      }
+      if (found === -1) return; // nothing loaded yet
+      drawIndex = found;
+    }
+
     // Deduplicate: skip if same theme + same index already drawn
-    const key = `${currentTheme}:${clampedIndex}`;
+    const key = `${currentTheme}:${drawIndex}`;
     if (key === lastKey.current) return;
     lastKey.current = key;
 
-    const img = activeFrames[clampedIndex];
+    const img = activeFrames[drawIndex];
     if (!img) return;
 
     const cw = canvas.width;
@@ -101,8 +129,9 @@ export const FrameScrubber: React.FC<FrameScrubberProps> = ({ theme, frames }) =
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // 1. Size canvas using device pixel ratio to maintain original crisp image quality
-    const dpr = window.devicePixelRatio || 1;
+    // 1. Size canvas. DPR is capped at 1.75 — the source frames are 1280x720,
+    // so rendering beyond that just upscales harder for no visual gain.
+    const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
     canvas.width  = window.innerWidth * dpr;
     canvas.height = window.innerHeight * dpr;
     const ctx = canvas.getContext('2d', { alpha: false });
@@ -112,15 +141,25 @@ export const FrameScrubber: React.FC<FrameScrubberProps> = ({ theme, frames }) =
       ctxRef.current = ctx;
     }
 
-    // 2. Initialize Lenis, driven by GSAP's ticker
+    // 2. Initialize Lenis, driven by GSAP's ticker.
+    // Reduced motion: skip smooth scrolling entirely and let the browser
+    // scroll natively — the scrub still works, it just isn't eased.
     const lenis = new Lenis({
       duration:        1.4,
       easing:          (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel:     true,
+      smoothWheel:     !reducedMotionRef.current,
       wheelMultiplier: 0.8,
     });
     lenisRef.current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
+
+    // NOTE: no ScrollTrigger.scrollerProxy here, deliberately.
+    // Lenis in its default mode scrolls the real window rather than
+    // transforming a wrapper, so window.scrollY is already correct and
+    // `lenis.on('scroll', ScrollTrigger.update)` above is the whole
+    // integration. Adding a proxy made ScrollTrigger measure against a
+    // second, disagreeing source and broke every pinned section — the
+    // pin-spacer reserved its height but the section scrolled straight past.
 
     const tickerCallback = (time: number) => {
       lenis.raf(time * 1000);
@@ -186,7 +225,7 @@ export const FrameScrubber: React.FC<FrameScrubberProps> = ({ theme, frames }) =
     const onResize = () => {
       const c = canvasRef.current;
       if (!c) return;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
       c.width  = window.innerWidth * dpr;
       c.height = window.innerHeight * dpr;
       const resizeCtx = c.getContext('2d', { alpha: false });
@@ -276,6 +315,10 @@ export const FrameScrubber: React.FC<FrameScrubberProps> = ({ theme, frames }) =
           aria-hidden="true"
         />
 
+        {/* Film treatment over the 720p source — see FrameScrubber.css */}
+        <div className="scrubber-filmvignette" aria-hidden="true" />
+        <div className="scrubber-grain" aria-hidden="true" />
+
         {/* Background Vignettes behind text content to maximize legibility */}
         <div className="scrubber-vignette hero-vignette" />
         <div className="scrubber-vignette footer-vignette" />
@@ -288,9 +331,26 @@ export const FrameScrubber: React.FC<FrameScrubberProps> = ({ theme, frames }) =
             I build production-ready LLM pipelines, deep learning computer vision systems, and autonomous AI agents.
           </p>
           <div className="hero-actions">
-            <a href="mailto:hassaneskikri@gmail.com" className="btn btn-primary">
+            <a
+              ref={heroCta.btnRef}
+              onMouseMove={prefersReducedMotion ? undefined : heroCta.handleMouseMove}
+              onMouseLeave={prefersReducedMotion ? undefined : heroCta.handleMouseLeave}
+              href="mailto:hassaneskikri@gmail.com"
+              className="btn btn-primary"
+            >
               Get in touch <span className="btn-arrow">→</span>
             </a>
+          </div>
+
+          {/* Scroll cue. Renders the CSS indicator until a Lottie is supplied. */}
+          <div className="hero-scroll-cue" aria-hidden="true">
+            <LottieMark
+              src="scroll.json"
+              className="scroll-lottie"
+              fallback={<span className="scroll-line" />}
+              aria-hidden
+            />
+            <span className="chart-label scroll-word">Scroll</span>
           </div>
         </div>
 

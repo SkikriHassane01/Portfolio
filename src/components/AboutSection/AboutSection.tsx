@@ -1,117 +1,126 @@
 import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { PERSONAL, STATS, EDUCATION } from '../../data/portfolio-data';
+import { PERSONAL, STATS, EDUCATION, LANGUAGES } from '../../data/portfolio-data';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+import { useSpotlight } from '../../hooks/useSpotlight';
 import { useMouseTilt } from '../../hooks/useMouseTilt';
+import { useReveal } from '../../hooks/useReveal';
 import './AboutSection.css';
 
-gsap.registerPlugin(ScrollTrigger);
+/**
+ * About — grid with 3D tilted portrait.
+ */
 
 export const AboutSection: React.FC = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const bioRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const onSpotlight = useSpotlight();
+  const { cardRef: portraitRef, handleMouseMove: onPortraitMove, handleMouseLeave: onPortraitLeave } = useMouseTilt(12);
 
-  // Setup 3D mouse tilt refs for the cards
-  const tilt0 = useMouseTilt<HTMLDivElement>(12);
-  const tilt1 = useMouseTilt<HTMLDivElement>(12);
-  const tilt2 = useMouseTilt<HTMLDivElement>(12);
-  const tilts = [tilt0, tilt1, tilt2];
+  // Setup reveal for the section header
+  const titleRef = useReveal<HTMLHeadingElement>();
 
+  // ── Reveal ─────────────────────────────────────────────────
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const section = sectionRef.current;
-    const bio = bioRef.current;
-    const cards = cardsRef.current;
-    if (!section || !bio || !cards) return;
+    if (!section) return;
 
-    const ctx = gsap.context(() => {
-      // Bio text animation
-      gsap.fromTo(
-        bio.querySelectorAll('.about-anim-fade'),
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 80%',
-            end: 'top 30%',
-            scrub: true,
-          },
+    // Polled rect rather than ScrollTrigger or IntersectionObserver. The
+    // pinned sections on this page shift layout after mount, which left
+    // ScrollTrigger measuring against a stale page height (cells stuck at
+    // opacity 0); and an observer measures the untransformed box, so under
+    // GSAP-transformed scrolling it fires at the wrong time. Reading rects
+    // each frame is correct in both cases and stops once everything is shown.
+    const cells = [...section.querySelectorAll<HTMLElement>('.bento-cell')];
+    let raf = 0;
+
+    const check = () => {
+      let remaining = false;
+      cells.forEach((el, i) => {
+        if (el.classList.contains('is-revealed')) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.92 && r.bottom > 0) {
+          el.style.setProperty('--reveal-delay', `${i * 0.08}s`);
+          el.classList.add('is-revealed');
+        } else {
+          remaining = true;
         }
-      );
-
-      // Stat cards staggered fade-in
-      gsap.fromTo(
-        cards.querySelectorAll('.stat-card'),
-        { x: 50, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.15,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 75%',
-            end: 'top 30%',
-            scrub: true,
-          },
-        }
-      );
-    }, section);
-
-    return () => {
-      ctx.revert();
+      });
+      if (remaining) raf = requestAnimationFrame(check);
     };
-  }, []);
+
+    raf = requestAnimationFrame(check);
+    return () => cancelAnimationFrame(raf);
+  }, [prefersReducedMotion]);
 
   return (
     <section ref={sectionRef} className="about-section" id="about" data-section="about">
-      <div className="about-container">
-        <div className="about-header">
-          <h2 className="about-title">About Me</h2>
-          <div className="about-underline"></div>
+      <div className="section-header">
+        <p className="chart-label section-eyebrow">CHART I</p>
+        <h2 className="reveal-mask" ref={titleRef}>
+          <span className="reveal-text">ABOUT</span>
+        </h2>
+      </div>
+
+      <div className="about-bento" onMouseMove={onSpotlight}>
+        {/* ── Portrait ── */}
+        <div
+          className="bento-cell spotlight cell-portrait"
+          ref={portraitRef}
+          onMouseMove={onPortraitMove}
+          onMouseLeave={onPortraitLeave}
+        >
+          {/* Base layer: the photograph */}
+          <img
+            className="portrait-img"
+            src={`${import.meta.env.BASE_URL}portrait.jpg`}
+            alt={PERSONAL.name}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
-        <div className="about-content">
-          <div ref={bioRef} className="about-left">
-            <p className="about-bio about-anim-fade">{PERSONAL.bio}</p>
+        {/* ── Bio ── */}
+        <div className="bento-cell spotlight cell-bio">
+          <p className="chart-label about-eyebrow">{PERSONAL.location}</p>
+          <p className="about-tagline">{PERSONAL.tagline}</p>
+          <p className="about-bio">{PERSONAL.bio}</p>
+        </div>
 
-            <div className="about-education about-anim-fade">
-              <h3 className="education-title">Education</h3>
-              <div className="education-list">
-                {EDUCATION.map((edu, idx) => (
-                  <div key={idx} className="education-item">
-                    <span className="edu-period">{edu.period}</span>
-                    <h4 className="edu-degree">{edu.degree}</h4>
-                    <p className="edu-inst">{edu.institution}</p>
-                  </div>
-                ))}
-              </div>
+        {/* ── Stats ── */}
+        <div className="bento-cell spotlight cell-stats">
+          {STATS.map((stat) => (
+            <div key={stat.label} className="stat">
+              <span className="stat-num">{stat.num}</span>
+              <span className="chart-label stat-label">{stat.label}</span>
             </div>
-          </div>
+          ))}
+        </div>
 
-          <div ref={cardsRef} className="about-right">
-            {STATS.map((stat, idx) => {
-              const tilt = tilts[idx];
-              return (
-                <div
-                  key={idx}
-                  ref={tilt.cardRef}
-                  onMouseMove={tilt.handleMouseMove}
-                  onMouseLeave={tilt.handleMouseLeave}
-                  className="stat-card glass"
-                >
-                  <span className="stat-num">{stat.num}</span>
-                  <span className="stat-label">{stat.label}</span>
-                </div>
-              );
-            })}
-          </div>
+        {/* ── Education ── */}
+        <div className="bento-cell spotlight cell-education">
+          <h3 className="cell-heading">Education</h3>
+          {EDUCATION.map((edu) => (
+            <div key={edu.degree} className="edu">
+              <span className="chart-label edu-period">{edu.period}</span>
+              <p className="edu-degree">{edu.degree}</p>
+              <p className="edu-inst">{edu.institution}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* ── Languages ── */}
+        <div className="bento-cell spotlight cell-languages">
+          <h3 className="cell-heading">Languages</h3>
+          <ul className="lang-list">
+            {LANGUAGES.map((l) => (
+              <li key={l.name} className="lang">
+                <span className="lang-name">{l.name}</span>
+                <span className="lang-dots" aria-hidden="true" />
+                <span className="chart-label lang-level">{l.level}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

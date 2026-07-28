@@ -43,6 +43,12 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # .env is gitignored, so the key is supplied here. Add a repo secret
+          # named WEB3FORMS_KEY; the literal fallback keeps the deployed contact
+          # form working until you do. This key is public by design — it is
+          # visible in any network request the form makes.
+          VITE_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY || '8cb9e760-0f14-4425-aa35-0c0e03c2fa6c' }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

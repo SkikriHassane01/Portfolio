@@ -8,75 +8,75 @@ gsap.registerPlugin(ScrollTrigger);
 
 // Web3Forms is recommended for high reliability. Get a free access key instantly at https://web3forms.com
 // If left empty, the form will fall back to FormSubmit.co
-const WEB3FORMS_ACCESS_KEY = '8cb9e760-0f14-4425-aa35-0c0e03c2fa6c';
+// Public-by-design key, but it belongs in config rather than in source.
+// Set VITE_WEB3FORMS_KEY in .env — see .env.example.
+// Falls back to FormSubmit.co when empty (handled below).
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY ?? '';
 
 const TOPICS = ['AI ROLE', 'GENAI', 'RESEARCH', 'OTHER'] as const;
 
-export const ContactFooter: React.FC = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const envelopeRef = useRef<HTMLDivElement>(null);
-  const giantNameRef = useRef<HTMLDivElement>(null);
+  export const ContactFooter: React.FC = () => {
+    const sectionRef = useRef<HTMLDivElement>(null);
+    const envelopeRef = useRef<HTMLDivElement>(null);
+    const giantNameRef = useRef<HTMLDivElement>(null);
+    const giantNameInnerRef = useRef<HTMLSpanElement>(null);
 
-  const [selectedTopic, setSelectedTopic] = useState<typeof TOPICS[number]>('AI ROLE');
-  const [formData, setFormData] = useState({ name: '', email: '', note: '' });
-  const [copied, setCopied] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [toast, setToast] = useState<{ show: boolean; message: string; type: 'success' | 'error' } | null>(null);
+    const [selectedTopic, setSelectedTopic] = useState<typeof TOPICS[number]>('AI ROLE');
+    const [formData, setFormData] = useState({ name: '', email: '', note: '' });
+    const [copied, setCopied] = useState(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [toast, setToast] = useState<{ show: boolean; message: string; type: 'success' | 'error' } | null>(null);
 
-  useEffect(() => {
-    if (toast && toast.show) {
-      const timer = setTimeout(() => {
-        setToast(null);
-      }, 4000);
-      return () => clearTimeout(timer);
-    }
-  }, [toast]);
+    useEffect(() => {
+      if (toast && toast.show) {
+        const timer = setTimeout(() => {
+          setToast(null);
+        }, 4000);
+        return () => clearTimeout(timer);
+      }
+    }, [toast]);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    const envelope = envelopeRef.current;
-    const giantName = giantNameRef.current;
-    if (!section || !envelope || !giantName) return;
+    useEffect(() => {
+      const section = sectionRef.current;
+      const envelope = envelopeRef.current;
+      const giantNameInner = giantNameInnerRef.current;
+      if (!section || !envelope || !giantNameInner) return;
 
-    const ctx = gsap.context(() => {
-      // Envelope panel reveal
-      gsap.fromTo(
-        envelope,
-        { y: 60, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.0,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: envelope,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse',
-          },
+      // Polled rects rather than ScrollTrigger. Pinned sections earlier in the
+      // page change its height after this mounts, so ScrollTrigger's start
+      // positions were computed against a stale layout and these never fired —
+      // leaving the whole contact section invisible.
+      const targets: Array<[HTMLElement, number]> = [
+        [envelope, 60],
+        [giantNameInner, 80],
+      ];
+
+    targets.forEach(([el, y]) => {
+      el.style.opacity = '0';
+      el.style.transform = `translateY(${y}px)`;
+      el.style.transition =
+        'opacity 1s cubic-bezier(0.16,1,0.3,1), transform 1s cubic-bezier(0.16,1,0.3,1)';
+    });
+
+    let raf = 0;
+    const check = () => {
+      let remaining = false;
+      targets.forEach(([el]) => {
+        if (el.dataset.revealed) return;
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.9 && r.bottom > 0) {
+          el.dataset.revealed = '1';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        } else {
+          remaining = true;
         }
-      );
-
-      // Giant Name reveal
-      gsap.fromTo(
-        giantName,
-        { y: 80, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.2,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: giantName,
-            start: 'top 95%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
-    }, section);
-
-    return () => {
-      ctx.revert();
+      });
+      if (remaining) raf = requestAnimationFrame(check);
     };
+
+    raf = requestAnimationFrame(check);
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   const handleCopyEmail = () => {
@@ -189,9 +189,19 @@ export const ContactFooter: React.FC = () => {
               Let's build<br />
               <span className="title-italic">something good.</span>
             </h2>
+            {/* Live status. --clr-accent-3 appears here and nowhere else. */}
+            {PERSONAL.availability.open && (
+              <p className="availability-pill">
+                <span className="availability-dot" aria-hidden="true" />
+                <span className="chart-label">
+                  {PERSONAL.availability.label} · {PERSONAL.availability.detail}
+                </span>
+              </p>
+            )}
+
             <p className="contact-subtext">
-              Open to AI engineering and machine learning roles where <strong>craft and ownership</strong> matter.<br />
-              Available in Morocco or remote-first, starting in 2026. Reply within 24h.
+              Open to AI engineering and machine learning roles where <strong>craft and ownership</strong> matter.
+              Reply within 24h.
             </p>
           </div>
 
@@ -320,7 +330,7 @@ export const ContactFooter: React.FC = () => {
 
       {/* Massive Name Display Footer */}
       <div ref={giantNameRef} className="footer-giant-name">
-        Skikri
+        <span ref={giantNameInnerRef} className="footer-giant-name-inner">Skikri</span>
       </div>
 
       {/* Global Copyright Footnote */}

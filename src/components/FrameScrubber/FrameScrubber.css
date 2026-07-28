@@ -1,9 +1,12 @@
 /* ─── Scroll container (creates the scroll space) ────────── */
+/* Opaque: the hero owns its own sky (the frame sequence), so SkyField must
+   not show through here. It takes over from About onward. */
 .scrubber-container {
   position: relative;
   width: 100%;
   height: 400vh; /* 400vh of scroll travel */
   background: var(--clr-bg);
+  z-index: 1;
 }
 
 /* ─── Sticky Wrapper (keeps overlays & canvas sticky) ───── */
@@ -25,10 +28,11 @@
   height: 100%;
   display: block;
 
-  /* Hardware-accelerated contrast optimization and sharpening */
-  image-rendering: -webkit-optimize-contrast;
-  image-rendering: crisp-edges;
-  filter: contrast(1.05) brightness(1.01) saturate(1.03);
+  /* Source frames are 1280x720 and get upscaled. `crisp-edges` would
+     sharpen the upscaling artifacts; smooth interpolation plus the grain
+     and vignette below reads as a film grade instead of a soft image. */
+  image-rendering: auto;
+  filter: contrast(1.06) brightness(1.01) saturate(1.04);
 
   /* Simple entry fade */
   animation: canvasEntry 0.8s ease-out forwards;
@@ -37,6 +41,46 @@
 @keyframes canvasEntry {
   from { opacity: 0; }
   to   { opacity: 1; }
+}
+
+/* ─── Film treatment ─────────────────────────────────────────
+   Grain + vignette over the canvas. Gives the 720p source a
+   deliberate grade rather than letting it read as low-resolution. */
+.scrubber-grain {
+  position: absolute;
+  inset: -50%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainShift 0.7s steps(4) infinite;
+  will-change: transform;
+}
+
+@keyframes grainShift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-2%, 1%); }
+  50%  { transform: translate(1%, -2%); }
+  75%  { transform: translate(-1%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Edge falloff — draws the eye to the centre where the subject sits. */
+.scrubber-filmvignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 78% 68% at 50% 48%,
+    transparent 42%,
+    rgba(var(--clr-bg-rgb), 0.32) 78%,
+    rgba(var(--clr-bg-rgb), 0.68) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrubber-grain { animation: none; }
 }
 
 /* ─── Floating Content Overlays ──────────────────────────── */
@@ -122,7 +166,7 @@
 }
 
 .hero-desc {
-  font-family: var(--font-serif, 'Lora', Georgia, serif); /* Elegant serif font */
+  font-family: var(--font-sans);
   font-size: clamp(16px, 2.3vw, 20px);
   font-weight: 400;
   line-height: 1.55;
@@ -194,7 +238,7 @@
 }
 
 .footer-desc {
-  font-family: var(--font-serif, 'Lora', Georgia, serif); /* Elegant serif font */
+  font-family: var(--font-sans);
   font-size: clamp(14px, 2vw, 16px);
   line-height: 1.55;
   color: var(--clr-text-dim);
@@ -394,4 +438,55 @@
   width: 100%;
   height: 100%;
   display: block;
+}
+
+/* ─── Scroll cue ─────────────────────────────────────────────
+   Sits below the hero CTA. The Lottie slot replaces the line if a
+   file is dropped into public/lottie/. */
+.hero-scroll-cue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 44px;
+  opacity: 0.65;
+}
+
+.scroll-lottie {
+  width: 26px;
+  height: 26px;
+}
+
+/* Fallback: a line that travels downward, on a loop. */
+.scroll-line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 34px;
+  background: var(--clr-border);
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 12px;
+  background: var(--clr-accent);
+  animation: scrollTravel 2.1s var(--ease-out) infinite;
+}
+
+@keyframes scrollTravel {
+  0%   { transform: translateY(-14px); opacity: 0; }
+  35%  { opacity: 1; }
+  100% { transform: translateY(34px); opacity: 0; }
+}
+
+.scroll-word {
+  color: var(--clr-text-dim);
+  font-size: 0.625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-line::after { animation: none; opacity: 0.6; }
 }

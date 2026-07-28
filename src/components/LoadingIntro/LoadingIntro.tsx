@@ -8,6 +8,9 @@ interface LoadingIntroProps {
   loadingProgress: number;
   /** True when 100% loaded and decoded */
   isReady: boolean;
+  /** Fired the instant the exit animation begins, so the app can mount the
+   *  hero behind it. Without this the reveal uncovers an empty canvas. */
+  onExitStart?: () => void;
 }
 
 interface Point3D {
@@ -30,8 +33,9 @@ const GREETINGS = [
 
 export const LoadingIntro: React.FC<LoadingIntroProps> = ({
   onComplete,
-  loadingProgress: _loadingProgress,
+  loadingProgress,
   isReady,
+  onExitStart,
 }) => {
   const [displayProgress, setDisplayProgress] = useState(0);
   const [exiting, setExiting] = useState(false);
@@ -46,43 +50,34 @@ export const LoadingIntro: React.FC<LoadingIntroProps> = ({
   const normalizedRadius = radius - stroke * 2;
   const circumference = normalizedRadius * 2 * Math.PI;
 
-  // 1. Ticking display progress smoothly over 4.5 seconds
+  // 1. Track real load progress.
+  // This used to run a fake 4.5s timer, which meant a fast connection still
+  // waited 4.5s. The ring now eases toward the actual figure from the
+  // preloader, so the intro lasts exactly as long as loading does.
   useEffect(() => {
     let animationFrameId: number;
-    let lastTime = performance.now();
-    const minDuration = 4500; // 4.5 seconds minimum loading time
+    let settled = false;
 
-    const tick = (now: number) => {
-      const delta = now - lastTime;
-      lastTime = now;
+    const tick = () => {
+      const target = isReady ? 1 : Math.min(loadingProgress, 0.97);
+      // Ease toward the target rather than snapping — keeps the ring smooth
+      // when several frames resolve in the same instant. Converges faster
+      // once loading is done, so a quick connection isn't held by the easing.
+      progressRef.current += (target - progressRef.current) * (isReady ? 0.3 : 0.12);
 
-      // Calculate progress increment
-      const step = delta / minDuration;
-      let nextProgress = progressRef.current + step;
-
-      // Cap at 99% if assets aren't fully loaded/decoded
-      if (!isReady && nextProgress >= 0.99) {
-        nextProgress = 0.99;
-      }
-
-      // Once preloader finishes, let it reach 1.0
-      if (isReady && progressRef.current >= 0.99) {
-        nextProgress = 1.0;
-      }
-
-      progressRef.current = Math.min(nextProgress, 1.0);
+      if (target === 1 && progressRef.current > 0.99) progressRef.current = 1;
       setDisplayProgress(progressRef.current);
 
-      if (progressRef.current < 1.0) {
+      if (progressRef.current < 1) {
         animationFrameId = requestAnimationFrame(tick);
-      } else {
-        // Explode and trigger entry transition
-        timerRef.current = setTimeout(() => {
-          setExiting(true);
-          timerRef.current = setTimeout(() => {
-            onComplete();
-          }, 1200); // matches CSS exit animation length
-        }, 400);
+      } else if (!settled) {
+        settled = true;
+        // Start the exit, and tell the app to mount the hero immediately —
+        // it paints behind the intro so the exit animation reveals a
+        // finished frame rather than a blank canvas.
+        setExiting(true);
+        onExitStart?.();
+        timerRef.current = setTimeout(onComplete, 900); // matches CSS exit
       }
     };
 
@@ -92,7 +87,7 @@ export const LoadingIntro: React.FC<LoadingIntroProps> = ({
       cancelAnimationFrame(animationFrameId);
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [isReady, onComplete]);
+  }, [isReady, loadingProgress, onComplete, onExitStart]);
 
   // 2. 3D Globe Particle Simulation (Bigger size: 380px)
   useEffect(() => {
@@ -175,7 +170,7 @@ export const LoadingIntro: React.FC<LoadingIntroProps> = ({
       });
 
       // 2. Draw wireframe lines for close neighbors
-      ctx.strokeStyle = 'rgba(99, 102, 241, 0.04)';
+      ctx.strokeStyle = 'rgba(168, 192, 232, 0.05)';
       ctx.lineWidth = 0.5;
       for (let i = 0; i < numPoints; i++) {
         for (let j = i + 1; j < numPoints; j++) {
@@ -199,7 +194,7 @@ export const LoadingIntro: React.FC<LoadingIntroProps> = ({
         const alpha = Math.max(0.1, Math.min(1.0, (p.z + 110) / 220));
         const pSize = Math.max(0.8, (p.z + 110) / 50);
 
-        ctx.fillStyle = `rgba(139, 92, 246, ${alpha * 0.7})`;
+        ctx.fillStyle = `rgba(197, 168, 128, ${alpha * 0.7})`;
         ctx.beginPath();
         ctx.arc(p.px, p.py, pSize, 0, Math.PI * 2);
         ctx.fill();
