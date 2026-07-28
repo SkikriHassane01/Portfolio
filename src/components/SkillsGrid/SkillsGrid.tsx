@@ -4,6 +4,7 @@ import { computeSkillUsage } from '../../hooks/useSkillUsage';
 import { useDebounce } from '../../hooks/useDebounce';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useReveal } from '../../hooks/useReveal';
+import { SkillOrbit } from './SkillOrbit';
 import { WaveVisualizerCanvas } from './WaveVisualizerCanvas';
 import './SkillsGrid.css';
 
@@ -223,28 +224,13 @@ export const SkillsGrid: React.FC = () => {
                   }
                 }}
               >
-                {/* 1. Visual Box with Animated Grid & Wave Visualizer Header */}
+                {/* 1. Visual Box with Interactive Orbiting Skill Icons */}
                 <div className="peek-card-visual">
-                  <div className="visual-grid-bg" />
-                  <div className="visual-icon-container">
-                    <span className="visual-emoji" role="img" aria-hidden="true">
-                      {cat.icon}
-                    </span>
-                  </div>
-                  {/* Decorative glowing data connector lines */}
-                  <svg className="visual-svg-connectors" viewBox="0 0 200 120" fill="none">
-                    <path
-                      d="M20 60 C 60 20, 140 100, 180 60"
-                      stroke="rgba(168, 192, 232, 0.35)"
-                      strokeWidth="1.5"
-                      strokeDasharray="4 4"
-                    />
-                    <path
-                      d="M20 60 C 80 100, 120 20, 180 60"
-                      stroke="rgba(232, 168, 124, 0.35)"
-                      strokeWidth="1.5"
-                    />
-                  </svg>
+                  <SkillOrbit
+                    category={cat}
+                    usageMap={usageMap}
+                    prefersReducedMotion={prefersReducedMotion}
+                  />
                 </div>
 
                 {/* Card Divider Gradient */}
@@ -255,23 +241,6 @@ export const SkillsGrid: React.FC = () => {
                   <span className="peek-card-badge">Skill Domain</span>
                   <h3 className="peek-card-title">{cat.name}</h3>
                   <p className="peek-card-description">{cat.description}</p>
-
-                  <div className="peek-card-chips">
-                    {cat.items.map((skill) => {
-                      const u = usageMap.get(`${cat.id}:${skill}`);
-                      const used = Boolean(u && u.usageCount > 0);
-                      return (
-                        <span
-                          key={skill}
-                          className={`schema-chip${used ? ' schema-chip-used' : ''}`}
-                          title={used ? `Used at: ${u!.usedIn.join(', ')}` : undefined}
-                        >
-                          {skill}
-                          {used && <span className="schema-chip-indicator" />}
-                        </span>
-                      );
-                    })}
-                  </div>
                 </div>
 
                 {/* 6. Card Footer with Next Domain Trigger & Live Status */}
