@@ -59,10 +59,25 @@
   }
 }
 
-@media (max-width: 639px) {
+@media (max-width: 767px) {
   .skills-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+  }
+}
+
+@media (max-width: 479px) {
+  .skills-grid-section {
+    padding: 60px 5vw;
+  }
+
+  .skills-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .skill-card {
+    min-height: 220px;
   }
 }
 
