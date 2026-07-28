@@ -1,0 +1,269 @@
+/* ─── Skills — a field you disturb ───────────────────────────
+   Every skill is a real button, scattered by category, held in place by
+   a spring, pushed aside by the cursor. */
+
+.skills-field-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 12vh 0 10vh;
+  display: flex;
+  flex-direction: column;
+  gap: 4vh;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+.skills-field-header {
+  padding: 0 6vw;
+  max-width: 720px;
+}
+
+.skills-field-designation {
+  color: var(--clr-accent);
+  margin-bottom: 14px;
+}
+
+.skills-field-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--clr-text);
+  margin-bottom: 16px;
+}
+
+.skills-field-title em {
+  font-style: italic;
+  color: var(--clr-accent);
+}
+
+.skills-field-note {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--clr-text-dim);
+  max-width: 46ch;
+}
+
+/* ─── Filter bar ─────────────────────────────────────────── */
+.field-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 6vw;
+}
+
+.field-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--clr-text-dim);
+  background: rgba(var(--clr-bg-rgb), 0.5);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out);
+}
+
+.field-filter-chip:hover {
+  color: var(--clr-text);
+  border-color: var(--clr-accent);
+}
+
+.field-filter-chip.is-active {
+  background: var(--clr-accent);
+  border-color: var(--clr-accent);
+  color: var(--clr-bg);
+}
+
+.field-filter-icon {
+  font-size: 13px;
+}
+
+/* ─── Canvas ─────────────────────────────────────────────── */
+.skills-field-canvas {
+  position: relative;
+  width: 100%;
+  height: 62vh;
+  min-height: 460px;
+  padding: 0 6vw;
+  overflow: hidden;
+}
+
+/* ─── Orb ────────────────────────────────────────────────── */
+.field-orb {
+  --orb-weight: 1;
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  padding: calc(8px * var(--orb-weight)) calc(16px * var(--orb-weight));
+  font-family: var(--font-mono);
+  font-size: calc(0.72rem * var(--orb-weight));
+  letter-spacing: var(--tracking-mono);
+  white-space: nowrap;
+  color: var(--clr-text);
+  background: rgba(var(--clr-bg-rgb), 0.55);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out),
+              background 0.25s var(--ease-out);
+}
+
+.field-orb:hover,
+.field-orb:focus-visible,
+.field-orb.is-active {
+  border-color: var(--clr-accent);
+  background: rgba(var(--clr-bg-rgb), 0.85);
+  box-shadow: 0 0 24px rgba(var(--clr-bg-rgb), 0.4);
+  z-index: 5;
+}
+
+/* Domain color families — grouped so visually adjacent zones don't share
+   a color, per the design spec's fixed cycling assignment. */
+.field-orb.domain-lang,
+.field-orb.domain-dl,
+.field-orb.domain-db {
+  border-color: rgba(197, 168, 128, 0.35);
+}
+.field-orb.domain-ml,
+.field-orb.domain-genai {
+  border-color: rgba(168, 192, 232, 0.35);
+}
+.field-orb.domain-viz,
+.field-orb.domain-fw,
+.field-orb.domain-devops {
+  border-color: rgba(232, 168, 124, 0.35);
+}
+
+.field-orb.domain-lang:hover, .field-orb.domain-lang.is-active,
+.field-orb.domain-dl:hover, .field-orb.domain-dl.is-active,
+.field-orb.domain-db:hover, .field-orb.domain-db.is-active {
+  border-color: var(--clr-accent);
+}
+.field-orb.domain-ml:hover, .field-orb.domain-ml.is-active,
+.field-orb.domain-genai:hover, .field-orb.domain-genai.is-active {
+  border-color: var(--clr-accent-2);
+}
+.field-orb.domain-viz:hover, .field-orb.domain-viz.is-active,
+.field-orb.domain-fw:hover, .field-orb.domain-fw.is-active,
+.field-orb.domain-devops:hover, .field-orb.domain-devops.is-active {
+  border-color: var(--clr-accent-3);
+}
+
+/* "Battle-tested" marker — used in at least one real role. */
+.field-orb.has-usage::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clr-accent-3);
+  animation: availPulse 2.4s var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-orb.has-usage::after { animation: none; }
+}
+
+/* ─── Detail card ────────────────────────────────────────── */
+.orb-detail-card {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 16px;
+  border-radius: var(--radius-lg);
+  min-width: 160px;
+  max-width: 260px;
+  pointer-events: none;
+  z-index: 20;
+  animation: fadeIn 0.2s ease;
+}
+
+.orb-detail-card.detail-below {
+  margin-top: 22px;
+}
+
+.orb-detail-card.detail-above {
+  margin-top: calc(-100% - 22px);
+}
+
+.detail-skill {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--clr-text);
+}
+
+.detail-category {
+  color: var(--clr-accent);
+}
+
+.detail-usage {
+  color: var(--clr-text-dim);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ─── Compact / reduced-motion fallback ──────────────────── */
+.skills-field-flat {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 0 6vw;
+}
+
+.field-flat-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field-flat-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--clr-text);
+}
+
+.field-flat-icon {
+  font-size: 16px;
+}
+
+.field-flat-orbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.field-flat-orbs .field-orb {
+  position: static;
+  transform: none !important;
+}
+
+.field-flat-detail {
+  color: var(--clr-accent);
+}
+
+@media (max-width: 600px) {
+  .skills-field-canvas { display: none; }
+}

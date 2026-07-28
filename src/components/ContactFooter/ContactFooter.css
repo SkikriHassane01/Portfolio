@@ -99,14 +99,14 @@
 }
 
 .title-italic {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
   color: var(--clr-accent);
 }
 
 .contact-subtext {
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(15px, 1.6vw, 18px);
   font-weight: 400;
   line-height: 1.65;
@@ -252,7 +252,7 @@
   border: 1px solid var(--clr-border);
   border-radius: var(--radius-md);
   padding: 12px 14px;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: 13px;
   color: var(--clr-text);
   outline: none;
@@ -371,7 +371,7 @@
 }
 
 .corr-value {
-  font-family: var(--font-serif);
+  font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 500;
   color: var(--clr-text);
@@ -414,6 +414,10 @@
   user-select: none;
   pointer-events: none;
   will-change: transform;
+}
+
+.footer-giant-name-inner {
+  display: inline-block;
 }
 
 [data-theme='light'] .footer-giant-name {
@@ -622,3 +626,35 @@
   }
 }
 
+
+/* ─── Availability pill ──────────────────────────────────────
+   The one place --clr-accent-3 is used, which is what makes it read
+   as a status rather than as another accent. */
+.availability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 18px 0 14px;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid rgba(232, 168, 124, 0.3);
+  border-radius: var(--radius-full);
+  background: rgba(232, 168, 124, 0.06);
+}
+
+.availability-pill .chart-label {
+  color: var(--clr-accent-3);
+  font-size: 0.625rem;
+}
+
+.availability-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clr-accent-3);
+  box-shadow: 0 0 0 0 rgba(232, 168, 124, 0.6);
+  animation: availPulse 2.4s var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .availability-dot { animation: none; }
+}

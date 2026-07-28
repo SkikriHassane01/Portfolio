@@ -3,19 +3,24 @@
    Antigravity Design · scroll-experience · ui-ux-designer
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;900&family=Outfit:wght@100;200;300;400;500;600;700;800;900&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+/* Fonts are preloaded in index.html — an @import here would serialize the
+   font request behind this stylesheet and delay first paint. */
 
-/* ─── Design Tokens ──────────────────────────────────────── */
+/* ─── Design Tokens ──────────────────────────────────────────
+   Direction: "Observation". Colours are derived from stellar
+   classification — the temperature colours real stars are sorted by —
+   rather than from a generic UI palette.
+   ─────────────────────────────────────────────────────────── */
 :root {
   /* Palette — Dark (default) */
-  --clr-bg:          #040406; /* Obsidian Void */
-  --clr-bg-rgb:      4, 4, 6;
-  --clr-bg-mid:      #0D0D14;
+  --clr-bg:          #050308; /* Plum-black — matches the hero frames */
+  --clr-bg-rgb:      5, 3, 8;
+  --clr-bg-mid:      #0C0A14;
   --clr-surface:     rgba(255,255,255,0.04);
   --clr-border:      rgba(245, 245, 240, 0.10);
-  --clr-accent:      #C5A880; /* Burnished Gold-Bronze */
-  --clr-accent-2:    #8B5CF6;
-  --clr-accent-3:    #A78BFA;
+  --clr-accent:      #C5A880; /* K-type — burnished gold, the corduroy jacket */
+  --clr-accent-2:    #A8C0E8; /* A-type — blue-white star */
+  --clr-accent-3:    #E8A87C; /* M-type — warm. Reserved for live status only. */
   --clr-white:       #FFFFFF;
   --clr-text:        #F5F5F0; /* Linen White */
   --clr-text-dim:    #D9D9D3; /* Warm Linen-Grey */
@@ -23,13 +28,20 @@
 
   /* Countdown colour sequence */
   --clr-count-3:     #C5A880;
-  --clr-count-2:     #8B5CF6;
+  --clr-count-2:     #A8C0E8;
   --clr-count-1:     #E2E8F0;
 
-  /* Typography */
+  /* Typography
+     display — Bodoni Moda: Didone, the class 19th-century star atlases
+       (Bode's Uranographia, Burritt's) were set in. Display sizes only.
+     mono — IBM Plex Mono: star charts label everything in mono —
+       designations, coordinates, magnitudes. */
   --font-sans:       'Inter', system-ui, -apple-system, sans-serif;
-  --font-display:    'Outfit', sans-serif;
-  --font-serif:      'Lora', Georgia, serif;
+  --font-display:    'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-mono:       'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Mono chart-label treatment — used for eyebrows, designations, readouts */
+  --tracking-mono:   0.18em;
 
   /* Spacing */
   --space-xs:   4px;
@@ -66,8 +78,8 @@
   --clr-surface:     rgba(0,0,0,0.04);
   --clr-border:      rgba(30, 27, 24, 0.12);
   --clr-accent:      #8C7355; /* Linen Camel */
-  --clr-accent-2:    #7C3AED;
-  --clr-accent-3:    #6D28D9;
+  --clr-accent-2:    #3E5C8A; /* A-type, darkened for contrast on alabaster */
+  --clr-accent-3:    #B5652E; /* M-type warm, darkened. Live status only. */
   --clr-white:       #1E1B18;
   --clr-text:        #1E1B18; /* Dark Espresso */
   --clr-text-dim:    #4A4540; /* Warm Charcoal */
@@ -113,7 +125,29 @@ body {
   border: var(--glass-border);
 }
 
-/* ─── Accessibility — Reduced Motion ─────────────────────── */
+/* ─── Chart label — mono, tracked, small ─────────────────────
+   The register of an astronomical chart: designations, coordinates,
+   magnitudes. Used for eyebrows, readouts, and catalog numbers. */
+.chart-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--clr-text-dim);
+}
+
+/* ─── Focus visibility ───────────────────────────────────────
+   Applies to every interactive element that doesn't define its own. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--clr-accent-2);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Accessibility — Reduced Motion ─────────────────────────
+   NOTE: this only governs CSS. GSAP and canvas animations are gated
+   separately in JS via usePrefersReducedMotion(). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -145,3 +179,58 @@ html.lenis body {
   pointer-events: none;
 }
 
+
+/* ─── Scroll-reveal text mask ────────────────────────────────
+   Section headings wipe in from below a clip edge rather than fading.
+   Applied to the three section <h2>s only — a page-wide reveal would
+   make everything feel the same. */
+.reveal-mask {
+  clip-path: inset(0 0 110% 0);
+  transition: clip-path 1s var(--ease-out);
+}
+
+.reveal-mask.is-revealed {
+  clip-path: inset(0 0 -10% 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-mask { clip-path: none; transition: none; }
+}
+
+/* ─── Spotlight-follow ───────────────────────────────────────
+   A soft highlight tracking the cursor across a card. --mx/--my are
+   written by JS in percentages. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(168, 192, 232, 0.10),
+    transparent 65%
+  );
+}
+
+.spotlight:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight::before { display: none; }
+}
+
+/* ─── Shared pulse animation ─────────────────────────────────
+   Used by ContactFooter's availability dot and SkillsField's
+   "battle-tested" usage marker. */
+@keyframes availPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(232, 168, 124, 0.5); }
+  70%  { box-shadow: 0 0 0 7px rgba(232, 168, 124, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(232, 168, 124, 0); }
+}
