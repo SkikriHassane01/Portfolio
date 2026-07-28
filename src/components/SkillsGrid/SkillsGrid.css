@@ -72,8 +72,6 @@
   border-radius: var(--radius-lg, 24px);
   overflow: hidden;
   background: rgba(5, 3, 8, 0.7);
-  backdrop-filter: var(--glass-blur, blur(16px));
-  -webkit-backdrop-filter: var(--glass-blur, blur(16px));
   border: 1px solid var(--clr-border);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   cursor: grab;
@@ -120,8 +118,6 @@
   min-height: 500px;
   border-radius: 20px;
   background: rgba(14, 11, 22, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 16px;
   display: flex;
@@ -129,6 +125,10 @@
   justify-content: space-between;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   pointer-events: auto;
+
+  /* Promote card elements to dedicated GPU compositor layers */
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 
   /* Smooth transition for offset changes */
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
@@ -156,6 +156,8 @@
 
 .peek-card.is-active {
   border-color: rgba(168, 192, 232, 0.4);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 24px 70px rgba(168, 192, 232, 0.18), 0 0 1px 1px rgba(232, 168, 124, 0.3);
   animation: schemaFloat 6s ease-in-out infinite;
 }

@@ -1,4 +1,6 @@
 import React, { useEffect, useRef } from 'react';
+import { useDebounce } from '../../hooks/useDebounce';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 interface WaveVisualizerCanvasProps {
   className?: string;
@@ -6,6 +8,39 @@ interface WaveVisualizerCanvasProps {
 
 export const WaveVisualizerCanvas: React.FC<WaveVisualizerCanvasProps> = ({ className }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const isVisibleRef = useRef<boolean>(true);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  // IntersectionObserver: Pause canvas redraws when the component scrolls off-screen
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+      },
+      { rootMargin: '200px' },
+    );
+
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
+
+  const handleResize = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const parent = canvas.parentElement;
+    if (parent) {
+      canvas.width = parent.clientWidth;
+      canvas.height = parent.clientHeight;
+    } else {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+  };
+
+  const debouncedResize = useDebounce(handleResize, 150);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -21,17 +56,6 @@ export const WaveVisualizerCanvas: React.FC<WaveVisualizerCanvasProps> = ({ clas
       targetValue: Math.random() * 0.5 + 0.1,
       speed: Math.random() * 0.02 + 0.01,
     }));
-
-    const resizeCanvas = () => {
-      const parent = canvas.parentElement;
-      if (parent) {
-        canvas.width = parent.clientWidth;
-        canvas.height = parent.clientHeight;
-      } else {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-    };
 
     const updateWaveData = () => {
       waveData.forEach((data) => {
@@ -73,22 +97,32 @@ export const WaveVisualizerCanvas: React.FC<WaveVisualizerCanvasProps> = ({ clas
       });
     };
 
-    const animate = () => {
-      time += 0.02;
-      updateWaveData();
+    handleResize();
+
+    // If reduced motion is requested, render one static initial frame and stop
+    if (prefersReducedMotion) {
       draw();
+      return;
+    }
+
+    const animate = () => {
+      // Only execute CPU/GPU math & canvas clears if visible on screen
+      if (isVisibleRef.current) {
+        time += 0.02;
+        updateWaveData();
+        draw();
+      }
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
+    window.addEventListener('resize', debouncedResize);
     animate();
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
+      window.removeEventListener('resize', debouncedResize);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [debouncedResize, prefersReducedMotion]);
 
   return <canvas ref={canvasRef} className={className || 'wave-canvas'} />;
 };
