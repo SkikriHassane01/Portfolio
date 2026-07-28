@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type { FieldOrb } from './useFieldLayout';
 
 export interface GravityFieldOptions {
@@ -90,7 +90,7 @@ export function useGravityField({
 
   // Measure the container synchronously before paint, so orbs don't flash
   // at (0, 0) on first render.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
