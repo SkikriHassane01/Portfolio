@@ -3,6 +3,24 @@
    name + count. Back: skill chips. One card open at a time.  */
 
 /* ─── Section ────────────────────────────────────────────── */
+@keyframes schemaFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.wave-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
 .skills-grid-section {
   position: relative;
   width: 100%;
