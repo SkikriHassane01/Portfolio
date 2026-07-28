@@ -1,151 +1,135 @@
-/* ─── Certifications Section Layout ───────────────────────── */
+/* ─── Certifications — plate archive ─────────────────────────
+   Observations were once catalogued as glass plates in numbered
+   sleeves. Two counter-scrolling rows, speed driven by scroll velocity. */
+
 .certs-section {
-  padding: 100px 0;
-  width: 100%;
-  overflow: hidden;
   position: relative;
-}
-
-.certs-container {
   width: 100%;
+  padding: 9vh 0;
+  overflow: hidden;
 }
 
+/* ─── Header ─────────────────────────────────────────────── */
 .certs-header {
-  margin-bottom: 60px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  padding: 0 6vw;
+  max-width: 640px;
+  margin-bottom: 4vh;
+}
+
+.certs-designation {
+  color: var(--clr-accent);
+  margin-bottom: 14px;
 }
 
 .certs-title {
   font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 56px);
-  font-weight: 800;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
   color: var(--clr-text);
-  margin-bottom: 12px;
-  text-align: center;
 }
 
-.certs-underline {
-  width: 40px;
-  height: 3px;
-  background: var(--clr-accent);
-  border-radius: var(--radius-full);
+.certs-title em {
+  font-style: italic;
+  color: var(--clr-accent);
 }
 
-/* ─── Dual Row Marquee Track ────────────────────────────── */
-.certs-marquee-wrapper {
+/* ─── Rows ───────────────────────────────────────────────── */
+.certs-archive {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  width: 100%;
+  gap: 20px;
+  /* Fade the strip into the page edges rather than cutting it. */
+  -webkit-mask-image: linear-gradient(
+    to right, transparent, #000 9%, #000 91%, transparent
+  );
+  mask-image: linear-gradient(
+    to right, transparent, #000 9%, #000 91%, transparent
+  );
 }
 
-.certs-marquee-row {
-  display: flex;
+.plate-row {
   overflow: hidden;
-  width: 100%;
-  position: relative;
-  user-select: none;
-  mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, white 20%, white 80%, transparent);
 }
 
-.marquee-track {
+.plate-track {
   display: flex;
+  gap: 20px;
   width: max-content;
-  gap: 24px;
-}
-
-/* Keyframes for seamless looping translation */
-.certs-marquee-row.left .marquee-track {
-  animation: marquee-scroll-left 35s linear infinite;
-}
-
-.certs-marquee-row.right .marquee-track {
-  animation: marquee-scroll-right 30s linear infinite;
-}
-
-@keyframes marquee-scroll-left {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(calc(-50% - 12px));
-  }
-}
-
-@keyframes marquee-scroll-right {
-  0% {
-    transform: translateX(calc(-50% - 12px));
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
-/* Pause marquee tracks on hover */
-.certs-marquee-row:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-/* ─── Certification Badge Design ────────────────────────── */
-.cert-badge {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 28px;
-  border-radius: var(--radius-lg);
-  min-width: 320px;
-  max-width: 380px;
-  transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
-  border: var(--glass-border);
   will-change: transform;
 }
 
-.cert-badge:hover {
-  transform: scale(1.04);
+/* ─── A single plate ─────────────────────────────────────── */
+.plate {
+  display: flex;
+  align-items: stretch;
+  width: 340px;
+  flex-shrink: 0;
+  border: 1px solid var(--clr-border);
+  border-radius: 3px; /* plates are square-cornered objects */
+  background: rgba(var(--clr-bg-rgb), 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+
+.plate-row:hover .plate:hover {
   border-color: var(--clr-accent);
+  transform: translateY(-3px);
 }
 
-.cert-icon {
-  font-size: 28px;
+/* The sleeve edge — a plate held in its sleeve. */
+.plate-edge {
+  width: 5px;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--clr-accent) 0 3px,
+    transparent 3px 8px
+  );
+  opacity: 0.45;
+  border-radius: 3px 0 0 3px;
 }
 
-.cert-info {
+.plate-body {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
+  padding: 18px 20px;
+  min-width: 0;
 }
 
-.cert-title {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--clr-text);
-  line-height: 1.35;
+.plate-designation {
+  color: var(--clr-accent-2);
+  letter-spacing: 0.2em;
 }
 
-.cert-issuer {
+.plate-title {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 0.9rem;
   font-weight: 500;
-  color: var(--clr-text-dim);
+  line-height: 1.4;
+  color: var(--clr-text);
 }
 
-/* ─── Responsive Breakpoints ────────────────────────────── */
-@media (max-width: 768px) {
-  .certs-section {
-    padding: 80px 0;
+.plate-issuer {
+  color: var(--clr-text-dim);
+  opacity: 0.75;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 600px) {
+  .certs-section { padding: 80px 0; }
+  .plate { width: 280px; }
+}
+
+@media (max-width: 400px) {
+  .plate {
+    width: 240px;
   }
-  .certs-marquee-row.left .marquee-track {
-    animation-duration: 25s;
-  }
-  .certs-marquee-row.right .marquee-track {
-    animation-duration: 22s;
-  }
-  .cert-badge {
-    min-width: 280px;
-    padding: 16px 20px;
+  .plate-body {
+    padding: 14px 16px;
   }
 }

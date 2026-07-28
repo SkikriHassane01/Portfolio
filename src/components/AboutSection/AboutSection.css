@@ -1,185 +1,265 @@
-/* ─── About Section Layout ───────────────────────────────── */
+/* ─── About — bento grid with 3D portrait ────────────────────
+   The portrait tilts toward the cursor. */
+
 .about-section {
-  padding: 120px 5vw;
-  max-width: 1200px;
-  margin: 0 auto;
   position: relative;
-  overflow: hidden;
-}
-
-.about-container {
   width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 14vh 6vw;
 }
 
-.about-header {
-  margin-bottom: 60px;
+/* ─── Header ───────────────────────────────────────────────── */
+.section-header {
+  margin-bottom: 6vh;
+}
+.section-eyebrow {
+  color: var(--clr-accent);
+  margin-bottom: 8px;
 }
 
-.about-title {
-  font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 56px);
-  font-weight: 800;
-  color: var(--clr-text);
-  margin-bottom: 12px;
-}
-
-.about-underline {
-  width: 40px;
-  height: 3px;
-  background: var(--clr-accent);
-  border-radius: var(--radius-full);
-}
-
-.about-content {
+/* ─── Bento ──────────────────────────────────────────────────
+   Sized by importance, not evenly. The portrait is the anchor. */
+.about-bento {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: clamp(40px, 6vw, 100px);
-  align-items: start;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    'portrait bio      bio'
+    'portrait stats    education'
+    'languages stats   education';
+  gap: 16px;
 }
 
-/* ─── Left Side: Bio & Education ────────────────────────── */
-.about-left {
+.bento-cell {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  background: rgba(var(--clr-bg-rgb), 0.42);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 28px;
+}
+
+/* ─── Portrait ───────────────────────────────────────────── */
+.cell-portrait {
+  grid-area: portrait;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  min-height: 420px;
+  cursor: crosshair;
+  /* 3D setup */
+  perspective: 800px;
+  transform-style: preserve-3d;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+/* Base layer: the photograph. */
+.portrait-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 30%;
+  display: block;
+  filter: saturate(0.85) contrast(1.04);
+}
+
+/* ─── Bio ────────────────────────────────────────────────── */
+.cell-bio {
+  grid-area: bio;
   display: flex;
   flex-direction: column;
-  gap: 48px;
+  justify-content: center;
+  gap: 14px;
+}
+
+.about-eyebrow { color: var(--clr-accent); }
+
+.about-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--clr-text);
 }
 
 .about-bio {
-  font-family: var(--font-serif);
-  font-size: clamp(16px, 1.8vw, 20px);
-  font-weight: 400;
+  font-size: 0.94rem;
   line-height: 1.7;
   color: var(--clr-text-dim);
+  max-width: 62ch;
 }
 
-.about-education {
+/* ─── Stats ──────────────────────────────────────────────── */
+.cell-stats {
+  grid-area: stats;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  justify-content: center;
+  gap: 26px;
 }
 
-.education-title {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--clr-text);
-}
-
-.education-list {
+.stat {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-}
-
-.education-item {
-  border-left: 2px solid var(--clr-border);
-  padding-left: 20px;
-  position: relative;
-}
-
-.education-item::before {
-  content: '';
-  position: absolute;
-  left: -5px;
-  top: 6px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--clr-accent);
-  box-shadow: 0 0 8px var(--clr-accent);
-}
-
-.edu-period {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--clr-accent);
-  display: block;
-  margin-bottom: 4px;
-}
-
-.edu-degree {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--clr-text);
-  margin-bottom: 4px;
-}
-
-.edu-inst {
-  font-family: var(--font-serif);
-  font-size: 15px;
-  color: var(--clr-text-dim);
-}
-
-/* ─── Right Side: Stat Cards ───────────────────────────── */
-.about-right {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  perspective: 1000px;
-}
-
-.stat-card {
-  border-radius: var(--radius-lg);
-  padding: 28px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border-left: 3px solid var(--clr-accent) !important;
-  transition: transform 0.4s var(--ease-out), border-color 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
-  will-change: transform;
+  gap: 5px;
 }
 
 .stat-num {
   font-family: var(--font-display);
-  font-size: clamp(40px, 5vw, 56px);
-  font-weight: 900;
-  color: var(--clr-accent);
+  font-size: clamp(2rem, 3.4vw, 2.9rem);
+  font-weight: 500;
   line-height: 1;
+  color: var(--clr-accent);
 }
 
-.stat-label {
-  font-family: var(--font-sans);
-  font-size: 13px;
+/* ─── Education ──────────────────────────────────────────── */
+.cell-education {
+  grid-area: education;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cell-heading {
+  color: var(--clr-accent);
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--clr-border);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
+  font-size: 1.1rem;
+}
+
+.edu { display: flex; flex-direction: column; gap: 4px; }
+.edu-period { color: var(--clr-accent-2); }
+
+.edu-degree {
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--clr-text);
+}
+
+.edu-inst {
+  font-size: 0.82rem;
+  line-height: 1.45;
   color: var(--clr-text-dim);
 }
 
-/* ─── Responsive Breakpoints ────────────────────────────── */
-@media (max-width: 1024px) {
-  .about-content {
-    gap: 40px;
+/* ─── Languages ──────────────────────────────────────────── */
+.cell-languages {
+  grid-area: languages;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lang-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.lang {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.lang-name {
+  font-size: 0.88rem;
+  color: var(--clr-text);
+  white-space: nowrap;
+}
+
+/* Leader dots, as in a chart legend. */
+.lang-dots {
+  flex: 1;
+  height: 1px;
+  background-image: linear-gradient(to right, var(--clr-border) 40%, transparent 0);
+  background-size: 5px 1px;
+  background-repeat: repeat-x;
+  transform: translateY(-3px);
+}
+
+.lang-level { color: var(--clr-accent); white-space: nowrap; }
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 1000px) {
+  .about-bento {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      'portrait  bio'
+      'portrait  stats'
+      'education languages';
   }
 }
 
-@media (max-width: 768px) {
-  .about-section {
-    padding: 80px 5vw;
-  }
-  .about-content {
+@media (max-width: 700px) {
+  .about-section { padding: 80px 6vw; }
+
+  .about-bento {
     grid-template-columns: 1fr;
-    gap: 48px;
+    grid-template-areas:
+      'portrait'
+      'bio'
+      'stats'
+      'education'
+      'languages';
   }
-  .about-right {
+
+  .cell-portrait { min-height: 340px; }
+  .bento-cell { padding: 22px; }
+
+  .cell-stats {
     flex-direction: row;
-    flex-wrap: wrap;
-    gap: 16px;
-  }
-  .stat-card {
-    flex: 1 1 calc(50% - 8px);
-    min-width: 150px;
-    padding: 20px 24px;
+    justify-content: space-between;
+    gap: 14px;
   }
 }
 
 @media (max-width: 480px) {
-  .about-right {
-    flex-direction: column;
+  .about-section {
+    padding: 60px 5vw;
   }
-  .stat-card {
-    flex: 1 1 100%;
+
+  .cell-stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
   }
+
+  .stat {
+    min-width: 100px;
+  }
+
+  .cell-portrait {
+    min-height: 280px;
+  }
+
+  .about-tagline {
+    font-size: clamp(1.4rem, 5vw, 2rem);
+  }
+}
+
+/* Reveal. Driven by IntersectionObserver in AboutSection.tsx, which sets
+   --reveal-delay per cell to stagger them. */
+.bento-cell {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s var(--ease-out) var(--reveal-delay, 0s),
+              transform 0.7s var(--ease-out) var(--reveal-delay, 0s);
+}
+
+.bento-cell.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-cell { opacity: 1; transform: none; transition: none; }
 }
