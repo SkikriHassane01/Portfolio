@@ -88,26 +88,37 @@ export const SkillOrbit: React.FC<SkillOrbitProps> = ({
     <div className="skill-orbit-box" aria-label={`${category.name} interactive skill orbits`}>
       <div className="visual-grid-bg" />
 
-      {/* Orbit tracks (decorative SVG circles) */}
-      <svg className="visual-svg-tracks" viewBox="0 0 200 200" fill="none">
-        {isMultiRing ? (
-          <>
-            <circle cx="100" cy="100" r="42" stroke="rgba(168, 192, 232, 0.25)" strokeWidth="1" strokeDasharray="3 3" />
-            <circle cx="100" cy="100" r="72" stroke="rgba(232, 168, 124, 0.25)" strokeWidth="1" strokeDasharray="4 4" />
-          </>
-        ) : (
-          <circle cx="100" cy="100" r="56" stroke="rgba(168, 192, 232, 0.25)" strokeWidth="1" strokeDasharray="3 3" />
-        )}
-      </svg>
+      {/* Inner Glowing Orbit Track Ring */}
+      <div
+        className="orbit-glow-ring inner-glow-ring"
+        style={{
+          width: isMultiRing ? 'calc(var(--card-width, 360px) * 0.44)' : 'calc(var(--card-width, 360px) * 0.60)',
+          height: isMultiRing ? 'calc(var(--card-width, 360px) * 0.44)' : 'calc(var(--card-width, 360px) * 0.60)',
+        }}
+      />
 
-      {/* Center Icon (Category Emoji) */}
+      {/* Outer Glowing Orbit Track Ring */}
+      {isMultiRing && (
+        <div
+          className="orbit-glow-ring outer-glow-ring"
+          style={{
+            width: 'calc(var(--card-width, 360px) * 0.72)',
+            height: 'calc(var(--card-width, 360px) * 0.72)',
+            animationDelay: '1.5s',
+          }}
+        />
+      )}
+
+      {/* Center Glowing Hub */}
       <div className="visual-icon-container center-orbit-node">
+        <div className="center-glow-cyan" />
+        <div className="center-glow-purple" />
         <span className="visual-emoji" role="img" aria-hidden="true">
           {category.icon}
         </span>
       </div>
 
-      {/* Inner Ring (Clockwise / 18s) */}
+      {/* Inner Ring Nodes */}
       <div className="orbit-ring inner-ring">
         {renderRing(
           innerItems,
@@ -117,7 +128,7 @@ export const SkillOrbit: React.FC<SkillOrbitProps> = ({
         )}
       </div>
 
-      {/* Outer Ring (Counter-clockwise / 26s) */}
+      {/* Outer Ring Nodes */}
       {isMultiRing && (
         <div className="orbit-ring outer-ring">
           {renderRing(
