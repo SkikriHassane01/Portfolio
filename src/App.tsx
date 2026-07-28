@@ -4,7 +4,7 @@ import { ThemeToggle } from './components/ThemeToggle/ThemeToggle';
 import { Navbar } from './components/Navbar/Navbar';
 import { AboutSection } from './components/AboutSection/AboutSection';
 import { ExperienceTimeline } from './components/ExperienceTimeline/ExperienceTimeline';
-import { SkillsField } from './components/SkillsField/SkillsField';
+import { SkillsGrid } from './components/SkillsGrid/SkillsGrid';
 import { ProjectsShowcase } from './components/ProjectsShowcase/ProjectsShowcase';
 import { CertificationsMarquee } from './components/CertificationsMarquee/CertificationsMarquee';
 import { ContactFooter } from './components/ContactFooter/ContactFooter';
@@ -78,7 +78,7 @@ function App(): React.ReactElement {
             <FrameScrubber theme={theme} frames={frames} />
             <AboutSection />
             <ExperienceTimeline />
-            <SkillsField />
+            <SkillsGrid />
             <ProjectsShowcase />
             <CertificationsMarquee />
             <ContactFooter />
