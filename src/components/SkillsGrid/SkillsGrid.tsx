@@ -1,10 +1,29 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { SKILLS, EXPERIENCES } from '../../data/portfolio-data';
 import { computeSkillUsage } from '../../hooks/useSkillUsage';
+import { useDebounce } from '../../hooks/useDebounce';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { useReveal } from '../../hooks/useReveal';
 import { WaveVisualizerCanvas } from './WaveVisualizerCanvas';
 import './SkillsGrid.css';
+
+interface CarouselConfig {
+  visibleRange: number;
+  cardWidth: number;
+  cardStep: number;
+}
+
+const CAROUSEL_BREAKPOINTS: Array<{ minWidth: number } & CarouselConfig> = [
+  { minWidth: 1400, visibleRange: 2, cardWidth: 360, cardStep: 400 },
+  { minWidth: 900, visibleRange: 1, cardWidth: 360, cardStep: 410 },
+  { minWidth: 600, visibleRange: 1, cardWidth: 290, cardStep: 310 },
+  { minWidth: 0, visibleRange: 0, cardWidth: 300, cardStep: 0 },
+];
+
+function getCarouselConfig(width: number): CarouselConfig {
+  const match = CAROUSEL_BREAKPOINTS.find((bp) => width >= bp.minWidth);
+  return match ?? CAROUSEL_BREAKPOINTS[CAROUSEL_BREAKPOINTS.length - 1];
+}
 
 const usage = computeSkillUsage(SKILLS, EXPERIENCES);
 const usageMap = new Map(usage.map((u) => [`${u.categoryId}:${u.skill}`, u]));
@@ -15,6 +34,9 @@ export const SkillsGrid: React.FC = () => {
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
   const [startX, setStartX] = useState(0);
+  const [carouselConfig, setCarouselConfig] = useState<CarouselConfig>(() =>
+    getCarouselConfig(typeof window !== 'undefined' ? window.innerWidth : 1200),
+  );
 
   const prefersReducedMotion = usePrefersReducedMotion();
   const titleRef = useReveal<HTMLHeadingElement>();
@@ -23,7 +45,19 @@ export const SkillsGrid: React.FC = () => {
 
   const N = SKILLS.length;
 
-  // Auto-play 3-second interval (down from 5s per spec)
+  // Responsive window resize listener debounced via existing useDebounce hook
+  const handleResize = useCallback(() => {
+    setCarouselConfig(getCarouselConfig(window.innerWidth));
+  }, []);
+
+  const debouncedResize = useDebounce(handleResize, 150);
+
+  useEffect(() => {
+    window.addEventListener('resize', debouncedResize);
+    return () => window.removeEventListener('resize', debouncedResize);
+  }, [debouncedResize]);
+
+  // Auto-play 3-second interval
   useEffect(() => {
     if (prefersReducedMotion || isPaused || isDragging) return;
 
@@ -46,7 +80,7 @@ export const SkillsGrid: React.FC = () => {
     setActiveIndex(index);
   }, []);
 
-  // Drag gesture handlers (snaps to next/prev on release if dragged far enough)
+  // Drag gesture handlers
   const handleMouseDown = (e: React.MouseEvent) => {
     setIsDragging(true);
     setStartX(e.clientX);
@@ -121,6 +155,12 @@ export const SkillsGrid: React.FC = () => {
       <div
         ref={viewportRef}
         className={`skills-peek-viewport${isDragging ? ' is-dragging' : ''}`}
+        style={
+          {
+            '--card-width': `${carouselConfig.cardWidth}px`,
+            '--card-step': `${carouselConfig.cardStep}px`,
+          } as React.CSSProperties
+        }
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={handleMouseLeave}
         onMouseDown={handleMouseDown}
@@ -136,8 +176,9 @@ export const SkillsGrid: React.FC = () => {
           {SKILLS.map((cat, idx) => {
             // Compute circular distance relative to activeIndex
             const offset = ((idx - activeIndex + N + Math.floor(N / 2)) % N) - Math.floor(N / 2);
+            const absOffset = Math.abs(offset);
             const isCenter = offset === 0;
-            const isVisible = Math.abs(offset) <= 2;
+            const isVisible = absOffset <= carouselConfig.visibleRange;
 
             if (!isVisible) return null;
 
@@ -154,10 +195,13 @@ export const SkillsGrid: React.FC = () => {
                 ]
                   .filter(Boolean)
                   .join(' ')}
-                style={{
-                  '--offset': offset,
-                  '--drag-px': `${dragOffset}px`,
-                } as React.CSSProperties}
+                style={
+                  {
+                    '--offset': offset,
+                    '--abs-offset': absOffset,
+                    '--drag-px': `${dragOffset}px`,
+                  } as React.CSSProperties
+                }
                 role="button"
                 tabIndex={0}
                 aria-selected={isCenter}

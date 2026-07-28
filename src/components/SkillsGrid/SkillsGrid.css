@@ -111,13 +111,11 @@
 }
 
 .peek-card {
-  --card-width: 360px;
-
   position: absolute;
   top: 50%;
   left: 50%;
-  width: var(--card-width);
-  margin-left: calc(var(--card-width) / -2);
+  width: var(--card-width, 360px);
+  margin-left: calc(var(--card-width, 360px) / -2);
   margin-top: -250px;
   min-height: 500px;
   border-radius: 20px;
@@ -138,16 +136,16 @@
               filter 0.5s ease,
               border-color 0.3s ease;
 
-  /* Compute position based on inline CSS variable --offset */
+  /* Compute position using --offset, --abs-offset, and --card-step from JS */
   transform: translate3d(
-    calc(var(--offset) * 410px + var(--drag-px, 0px)),
+    calc(var(--offset) * var(--card-step, 400px) + var(--drag-px, 0px)),
     0,
     0
-  ) scale(calc(1 - Math.abs(var(--offset)) * 0.12));
+  ) scale(calc(1 - var(--abs-offset, 0) * 0.12));
 
-  opacity: calc(1 - Math.abs(var(--offset)) * 0.45);
-  filter: blur(calc(Math.abs(var(--offset)) * 3px));
-  z-index: calc(10 - Math.abs(var(--offset)));
+  opacity: calc(1 - var(--abs-offset, 0) * 0.35);
+  filter: blur(calc(var(--abs-offset, 0) * 3px));
+  z-index: calc(10 - var(--abs-offset, 0));
 }
 
 [data-theme='light'] .peek-card {
@@ -182,7 +180,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Gradient border via padding box trick */
   border: 1.5px solid transparent;
   background-image: linear-gradient(#07050d, #07050d),
                     linear-gradient(135deg, var(--clr-accent-2, #A8C0E8), var(--clr-accent-3, #E8A87C));
@@ -284,7 +281,6 @@
   gap: 6px;
 }
 
-/* Reuse existing chip styles */
 .schema-chip {
   position: relative;
   display: inline-flex;
@@ -402,7 +398,7 @@
   box-shadow: 0 0 12px var(--clr-accent);
 }
 
-/* ─── Mobile Responsiveness ──────────────────────────────── */
+/* ─── Mobile & Tablet Adjustments ────────────────────────── */
 @media (max-width: 767px) {
   .skills-grid-section {
     padding: 60px 5vw;
@@ -413,16 +409,9 @@
   }
 
   .peek-card {
-    --card-width: 290px;
     margin-top: -220px;
     min-height: 440px;
     padding: 14px;
-
-    transform: translate3d(
-      calc(var(--offset) * 310px + var(--drag-px, 0px)),
-      0,
-      0
-    ) scale(calc(1 - Math.abs(var(--offset)) * 0.12));
   }
 
   .peek-card-visual {
