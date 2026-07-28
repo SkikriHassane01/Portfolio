@@ -1,4 +1,4 @@
-/* ─── Skills — Wave Visualizer & Carousel Showcase ─────────── */
+/* ─── Skills — Schema Wave Visualizer Peek Carousel ─────────── */
 
 /* ─── Section Layout ─────────────────────────────────────── */
 .skills-grid-section {
@@ -43,183 +43,345 @@
   max-width: 46ch;
 }
 
-/* ─── Floating Canvas Keyframes ──────────────────────────── */
+/* ─── Keyframe Animations ────────────────────────────────── */
 @keyframes schemaFloat {
   0%, 100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-8px);
   }
 }
 
-.wave-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
+@keyframes availPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
 }
 
-/* ─── Main Stage (21SDDOTEV / Schema Visualizer Card) ───── */
-.schema-showcase-stage {
+/* ─── Peek Carousel Viewport ──────────────────────────────── */
+.skills-peek-viewport {
   position: relative;
   width: 100%;
-  min-height: 320px;
-  border-radius: var(--radius-xl, 24px);
+  height: 580px;
+  border-radius: var(--radius-lg, 24px);
   overflow: hidden;
-  background: rgba(10, 8, 16, 0.7);
+  background: rgba(5, 3, 8, 0.7);
   backdrop-filter: var(--glass-blur, blur(16px));
   -webkit-backdrop-filter: var(--glass-blur, blur(16px));
-  border: 1px solid rgba(197, 168, 128, 0.25);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 32px;
-  animation: schemaFloat 6s ease-in-out infinite;
+  border: 1px solid var(--clr-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+  user-select: none;
 }
 
-[data-theme='light'] .schema-showcase-stage {
+[data-theme='light'] .skills-peek-viewport {
   background: rgba(248, 246, 242, 0.85);
-  border-color: rgba(140, 115, 85, 0.25);
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
 }
 
-.schema-stage-canvas {
+.skills-peek-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.peek-viewport-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.85;
+  opacity: 0.75;
 }
 
-.schema-stage-overlay {
-  position: relative;
+/* ─── Peek Cards Container & Positioning ──────────────────── */
+.peek-cards-container {
+  position: absolute;
+  inset: 0;
   z-index: 2;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.peek-card {
+  --card-width: 360px;
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card-width);
+  margin-left: calc(var(--card-width) / -2);
+  margin-top: -250px;
+  min-height: 500px;
+  border-radius: 20px;
+  background: rgba(14, 11, 22, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 16px;
+  display: flex;
   flex-direction: column;
-  height: 100%;
   justify-content: space-between;
-  gap: 24px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  pointer-events: auto;
+
+  /* Smooth transition for offset changes */
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.5s ease,
+              filter 0.5s ease,
+              border-color 0.3s ease;
+
+  /* Compute position based on inline CSS variable --offset */
+  transform: translate3d(
+    calc(var(--offset) * 410px + var(--drag-px, 0px)),
+    0,
+    0
+  ) scale(calc(1 - Math.abs(var(--offset)) * 0.12));
+
+  opacity: calc(1 - Math.abs(var(--offset)) * 0.45);
+  filter: blur(calc(Math.abs(var(--offset)) * 3px));
+  z-index: calc(10 - Math.abs(var(--offset)));
 }
 
-.schema-stage-header {
+[data-theme='light'] .peek-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
+}
+
+.peek-card.is-active {
+  border-color: rgba(168, 192, 232, 0.4);
+  box-shadow: 0 24px 70px rgba(168, 192, 232, 0.18), 0 0 1px 1px rgba(232, 168, 124, 0.3);
+  animation: schemaFloat 6s ease-in-out infinite;
+}
+
+.peek-card.is-peeking {
+  cursor: pointer;
+}
+
+.peek-card.is-peeking:hover {
+  opacity: 0.85;
+  filter: blur(0px);
+}
+
+/* ─── 1. Card Visual Box (Grid & Gradient Border) ────────── */
+.peek-card-visual {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #07050d;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  /* Gradient border via padding box trick */
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(#07050d, #07050d),
+                    linear-gradient(135deg, var(--clr-accent-2, #A8C0E8), var(--clr-accent-3, #E8A87C));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: inset 0 0 20px rgba(168, 192, 232, 0.15);
 }
 
-.schema-stage-badge {
+[data-theme='light'] .peek-card-visual {
+  background-image: linear-gradient(#f4f0eb, #f4f0eb),
+                    linear-gradient(135deg, var(--clr-accent-2, #3E5C8A), var(--clr-accent-3, #B5652E));
+}
+
+.visual-grid-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+                    linear-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.visual-icon-container {
+  position: relative;
+  z-index: 2;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
-.schema-stage-icon {
-  font-size: 28px;
+.visual-emoji {
+  font-size: 32px;
   line-height: 1;
 }
 
-.schema-stage-domain {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--clr-text);
-  letter-spacing: -0.01em;
+.visual-svg-connectors {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.6;
 }
 
-.schema-stage-status {
+/* ─── Card Divider ───────────────────────────────────────── */
+.peek-card-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  margin: 12px 0;
+}
+
+/* ─── 2-5. Card Body Content ─────────────────────────────── */
+.peek-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.peek-card-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-full, 9999px);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--clr-accent-2, #A8C0E8);
+  background: rgba(168, 192, 232, 0.12);
+  border: 1px solid rgba(168, 192, 232, 0.3);
+}
+
+.peek-card-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--clr-text);
+  margin: 2px 0 0;
+}
+
+.peek-card-description {
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--clr-text-dim);
+  margin-bottom: 8px;
+}
+
+.peek-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Reuse existing chip styles */
+.schema-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: var(--clr-text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-full, 9999px);
+  backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+}
+
+[data-theme='light'] .schema-chip {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.schema-chip-used {
+  border-color: rgba(197, 168, 128, 0.5);
+  box-shadow: 0 0 10px rgba(197, 168, 128, 0.15);
+}
+
+.schema-chip-indicator {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--clr-accent);
+}
+
+/* ─── 6. Card Footer ──────────────────────────────────────── */
+.peek-card-footer {
   display: flex;
   align-items: center;
-  gap: 8px;
-  background: rgba(197, 168, 128, 0.1);
+  justify-content: space-between;
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.peek-card-next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 6px 14px;
+  border-radius: var(--radius-md, 10px);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--clr-accent-2, #A8C0E8);
+  background: rgba(168, 192, 232, 0.12);
+  border: 1px solid rgba(168, 192, 232, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.peek-card-next-btn:hover {
+  background: rgba(168, 192, 232, 0.22);
+  transform: translateX(2px);
+}
+
+.peek-card-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
   border-radius: var(--radius-full, 9999px);
-  border: 1px solid rgba(197, 168, 128, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .live-signal-pulse {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: #10b981;
-  box-shadow: 0 0 10px #10b981;
+  box-shadow: 0 0 8px #10b981;
   animation: availPulse 2s ease-in-out infinite;
 }
 
 .live-signal-label {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.12em;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
   color: var(--clr-text-dim);
 }
 
-.schema-stage-body {
-  margin: 16px 0;
-}
-
-.schema-stage-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.schema-chip {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.03em;
-  color: var(--clr-text);
-  background: rgba(15, 12, 24, 0.65);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-full, 9999px);
-  backdrop-filter: blur(4px);
-  transition: all 0.25s ease;
-}
-
-[data-theme='light'] .schema-chip {
-  background: rgba(255, 255, 255, 0.7);
-}
-
-.schema-chip-used {
-  border-color: rgba(197, 168, 128, 0.5);
-  box-shadow: 0 0 14px rgba(197, 168, 128, 0.15);
-}
-
-.schema-chip-indicator {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--clr-accent);
-}
-
-.schema-stage-footer {
+/* ─── Indicator Dots Below Viewport ───────────────────────── */
+.skills-carousel-dots {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-top: 16px;
-  border-top: 1px solid var(--clr-border);
-}
-
-.schema-meta-count {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: var(--tracking-mono);
-  color: var(--clr-text-dim);
-}
-
-.schema-carousel-nav {
-  display: flex;
-  align-items: center;
+  justify-content: center;
   gap: 8px;
+  margin-top: 8px;
 }
 
 .carousel-dot {
@@ -240,152 +402,39 @@
   box-shadow: 0 0 12px var(--clr-accent);
 }
 
-/* ─── Carousel Track & Cards ─────────────────────────────── */
-.skills-carousel-track {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  padding: 12px 4px 24px;
-  scroll-behavior: smooth;
-  cursor: grab;
-  user-select: none;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.skills-carousel-track::-webkit-scrollbar {
-  display: none;
-}
-
-.skills-carousel-track.is-dragging {
-  cursor: grabbing;
-  scroll-behavior: auto;
-}
-
-.schema-card-item {
-  flex: 0 0 260px;
-  min-height: 180px;
-  border-radius: var(--radius-lg, 16px);
-  position: relative;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--clr-border);
-  padding: 20px;
-  cursor: pointer;
-  transition: all 0.35s var(--ease-out);
-  outline: none;
-}
-
-.schema-card-item.is-active {
-  border-color: var(--clr-accent);
-  background: rgba(197, 168, 128, 0.08);
-  box-shadow: 0 12px 32px rgba(197, 168, 128, 0.18);
-  transform: translateY(-4px);
-}
-
-.schema-card-item:hover:not(.is-active) {
-  border-color: rgba(197, 168, 128, 0.4);
-  transform: translateY(-2px);
-}
-
-.schema-card-glow {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  background: radial-gradient(circle at top right, rgba(197, 168, 128, 0.15), transparent 70%);
-}
-
-.schema-card-item.is-active .schema-card-glow {
-  opacity: 1;
-}
-
-.schema-card-inner {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  height: 100%;
-  justify-content: space-between;
-}
-
-.schema-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.schema-card-icon-ring {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(197, 168, 128, 0.12);
-  border: 1px solid rgba(197, 168, 128, 0.2);
-}
-
-.schema-card-emoji {
-  font-size: 22px;
-  line-height: 1;
-}
-
-.schema-card-count {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: var(--tracking-mono);
-  color: var(--clr-text-dim);
-}
-
-.schema-card-title {
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: var(--clr-text);
-  margin: 4px 0 0;
-}
-
-.schema-card-chips-preview {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.schema-mini-pill {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  padding: 3px 8px;
-  border-radius: var(--radius-full, 9999px);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--clr-border);
-  color: var(--clr-text-dim);
-}
-
-.schema-mini-more {
-  color: var(--clr-accent);
-  border-color: rgba(197, 168, 128, 0.3);
-}
-
-/* ─── Media Queries ──────────────────────────────────────── */
+/* ─── Mobile Responsiveness ──────────────────────────────── */
 @media (max-width: 767px) {
   .skills-grid-section {
     padding: 60px 5vw;
   }
 
-  .schema-showcase-stage {
-    min-height: 280px;
-    padding: 24px;
+  .skills-peek-viewport {
+    height: 520px;
   }
 
-  .schema-stage-domain {
-    font-size: 1.25rem;
+  .peek-card {
+    --card-width: 290px;
+    margin-top: -220px;
+    min-height: 440px;
+    padding: 14px;
+
+    transform: translate3d(
+      calc(var(--offset) * 310px + var(--drag-px, 0px)),
+      0,
+      0
+    ) scale(calc(1 - Math.abs(var(--offset)) * 0.12));
   }
 
-  .schema-card-item {
-    flex: 0 0 220px;
-    padding: 16px;
+  .peek-card-visual {
+    height: 140px;
+  }
+
+  .visual-icon-container {
+    width: 50px;
+    height: 50px;
+  }
+
+  .visual-emoji {
+    font-size: 24px;
   }
 }

@@ -15,6 +15,7 @@ export interface SkillCategory {
   id: string;
   name: string;
   icon: string; // emoji
+  description: string;
   items: string[];
 }
 
@@ -40,7 +41,15 @@ export const PERSONAL = {
   phone: '+212 635 607 145',
   linkedin: 'linkedin.com/in/hassane-skikri',
   github: 'github.com/SkikriHassane01',
+  location: 'Fez, Morocco',
   bio: 'Computer Science Engineering student at ENSA Fez, specializing in Artificial Intelligence, Deep Learning, and Generative AI. Hands-on experience building LLM-based pipelines, computer vision systems, and autonomous AI agents using PyTorch, LangChain, and RAG architectures.',
+  /** One line, used where the full bio is too long. */
+  tagline: 'I build systems that find structure in noise.',
+  availability: {
+    open: true,
+    label: 'Open to AI engineering roles',
+    detail: 'Morocco or remote · from 2026',
+  },
 } as const;
 
 // ── Education ────────────────────────────────────────────────
@@ -123,14 +132,14 @@ export const EXPERIENCES: Experience[] = [
 
 // ── Skills ───────────────────────────────────────────────────
 export const SKILLS: SkillCategory[] = [
-  { id: 'lang', name: 'Languages', icon: '💻', items: ['Python', 'Java', 'SQL'] },
-  { id: 'ml', name: 'Machine Learning', icon: '🧠', items: ['Supervised & Unsupervised Learning', 'Ensemble Models', 'Scikit-learn'] },
-  { id: 'dl', name: 'Deep Learning & CV', icon: '👁️', items: ['PyTorch', 'TensorFlow', 'CNN', 'Transformers', 'RNN', 'OpenCV', 'YOLO', 'U-Net'] },
-  { id: 'genai', name: 'Generative AI & LLM', icon: '✨', items: ['Transformer Architectures', 'Fine-tuning', 'RAG', 'LangChain', 'LangGraph', 'AI Agents'] },
-  { id: 'viz', name: 'Data Visualization', icon: '📊', items: ['Power BI', 'Tableau', 'Excel', 'VBA', 'Matplotlib', 'Seaborn', 'Plotly'] },
-  { id: 'db', name: 'Databases', icon: '🗄️', items: ['MySQL', 'Oracle DB', 'SQL Server', 'ChromaDB', 'Pinecone'] },
-  { id: 'fw', name: 'Frameworks & APIs', icon: '⚡', items: ['FastAPI', 'Flask', 'Django', 'Streamlit', 'React', 'RESTful APIs'] },
-  { id: 'devops', name: 'Tools & DevOps', icon: '🔧', items: ['Git', 'Docker', 'MLFlow', 'AWS', 'Azure'] },
+  { id: 'lang', name: 'Languages', icon: '💻', description: 'Core languages for building reliable, production-grade software — from scripting to structured data.', items: ['Python', 'Java', 'SQL'] },
+  { id: 'ml', name: 'Machine Learning', icon: '🧠', description: 'Classical algorithms and ensemble techniques for prediction, classification, and pattern discovery.', items: ['Supervised & Unsupervised Learning', 'Ensemble Models', 'Scikit-learn'] },
+  { id: 'dl', name: 'Deep Learning & CV', icon: '👁️', description: 'Neural architectures and vision pipelines for image understanding and real-time detection.', items: ['PyTorch', 'TensorFlow', 'CNN', 'Transformers', 'RNN', 'OpenCV', 'YOLO', 'U-Net'] },
+  { id: 'genai', name: 'Generative AI & LLM', icon: '✨', description: 'LLM pipelines, retrieval-augmented generation, and autonomous agents built on modern transformer stacks.', items: ['Transformer Architectures', 'Fine-tuning', 'RAG', 'LangChain', 'LangGraph', 'AI Agents'] },
+  { id: 'viz', name: 'Data Visualization', icon: '📊', description: 'Turning raw numbers into clear, decision-ready dashboards, interactive plots, and reports.', items: ['Power BI', 'Tableau', 'Excel', 'VBA', 'Matplotlib', 'Seaborn', 'Plotly'] },
+  { id: 'db', name: 'Databases', icon: '🗄️', description: 'Designing, querying, and maintaining relational and vector data stores at scale.', items: ['MySQL', 'Oracle DB', 'SQL Server', 'ChromaDB', 'Pinecone'] },
+  { id: 'fw', name: 'Frameworks & APIs', icon: '⚡', description: 'Full-stack frameworks and RESTful APIs connecting intelligent models to usable interfaces.', items: ['FastAPI', 'Flask', 'Django', 'Streamlit', 'React', 'RESTful APIs'] },
+  { id: 'devops', name: 'Tools & DevOps', icon: '🔧', description: 'Version control, containerization, and cloud infrastructure for deploying production AI.', items: ['Git', 'Docker', 'MLFlow', 'AWS', 'Azure'] },
 ];
 
 // ── Certifications ───────────────────────────────────────────
