@@ -23,30 +23,12 @@ export interface TimelineEvent {
 
 interface Timeline3DProps {
   events: TimelineEvent[];
-  backgroundColor?: string;
-  primaryColor?: string;
-  secondaryColor?: string;
-  textColor?: string;
-  accentColor?: string;
   showImages?: boolean;
   className?: string;
 }
 
-const defaultColors = {
-  background: 'bg-slate-900',
-  primary: 'bg-indigo-600',
-  secondary: 'bg-violet-500',
-  text: 'text-white',
-  accent: 'bg-emerald-500',
-};
-
 export const Timeline3D: React.FC<Timeline3DProps> = ({
   events,
-  backgroundColor = defaultColors.background,
-  primaryColor = defaultColors.primary,
-  secondaryColor = defaultColors.secondary,
-  textColor = defaultColors.text,
-  accentColor = defaultColors.accent,
   showImages = true,
   className = '',
 }) => {
@@ -78,41 +60,43 @@ export const Timeline3D: React.FC<Timeline3DProps> = ({
 
   return (
     <div
-      className={`w-full ${backgroundColor} py-16 px-4 sm:px-6 lg:px-8 overflow-hidden ${textColor} ${className}`}
+      className={`w-full py-12 px-4 sm:px-6 lg:px-8 overflow-hidden ${className}`}
       ref={containerRef}
     >
       <div className="max-w-7xl mx-auto relative">
-        {/* Decorative elements - 3D floating spheres */}
+        {/* Decorative elements - Floating ambient spheres using portfolio accent tokens */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-          {[...Array(8)].map((_, i) => (
+          {[...Array(6)].map((_, i) => (
             <motion.div
               key={i}
-              className={`absolute rounded-full opacity-20 ${i % 2 === 0 ? primaryColor : secondaryColor}`}
+              className="absolute rounded-full"
               animate={{
                 x: [
-                  `${20 + i * 10}%`,
-                  `${30 + i * 8}%`,
-                  `${15 + i * 12}%`,
-                  `${20 + i * 10}%`,
+                  `${20 + i * 12}%`,
+                  `${32 + i * 8}%`,
+                  `${18 + i * 10}%`,
+                  `${20 + i * 12}%`,
                 ],
                 y: [
-                  `${10 + i * 12}%`,
-                  `${20 + i * 10}%`,
-                  `${30 + i * 8}%`,
-                  `${10 + i * 12}%`,
+                  `${10 + i * 14}%`,
+                  `${22 + i * 10}%`,
+                  `${32 + i * 8}%`,
+                  `${10 + i * 14}%`,
                 ],
-                scale: [1, 1.2, 1.1, 1],
+                scale: [1, 1.25, 1.1, 1],
               }}
               transition={{
-                duration: 20 + i * 2,
+                duration: 18 + i * 3,
                 ease: 'easeInOut',
                 repeat: Infinity,
                 repeatType: 'loop',
               }}
               style={{
-                width: `${50 + i * 20}px`,
-                height: `${50 + i * 20}px`,
-                filter: 'blur(8px)',
+                width: `${60 + i * 25}px`,
+                height: `${60 + i * 25}px`,
+                background: i % 2 === 0 ? 'var(--clr-accent)' : 'var(--clr-accent-2)',
+                opacity: 0.12,
+                filter: 'blur(20px)',
                 zIndex: 0,
               }}
             />
@@ -124,21 +108,21 @@ export const Timeline3D: React.FC<Timeline3DProps> = ({
           className="relative z-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.6 }}
         >
           <div className="relative">
-            {/* Central line */}
+            {/* Central timeline axis line using design tokens */}
             <div
-              className={`absolute left-1/2 transform -translate-x-1/2 h-full w-1 ${primaryColor} rounded-full`}
+              className="absolute left-1/2 transform -translate-x-1/2 h-full w-[2px] rounded-full"
               style={{
-                boxShadow: `0 0 15px ${primaryColor.replace('bg-', 'rgb-')}`,
+                background: 'var(--clr-border)',
+                boxShadow: '0 0 12px var(--clr-accent)',
               }}
             />
 
             {/* Timeline events */}
             {events.map((event, index) => {
               const isEven = index % 2 === 0;
-              const eventColor = event.color ? `bg-${event.color}-500` : primaryColor;
 
               return (
                 <TimelineItem
@@ -146,13 +130,10 @@ export const Timeline3D: React.FC<Timeline3DProps> = ({
                   event={event}
                   index={index}
                   isEven={isEven}
-                  eventColor={eventColor}
                   mousePosition={mousePosition}
                   activeEvent={activeEvent}
                   setActiveEvent={setActiveEvent}
                   showImages={showImages}
-                  accentColor={accentColor}
-                  primaryColor={primaryColor}
                 />
               );
             })}
@@ -167,29 +148,23 @@ interface TimelineItemProps {
   event: TimelineEvent;
   index: number;
   isEven: boolean;
-  eventColor: string;
   mousePosition: { x: number; y: number };
   activeEvent: string | null;
   setActiveEvent: React.Dispatch<React.SetStateAction<string | null>>;
   showImages: boolean;
-  accentColor: string;
-  primaryColor: string;
 }
 
 const TimelineItem: React.FC<TimelineItemProps> = ({
   event,
   index,
   isEven,
-  eventColor,
   mousePosition,
   activeEvent,
   setActiveEvent,
   showImages,
-  accentColor,
-  primaryColor,
 }) => {
   const [ref, inView] = useInView({
-    threshold: 0.2,
+    threshold: 0.15,
     triggerOnce: false,
   });
   const controls = useAnimation();
@@ -203,7 +178,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
   return (
     <motion.div
       ref={ref}
-      className={`relative mb-16 md:mb-24 ${isEven ? 'md:ml-auto' : 'md:mr-auto'} md:w-1/2 flex ${
+      className={`relative mb-14 md:mb-20 ${isEven ? 'md:ml-auto' : 'md:mr-auto'} md:w-1/2 flex ${
         isEven ? 'md:justify-start' : 'md:justify-end'
       }`}
       initial="hidden"
@@ -211,7 +186,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
       variants={{
         hidden: {
           opacity: 0,
-          x: isEven ? 50 : -50,
+          x: isEven ? 40 : -40,
           y: 20,
         },
         visible: {
@@ -219,13 +194,13 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
           x: 0,
           y: 0,
           transition: {
-            duration: 0.8,
+            duration: 0.6,
             ease: 'easeOut',
           },
         },
       }}
     >
-      {/* Timeline node */}
+      {/* Central Node Pin */}
       <div
         className={`absolute left-1/2 md:left-auto ${
           isEven ? 'md:left-0' : 'md:right-0'
@@ -234,69 +209,80 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
         } z-20`}
       >
         <motion.div
-          className={`w-10 h-10 rounded-full ${eventColor} flex items-center justify-center border-4 border-slate-900 cursor-pointer shadow-lg`}
+          className="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer shadow-lg border"
+          style={{
+            background: 'var(--clr-bg)',
+            borderColor: activeEvent === event.id ? 'var(--clr-accent)' : 'var(--clr-border)',
+            color: 'var(--clr-accent)',
+          }}
           whileHover={{ scale: 1.2 }}
           onClick={() => setActiveEvent(activeEvent === event.id ? null : event.id)}
           animate={{
             boxShadow:
               activeEvent === event.id
-                ? [
-                    `0 0 0 rgba(255,255,255,0.5)`,
-                    `0 0 20px rgba(255,255,255,0.8)`,
-                    `0 0 0 rgba(255,255,255,0.5)`,
-                  ]
-                : `0 0 0 rgba(255,255,255,0)`,
+                ? '0 0 20px var(--clr-accent)'
+                : '0 0 0px transparent',
           }}
           transition={{
-            repeat: activeEvent === event.id ? Infinity : 0,
-            duration: 1.5,
+            duration: 0.3,
           }}
         >
           {event.icon || (
-            <span className="text-white font-bold text-xs">
+            <span className="font-mono text-xs font-bold" style={{ color: 'var(--clr-accent)' }}>
               {index + 1}
             </span>
           )}
         </motion.div>
       </div>
 
-      {/* Content card */}
+      {/* Content Glass Card */}
       <motion.div
-        className={`relative z-10 bg-slate-800/80 backdrop-blur-lg rounded-2xl overflow-hidden shadow-xl w-full md:w-[calc(100%-2rem)] ${
-          isEven ? 'md:ml-12' : 'md:mr-12'
-        } border border-slate-700`}
-        whileHover={{
-          y: -5,
-          x: isEven ? 5 : -5,
-          transition: { duration: 0.3 },
-        }}
+        className={`relative z-10 glass rounded-2xl overflow-hidden shadow-xl w-full md:w-[calc(100%-2.5rem)] ${
+          isEven ? 'md:ml-10' : 'md:mr-10'
+        }`}
         style={{
           transformStyle: 'preserve-3d',
           transform: `perspective(1000px) rotateY(${
-            mousePosition.x * (isEven ? -3 : 3)
-          }deg) rotateX(${mousePosition.y * -3}deg)`,
+            mousePosition.x * (isEven ? -2.5 : 2.5)
+          }deg) rotateX(${mousePosition.y * -2.5}deg)`,
+          borderColor: activeEvent === event.id ? 'var(--clr-accent)' : 'var(--clr-border)',
+        }}
+        whileHover={{
+          y: -4,
+          transition: { duration: 0.25 },
         }}
         onMouseEnter={() => setActiveEvent(event.id)}
         onMouseLeave={() => setActiveEvent(null)}
       >
         {showImages && event.image && (
-          <div className="relative h-48 overflow-hidden">
+          <div className="relative h-44 sm:h-48 overflow-hidden border-b" style={{ borderColor: 'var(--clr-border)' }}>
             <motion.img
               src={event.image}
               alt={event.title}
               className="w-full h-full object-cover"
-              initial={{ scale: 1.2 }}
+              initial={{ scale: 1.1 }}
               animate={{
                 scale: activeEvent === event.id ? 1.05 : 1,
-                y: activeEvent === event.id ? -5 : 0,
               }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.5 }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
+            <div
+              className="absolute inset-0"
+              style={{
+                background: 'linear-gradient(to top, var(--clr-bg) 0%, transparent 80%)',
+              }}
+            />
 
             {event.category && (
-              <div className="absolute top-4 right-4 z-10">
-                <span className={`${accentColor} text-slate-950 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase shadow-md`}>
+              <div className="absolute top-3 right-3 z-10">
+                <span
+                  className="font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border"
+                  style={{
+                    background: event.category === 'PFE' ? 'var(--clr-accent)' : 'var(--clr-accent-2)',
+                    color: 'var(--clr-bg)',
+                    borderColor: 'rgba(255,255,255,0.2)',
+                  }}
+                >
                   {event.category}
                 </span>
               </div>
@@ -304,17 +290,21 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
           </div>
         )}
 
-        <div className="p-6">
+        <div className="p-6 md:p-7">
           <div className="flex items-center justify-between mb-2">
-            <span className={`text-sm font-mono ${accentColor.replace('bg-', 'text-')} tracking-wider font-semibold`}>
+            <span
+              className="font-mono text-xs font-semibold tracking-wider"
+              style={{ color: 'var(--clr-accent)' }}
+            >
               {event.date}
             </span>
 
             <motion.div
-              className={`w-3 h-3 rounded-full ${eventColor}`}
+              className="w-2.5 h-2.5 rounded-full"
+              style={{ background: 'var(--clr-accent)' }}
               animate={{
-                scale: [1, 1.5, 1],
-                opacity: [0.7, 1, 0.7],
+                scale: [1, 1.4, 1],
+                opacity: [0.6, 1, 0.6],
               }}
               transition={{
                 repeat: Infinity,
@@ -325,58 +315,77 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
           </div>
 
           {event.company && (
-            <h4 className="text-xs font-mono text-indigo-300 font-semibold mb-1 uppercase tracking-wide">
+            <h4
+              className="text-xs font-mono font-semibold mb-1 uppercase tracking-wide opacity-90"
+              style={{ color: 'var(--clr-accent-2)' }}
+            >
               {event.company} {event.location ? `· ${event.location}` : ''}
             </h4>
           )}
 
-          <h3 className="text-2xl font-bold mb-3 text-white leading-snug">{event.title}</h3>
+          <h3
+            className="text-xl md:text-2xl font-display font-medium mb-3 leading-snug"
+            style={{ color: 'var(--clr-text)' }}
+          >
+            {event.title}
+          </h3>
 
           {event.bullets && event.bullets.length > 0 ? (
-            <ul className="space-y-2 mt-3 pt-3 border-t border-slate-700/80">
+            <ul
+              className="space-y-2 mt-3 pt-3 border-t"
+              style={{ borderColor: 'var(--clr-border)' }}
+            >
               {event.bullets.map((bullet, bi) => (
-                <li key={bi} className="text-sm text-slate-300 leading-relaxed flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
+                <li
+                  key={bi}
+                  className="text-xs md:text-sm leading-relaxed flex items-start gap-2.5"
+                  style={{ color: 'var(--clr-text-dim)' }}
+                >
+                  <span
+                    className="w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 opacity-80"
+                    style={{ background: 'var(--clr-accent)' }}
+                  />
                   <span>{bullet}</span>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="text-slate-300 leading-relaxed text-sm">
+            <p
+              className="text-xs md:text-sm leading-relaxed mt-2"
+              style={{ color: 'var(--clr-text-dim)' }}
+            >
               {event.description}
             </p>
           )}
 
           {event.techTags && event.techTags.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-700/80">
+            <div
+              className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t"
+              style={{ borderColor: 'var(--clr-border)' }}
+            >
               {event.techTags.map((tag) => (
                 <span
                   key={tag}
-                  className="bg-slate-900/90 text-slate-300 border border-slate-700 px-2.5 py-0.5 rounded-full text-xs font-mono"
+                  className="font-mono text-[11px] px-2.5 py-0.5 rounded-full border"
+                  style={{
+                    background: 'var(--clr-surface)',
+                    color: 'var(--clr-text-dim)',
+                    borderColor: 'var(--clr-border)',
+                  }}
                 >
                   {tag}
                 </span>
               ))}
             </div>
           )}
-
-          {event.link && (
-            <a
-              href={event.link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`inline-block mt-4 px-4 py-2 ${primaryColor} hover:bg-opacity-80 rounded-lg text-xs font-semibold tracking-wider text-white transition-all duration-200 transform hover:-translate-y-1`}
-            >
-              {event.link.text}
-            </a>
-          )}
         </div>
 
         <motion.div
-          className={`absolute bottom-0 left-0 h-1 ${eventColor}`}
+          className="absolute bottom-0 left-0 h-1"
+          style={{ background: 'var(--clr-accent)' }}
           initial={{ width: '0%' }}
           animate={{ width: activeEvent === event.id ? '100%' : '0%' }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.4 }}
         />
       </motion.div>
     </motion.div>

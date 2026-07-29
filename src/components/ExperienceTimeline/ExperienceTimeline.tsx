@@ -6,11 +6,11 @@ import './ExperienceTimeline.css';
 
 // Custom domain icons for each experience role
 const EVENT_ICONS: Record<string, React.ReactNode> = {
-  lear: <TbBrain className="text-amber-300 text-xl" />,
-  '3dsf': <TbSparkles className="text-sky-300 text-xl" />,
-  technocolabs: <TbEye className="text-purple-300 text-xl" />,
-  capgemini: <TbChartHistogram className="text-blue-300 text-xl" />,
-  wws: <TbHeartbeat className="text-emerald-300 text-xl" />,
+  lear: <TbBrain className="text-xl" style={{ color: 'var(--clr-accent)' }} />,
+  '3dsf': <TbSparkles className="text-xl" style={{ color: 'var(--clr-accent-2)' }} />,
+  technocolabs: <TbEye className="text-xl" style={{ color: 'var(--clr-accent)' }} />,
+  capgemini: <TbChartHistogram className="text-xl" style={{ color: 'var(--clr-accent-2)' }} />,
+  wws: <TbHeartbeat className="text-xl" style={{ color: 'var(--clr-accent)' }} />,
 };
 
 // Curated high-resolution Unsplash technology images per role
@@ -50,11 +50,7 @@ export const ExperienceTimeline: React.FC = () => {
       </header>
 
       <div className="experience-timeline-wrapper">
-        <Timeline3D
-          events={timelineEvents}
-          backgroundColor="bg-transparent"
-          showImages={true}
-        />
+        <Timeline3D events={timelineEvents} showImages={true} />
       </div>
     </section>
   );
