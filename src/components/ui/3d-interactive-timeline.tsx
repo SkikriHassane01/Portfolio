@@ -24,218 +24,30 @@ export interface TimelineEvent {
 interface Timeline3DProps {
   events: TimelineEvent[];
   backgroundColor?: string;
+  primaryColor?: string;
+  secondaryColor?: string;
+  textColor?: string;
+  accentColor?: string;
   showImages?: boolean;
   className?: string;
 }
 
-interface TimelineItemProps {
-  event: TimelineEvent;
-  index: number;
-  mousePosition: { x: number; y: number };
-  showImages: boolean;
-  activeEvent: string | null;
-  setActiveEvent: React.Dispatch<React.SetStateAction<string | null>>;
-}
-
-const TimelineItem: React.FC<TimelineItemProps> = ({
-  event,
-  index,
-  mousePosition,
-  showImages,
-  activeEvent,
-  setActiveEvent,
-}) => {
-  const [ref, inView] = useInView({
-    threshold: 0.15,
-    triggerOnce: false,
-  });
-  const controls = useAnimation();
-
-  useEffect(() => {
-    if (inView) {
-      controls.start('visible');
-    }
-  }, [controls, inView]);
-
-  const isEven = index % 2 === 0;
-
-  return (
-    <motion.div
-      key={event.id}
-      ref={ref}
-      className={`relative mb-12 md:mb-20 ${isEven ? 'md:ml-auto' : 'md:mr-auto'} md:w-1/2 flex ${
-        isEven ? 'md:justify-start' : 'md:justify-end'
-      }`}
-      initial="hidden"
-      animate={controls}
-      variants={{
-        hidden: {
-          opacity: 0,
-          x: isEven ? 40 : -40,
-          y: 20,
-        },
-        visible: {
-          opacity: 1,
-          x: 0,
-          y: 0,
-          transition: {
-            duration: 0.6,
-            ease: 'easeOut',
-          },
-        },
-      }}
-    >
-      {/* Timeline central node pin */}
-      <div
-        className={`absolute left-1/2 md:left-auto ${
-          isEven ? 'md:-left-5' : 'md:-right-5'
-        } top-6 transform -translate-x-1/2 md:translate-x-0 z-20`}
-      >
-        <motion.div
-          className="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer timeline-node-pin"
-          whileHover={{ scale: 1.15 }}
-          onClick={() => setActiveEvent(activeEvent === event.id ? null : event.id)}
-          animate={{
-            boxShadow:
-              activeEvent === event.id
-                ? '0 0 25px rgba(197, 168, 128, 0.8), 0 0 10px rgba(168, 192, 232, 0.5)'
-                : '0 0 12px rgba(197, 168, 128, 0.25)',
-          }}
-          transition={{
-            duration: 0.3,
-          }}
-        >
-          {event.icon || (
-            <span className="font-mono text-xs font-bold text-[var(--clr-accent)]">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-          )}
-        </motion.div>
-      </div>
-
-      {/* Content card */}
-      <motion.div
-        className={`relative z-10 timeline-glass-card rounded-2xl overflow-hidden w-full md:w-[calc(100%-2.5rem)] ${
-          isEven ? 'md:ml-8' : 'md:mr-8'
-        }`}
-        whileHover={{
-          y: -4,
-          transition: { duration: 0.25 },
-        }}
-        style={{
-          transformStyle: 'preserve-3d',
-          transform: `perspective(1000px) rotateY(${
-            mousePosition.x * (isEven ? -2 : 2)
-          }deg) rotateX(${mousePosition.y * -2}deg)`,
-        }}
-        onMouseEnter={() => setActiveEvent(event.id)}
-        onMouseLeave={() => setActiveEvent(null)}
-      >
-        {showImages && event.image && (
-          <div className="relative h-44 sm:h-48 overflow-hidden border-b border-[var(--clr-border)]">
-            <motion.img
-              src={event.image}
-              alt={event.title}
-              className="w-full h-full object-cover"
-              initial={{ scale: 1.1 }}
-              animate={{
-                scale: activeEvent === event.id ? 1.05 : 1,
-              }}
-              transition={{ duration: 0.5 }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--clr-bg)] via-transparent to-transparent opacity-90" />
-            {event.category && (
-              <div className="absolute top-3 right-3 z-10">
-                <span className="bg-emerald-500/90 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-lg border border-emerald-400/30">
-                  {event.category}
-                </span>
-              </div>
-            )}
-          </div>
-        )}
-
-        <div className="p-6 md:p-7">
-          {/* Top metadata bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span className="timeline-date-badge font-mono text-xs font-medium">
-              {event.date}
-            </span>
-
-            {event.category && (
-              <span className="timeline-category-tag font-mono text-[10px] uppercase tracking-wider">
-                {event.category}
-              </span>
-            )}
-          </div>
-
-          {/* Company & Role titles */}
-          {event.company && (
-            <h4 className="text-sm font-mono text-[var(--clr-accent-2)] font-semibold mb-1 tracking-wide">
-              {event.company}
-            </h4>
-          )}
-
-          <h3 className="text-xl md:text-2xl font-display text-[var(--clr-text)] font-medium mb-2 leading-snug">
-            {event.title}
-          </h3>
-
-          {event.location && (
-            <p className="text-xs font-mono text-[var(--clr-text-dim)] opacity-70 mb-4">
-              📍 {event.location}
-            </p>
-          )}
-
-          {/* Description & bullet details */}
-          {event.bullets && event.bullets.length > 0 ? (
-            <ul className="space-y-2 mt-3 pt-3 border-t border-[var(--clr-border)]">
-              {event.bullets.map((bullet, bi) => (
-                <li key={bi} className="text-xs md:text-sm text-[var(--clr-text-dim)] leading-relaxed flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--clr-accent)] mt-1.5 shrink-0 opacity-80" />
-                  <span>{bullet}</span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-xs md:text-sm text-[var(--clr-text-dim)] leading-relaxed mt-2">
-              {event.description}
-            </p>
-          )}
-
-          {/* Tech tags */}
-          {event.techTags && event.techTags.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mt-5 pt-3 border-t border-[var(--clr-border)]">
-              {event.techTags.map((tag) => (
-                <span
-                  key={tag}
-                  className="timeline-tech-chip font-mono text-[11px]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {event.link && (
-            <a
-              href={event.link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 mt-4 text-xs font-mono text-[var(--clr-accent)] hover:underline"
-            >
-              <span>{event.link.text}</span>
-              <span>→</span>
-            </a>
-          )}
-        </div>
-      </motion.div>
-    </motion.div>
-  );
+const defaultColors = {
+  background: 'bg-slate-900',
+  primary: 'bg-indigo-600',
+  secondary: 'bg-violet-500',
+  text: 'text-white',
+  accent: 'bg-emerald-500',
 };
 
 export const Timeline3D: React.FC<Timeline3DProps> = ({
   events,
-  backgroundColor = 'bg-transparent',
-  showImages = false,
+  backgroundColor = defaultColors.background,
+  primaryColor = defaultColors.primary,
+  secondaryColor = defaultColors.secondary,
+  textColor = defaultColors.text,
+  accentColor = defaultColors.accent,
+  showImages = true,
   className = '',
 }) => {
   const [activeEvent, setActiveEvent] = useState<string | null>(null);
@@ -266,37 +78,308 @@ export const Timeline3D: React.FC<Timeline3DProps> = ({
 
   return (
     <div
-      className={`w-full ${backgroundColor} py-8 px-2 sm:px-4 lg:px-6 overflow-hidden ${className}`}
+      className={`w-full ${backgroundColor} py-16 px-4 sm:px-6 lg:px-8 overflow-hidden ${textColor} ${className}`}
       ref={containerRef}
     >
-      <div className="max-w-6xl mx-auto relative">
+      <div className="max-w-7xl mx-auto relative">
+        {/* Decorative elements - 3D floating spheres */}
+        <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+          {[...Array(8)].map((_, i) => (
+            <motion.div
+              key={i}
+              className={`absolute rounded-full opacity-20 ${i % 2 === 0 ? primaryColor : secondaryColor}`}
+              animate={{
+                x: [
+                  `${20 + i * 10}%`,
+                  `${30 + i * 8}%`,
+                  `${15 + i * 12}%`,
+                  `${20 + i * 10}%`,
+                ],
+                y: [
+                  `${10 + i * 12}%`,
+                  `${20 + i * 10}%`,
+                  `${30 + i * 8}%`,
+                  `${10 + i * 12}%`,
+                ],
+                scale: [1, 1.2, 1.1, 1],
+              }}
+              transition={{
+                duration: 20 + i * 2,
+                ease: 'easeInOut',
+                repeat: Infinity,
+                repeatType: 'loop',
+              }}
+              style={{
+                width: `${50 + i * 20}px`,
+                height: `${50 + i * 20}px`,
+                filter: 'blur(8px)',
+                zIndex: 0,
+              }}
+            />
+          ))}
+        </div>
+
         {/* Main timeline content */}
         <motion.div
           className="relative z-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8 }}
         >
           <div className="relative">
-            {/* Central glowing vertical timeline axis */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-[2px] timeline-axis-line" />
+            {/* Central line */}
+            <div
+              className={`absolute left-1/2 transform -translate-x-1/2 h-full w-1 ${primaryColor} rounded-full`}
+              style={{
+                boxShadow: `0 0 15px ${primaryColor.replace('bg-', 'rgb-')}`,
+              }}
+            />
 
             {/* Timeline events */}
-            {events.map((event, index) => (
-              <TimelineItem
-                key={event.id}
-                event={event}
-                index={index}
-                mousePosition={mousePosition}
-                showImages={showImages}
-                activeEvent={activeEvent}
-                setActiveEvent={setActiveEvent}
-              />
-            ))}
+            {events.map((event, index) => {
+              const isEven = index % 2 === 0;
+              const eventColor = event.color ? `bg-${event.color}-500` : primaryColor;
+
+              return (
+                <TimelineItem
+                  key={event.id}
+                  event={event}
+                  index={index}
+                  isEven={isEven}
+                  eventColor={eventColor}
+                  mousePosition={mousePosition}
+                  activeEvent={activeEvent}
+                  setActiveEvent={setActiveEvent}
+                  showImages={showImages}
+                  accentColor={accentColor}
+                  primaryColor={primaryColor}
+                />
+              );
+            })}
           </div>
         </motion.div>
       </div>
     </div>
+  );
+};
+
+interface TimelineItemProps {
+  event: TimelineEvent;
+  index: number;
+  isEven: boolean;
+  eventColor: string;
+  mousePosition: { x: number; y: number };
+  activeEvent: string | null;
+  setActiveEvent: React.Dispatch<React.SetStateAction<string | null>>;
+  showImages: boolean;
+  accentColor: string;
+  primaryColor: string;
+}
+
+const TimelineItem: React.FC<TimelineItemProps> = ({
+  event,
+  index,
+  isEven,
+  eventColor,
+  mousePosition,
+  activeEvent,
+  setActiveEvent,
+  showImages,
+  accentColor,
+  primaryColor,
+}) => {
+  const [ref, inView] = useInView({
+    threshold: 0.2,
+    triggerOnce: false,
+  });
+  const controls = useAnimation();
+
+  useEffect(() => {
+    if (inView) {
+      controls.start('visible');
+    }
+  }, [controls, inView]);
+
+  return (
+    <motion.div
+      ref={ref}
+      className={`relative mb-16 md:mb-24 ${isEven ? 'md:ml-auto' : 'md:mr-auto'} md:w-1/2 flex ${
+        isEven ? 'md:justify-start' : 'md:justify-end'
+      }`}
+      initial="hidden"
+      animate={controls}
+      variants={{
+        hidden: {
+          opacity: 0,
+          x: isEven ? 50 : -50,
+          y: 20,
+        },
+        visible: {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          transition: {
+            duration: 0.8,
+            ease: 'easeOut',
+          },
+        },
+      }}
+    >
+      {/* Timeline node */}
+      <div
+        className={`absolute left-1/2 md:left-auto ${
+          isEven ? 'md:left-0' : 'md:right-0'
+        } top-0 transform -translate-x-1/2 ${
+          isEven ? 'md:-translate-x-1/2' : 'md:translate-x-1/2'
+        } z-20`}
+      >
+        <motion.div
+          className={`w-10 h-10 rounded-full ${eventColor} flex items-center justify-center border-4 border-slate-900 cursor-pointer shadow-lg`}
+          whileHover={{ scale: 1.2 }}
+          onClick={() => setActiveEvent(activeEvent === event.id ? null : event.id)}
+          animate={{
+            boxShadow:
+              activeEvent === event.id
+                ? [
+                    `0 0 0 rgba(255,255,255,0.5)`,
+                    `0 0 20px rgba(255,255,255,0.8)`,
+                    `0 0 0 rgba(255,255,255,0.5)`,
+                  ]
+                : `0 0 0 rgba(255,255,255,0)`,
+          }}
+          transition={{
+            repeat: activeEvent === event.id ? Infinity : 0,
+            duration: 1.5,
+          }}
+        >
+          {event.icon || (
+            <span className="text-white font-bold text-xs">
+              {index + 1}
+            </span>
+          )}
+        </motion.div>
+      </div>
+
+      {/* Content card */}
+      <motion.div
+        className={`relative z-10 bg-slate-800/80 backdrop-blur-lg rounded-2xl overflow-hidden shadow-xl w-full md:w-[calc(100%-2rem)] ${
+          isEven ? 'md:ml-12' : 'md:mr-12'
+        } border border-slate-700`}
+        whileHover={{
+          y: -5,
+          x: isEven ? 5 : -5,
+          transition: { duration: 0.3 },
+        }}
+        style={{
+          transformStyle: 'preserve-3d',
+          transform: `perspective(1000px) rotateY(${
+            mousePosition.x * (isEven ? -3 : 3)
+          }deg) rotateX(${mousePosition.y * -3}deg)`,
+        }}
+        onMouseEnter={() => setActiveEvent(event.id)}
+        onMouseLeave={() => setActiveEvent(null)}
+      >
+        {showImages && event.image && (
+          <div className="relative h-48 overflow-hidden">
+            <motion.img
+              src={event.image}
+              alt={event.title}
+              className="w-full h-full object-cover"
+              initial={{ scale: 1.2 }}
+              animate={{
+                scale: activeEvent === event.id ? 1.05 : 1,
+                y: activeEvent === event.id ? -5 : 0,
+              }}
+              transition={{ duration: 0.8 }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent" />
+
+            {event.category && (
+              <div className="absolute top-4 right-4 z-10">
+                <span className={`${accentColor} text-slate-950 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase shadow-md`}>
+                  {event.category}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="p-6">
+          <div className="flex items-center justify-between mb-2">
+            <span className={`text-sm font-mono ${accentColor.replace('bg-', 'text-')} tracking-wider font-semibold`}>
+              {event.date}
+            </span>
+
+            <motion.div
+              className={`w-3 h-3 rounded-full ${eventColor}`}
+              animate={{
+                scale: [1, 1.5, 1],
+                opacity: [0.7, 1, 0.7],
+              }}
+              transition={{
+                repeat: Infinity,
+                duration: 2,
+                repeatType: 'reverse',
+              }}
+            />
+          </div>
+
+          {event.company && (
+            <h4 className="text-xs font-mono text-indigo-300 font-semibold mb-1 uppercase tracking-wide">
+              {event.company} {event.location ? `· ${event.location}` : ''}
+            </h4>
+          )}
+
+          <h3 className="text-2xl font-bold mb-3 text-white leading-snug">{event.title}</h3>
+
+          {event.bullets && event.bullets.length > 0 ? (
+            <ul className="space-y-2 mt-3 pt-3 border-t border-slate-700/80">
+              {event.bullets.map((bullet, bi) => (
+                <li key={bi} className="text-sm text-slate-300 leading-relaxed flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-slate-300 leading-relaxed text-sm">
+              {event.description}
+            </p>
+          )}
+
+          {event.techTags && event.techTags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mt-4 pt-3 border-t border-slate-700/80">
+              {event.techTags.map((tag) => (
+                <span
+                  key={tag}
+                  className="bg-slate-900/90 text-slate-300 border border-slate-700 px-2.5 py-0.5 rounded-full text-xs font-mono"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {event.link && (
+            <a
+              href={event.link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-block mt-4 px-4 py-2 ${primaryColor} hover:bg-opacity-80 rounded-lg text-xs font-semibold tracking-wider text-white transition-all duration-200 transform hover:-translate-y-1`}
+            >
+              {event.link.text}
+            </a>
+          )}
+        </div>
+
+        <motion.div
+          className={`absolute bottom-0 left-0 h-1 ${eventColor}`}
+          initial={{ width: '0%' }}
+          animate={{ width: activeEvent === event.id ? '100%' : '0%' }}
+          transition={{ duration: 0.5 }}
+        />
+      </motion.div>
+    </motion.div>
   );
 };
 
