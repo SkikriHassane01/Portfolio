@@ -1,6 +1,4 @@
-/* ─── Experience — lookback time ─────────────────────────────
-   Roles recede into the distance; scrolling travels forward through
-   them. Depth is real translateZ inside a perspective container. */
+/* ─── Experience — 3D Interactive Timeline ───────────────────────────── */
 
 .experience-section {
   position: relative;
@@ -9,17 +7,16 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 6vw;
+  padding: 100px 4vw;
   overflow: hidden;
 }
 
 /* ─── Header ─────────────────────────────────────────────── */
 .experience-header {
-  position: absolute;
-  top: 8vh;
-  left: 6vw;
-  z-index: 200;
-  pointer-events: none;
+  max-width: 1200px;
+  margin: 0 auto 40px auto;
+  text-align: center;
+  z-index: 10;
 }
 
 .experience-eyebrow {
@@ -29,11 +26,12 @@
 
 .experience-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: -0.015em;
   color: var(--clr-text);
+  margin-bottom: 12px;
 }
 
 .experience-title em {
@@ -41,255 +39,24 @@
   color: var(--clr-accent);
 }
 
-/* ─── Depth readout ──────────────────────────────────────── */
-.experience-readout {
-  position: absolute;
-  bottom: 8vh;
-  left: 6vw;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  pointer-events: none;
+.experience-subtitle {
+  font-size: 0.95rem;
   color: var(--clr-text-dim);
+  max-width: 600px;
+  margin: 0 auto;
 }
 
-.readout-year { color: var(--clr-accent-2); }
-.readout-company { color: var(--clr-text); }
-.readout-sep { opacity: 0.4; }
-
-/* ─── Depth stage ────────────────────────────────────────── */
-.depth-stage {
+/* ─── Timeline Wrapper ───────────────────────────────────── */
+.experience-timeline-wrapper {
   position: relative;
   width: 100%;
-  height: 100vh;
+  max-width: 1280px;
+  margin: 0 auto;
+  z-index: 10;
 }
 
-.depth-space {
-  position: absolute;
-  inset: 0;
-}
-
-/* Positioned dead centre; JS drives opacity/blur/scale from here. */
-.depth-card {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(640px, 82vw);
-  max-height: 72vh;
-  overflow-y: auto;
-  padding: 24px 28px;
-  border-radius: 20px;
-  background: rgba(14, 11, 22, 0.85);
-  border: 1px solid rgba(168, 192, 232, 0.35);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 1px 1px rgba(168, 192, 232, 0.2);
-  transform: translate(-50%, -50%);
-  will-change: transform, opacity, filter;
-  opacity: 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--clr-border) transparent;
-}
-
-[data-theme='light'] .depth-card {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(62, 92, 138, 0.3);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12), 0 0 1px 1px rgba(62, 92, 138, 0.15);
-}
-
-.depth-card-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.depth-card-meta .chart-label {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: var(--radius-full, 9999px);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  color: var(--clr-accent-2, #A8C0E8);
-  background: rgba(168, 192, 232, 0.12);
-  border: 1px solid rgba(168, 192, 232, 0.3);
-}
-
-.depth-card-loc {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  color: var(--clr-text-dim);
-  opacity: 0.8;
-}
-
-.depth-card-company {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--clr-text);
-  margin-bottom: 4px;
-}
-
-.depth-card-role {
-  font-size: 0.9rem;
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--clr-accent-2);
-}
-
-.depth-card-bullets {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 18px;
-}
-
-.depth-card-bullets li {
-  position: relative;
-  padding-left: 16px;
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--clr-text-dim);
-}
-
-.depth-card-bullets li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.6em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--clr-accent);
-  opacity: 0.8;
-}
-
-.depth-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.depth-tag {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.02em;
-  color: var(--clr-text);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-full, 9999px);
-  backdrop-filter: blur(4px);
-  transition: all 0.2s ease;
-}
-
-[data-theme='light'] .depth-tag {
-  background: rgba(0, 0, 0, 0.04);
-}
-
-/* ─── Progress rail ──────────────────────────────────────── */
-.depth-rail {
-  position: absolute;
-  bottom: 8vh;
-  right: 6vw;
-  z-index: 200;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.depth-tick {
-  width: 22px;
-  height: 2px;
-  background: var(--clr-border);
-  transition: background var(--duration-base) var(--ease-out),
-              width var(--duration-base) var(--ease-out);
-}
-
-.depth-tick.is-active {
-  width: 40px;
-  background: var(--clr-accent);
-}
-
-/* ─── Compact fallback ───────────────────────────────────────
-   Mobile and reduced-motion. No pin, no perspective — the depth idea
-   survives as a plain vertical sequence. */
-.experience-section.is-flat {
-  display: block;
-  min-height: auto;
-  padding: 90px 6vw;
-}
-
-.experience-section.is-flat .experience-header {
-  position: static;
-  margin-bottom: 44px;
-}
-
-.experience-section.is-flat .depth-stage {
-  position: static;
-  height: auto;
-  perspective: none;
-}
-
-.experience-section.is-flat .depth-space {
-  position: static;
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  transform-style: flat;
-}
-
-.experience-section.is-flat .depth-card {
-  position: static;
-  width: 100%;
-  transform: none !important;
-  filter: none !important;
-  opacity: 1;
-  visibility: visible !important;
-  padding: 26px 24px;
-}
-
-@media (max-width: 1536px) {
-  .experience-header {
-    top: 6vh;
+@media (max-width: 768px) {
+  .experience-section {
+    padding: 60px 2vw;
   }
-
-  .experience-readout,
-  .depth-rail {
-    bottom: 6vh;
-  }
-
-  .depth-card {
-    width: min(540px, 80vw);
-    max-height: 68vh;
-    padding: 20px 22px;
-  }
-
-  .depth-card-company {
-    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
-  }
-
-  .depth-card-role {
-    font-size: 0.85rem;
-  }
-
-  .depth-card-bullets li {
-    font-size: 0.82rem;
-    line-height: 1.5;
-  }
-}
-
-@media (max-width: 600px) {
-  .experience-section.is-flat { padding: 64px 6vw; }
-  .depth-card-company { font-size: 1.6rem; }
 }
