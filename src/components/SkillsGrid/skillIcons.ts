@@ -2,11 +2,25 @@ import type { IconType } from 'react-icons';
 import {
   SiPython,
   SiOpenjdk,
+  SiC,
+  SiCplusplus,
+  SiDotnet,
+  SiJavascript,
+  SiTypescript,
+  SiHtml5,
+  SiCss,
   SiMysql,
+  SiPostgresql,
+  SiMongodb,
+  SiFirebase,
+  SiPandas,
+  SiNumpy,
   SiScikitlearn,
   SiPytorch,
   SiTensorflow,
+  SiKeras,
   SiOpencv,
+  SiHuggingface,
   SiLangchain,
   SiPlotly,
   SiFastapi,
@@ -15,8 +29,12 @@ import {
   SiStreamlit,
   SiReact,
   SiGit,
+  SiGithub,
   SiDocker,
   SiMlflow,
+  SiApacheairflow,
+  SiApachespark,
+  SiApachehadoop,
 } from 'react-icons/si';
 
 import {
@@ -38,6 +56,13 @@ import {
   TbReportAnalytics,
   TbTable,
   TbServer,
+  TbScanEye,
+  TbHandFinger,
+  TbLanguage,
+  TbGitBranch,
+  TbBinaryTree,
+  TbCode,
+  TbTerminal2,
 } from 'react-icons/tb';
 
 /** Default fallback icon if a skill is not found in the mapping. */
@@ -47,47 +72,72 @@ export const DEFAULT_SKILL_ICON: IconType = TbCpu;
 export const SKILL_ICON_MAP: Record<string, IconType> = {
   // Languages
   Python: SiPython,
-  Java: SiOpenjdk,
   SQL: SiMysql,
+  Java: SiOpenjdk,
+  C: SiC,
+  'C++': SiCplusplus,
+  'C#': TbCode,
+  '.NET': SiDotnet,
+  JavaScript: SiJavascript,
+  TypeScript: SiTypescript,
+  HTML5: SiHtml5,
+  CSS3: SiCss,
+  VBA: TbMathSymbols,
 
   // Machine Learning
-  'Supervised & Unsupervised Learning': TbBrain,
-  'Ensemble Models': TbLayersIntersect,
   'Scikit-learn': SiScikitlearn,
+  XGBoost: TbBinaryTree,
+  LightGBM: TbBinaryTree,
+  CatBoost: TbBinaryTree,
+  'H2O AutoML': TbRobot,
+  Optuna: TbAdjustmentsHorizontal,
+  'Ensemble Models': TbLayersIntersect,
 
   // Deep Learning & CV
   PyTorch: SiPytorch,
   TensorFlow: SiTensorflow,
+  Keras: SiKeras,
   CNN: TbNetwork,
   Transformers: TbSparkles,
   RNN: TbNetwork,
   OpenCV: SiOpencv,
   YOLO: TbEye,
   'U-Net': TbLayersIntersect,
+  DeepLab: TbScanEye,
+  EasyOCR: TbScanEye,
+  MediaPipe: TbHandFinger,
 
   // Generative AI & LLM
-  'Transformer Architectures': TbSparkles,
-  'Fine-tuning': TbAdjustmentsHorizontal,
-  RAG: TbDatabase,
   LangChain: SiLangchain,
   LangGraph: TbNetwork,
+  RAG: TbDatabase,
   'AI Agents': TbRobot,
+  HuggingFace: SiHuggingface,
+  NLTK: TbLanguage,
+  spaCy: TbLanguage,
+  'Fine-tuning': TbAdjustmentsHorizontal,
+  'Stable Diffusion': TbSparkles,
+  Ollama: TbTerminal2,
 
-  // Data Visualization
+  // Data Science & BI
+  Pandas: SiPandas,
+  NumPy: SiNumpy,
   'Power BI': TbReportAnalytics,
   Tableau: TbChartHistogram,
-  Excel: TbFileSpreadsheet,
-  VBA: TbMathSymbols,
+  Plotly: SiPlotly,
   Matplotlib: TbChartHistogram,
   Seaborn: TbChartHistogram,
-  Plotly: SiPlotly,
+  Excel: TbFileSpreadsheet,
 
-  // Databases
+  // Databases & Vectors
   MySQL: SiMysql,
+  PostgreSQL: SiPostgresql,
+  MongoDB: SiMongodb,
   'Oracle DB': TbServer,
   'SQL Server': TbTable,
   ChromaDB: TbDatabase,
   Pinecone: TbDatabase,
+  Firebase: SiFirebase,
 
   // Frameworks & APIs
   FastAPI: SiFastapi,
@@ -95,14 +145,23 @@ export const SKILL_ICON_MAP: Record<string, IconType> = {
   Django: SiDjango,
   Streamlit: SiStreamlit,
   React: SiReact,
+  JEE: SiOpenjdk,
   'RESTful APIs': TbApi,
 
-  // Tools & DevOps
+  // Cloud, Big Data & MLOps
   Git: SiGit,
+  GitHub: SiGithub,
   Docker: SiDocker,
+  MLflow: SiMlflow,
   MLFlow: SiMlflow,
+  ZenML: TbBrain,
+  DVC: TbGitBranch,
+  Airflow: SiApacheairflow,
+  'Apache Spark': SiApachespark,
+  'Apache Hadoop': SiApachehadoop,
   AWS: TbBrandAws,
   Azure: TbBrandAzure,
+  UML: TbBinaryTree,
 };
 
 export function getSkillIcon(skillName: string): IconType {

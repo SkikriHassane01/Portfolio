@@ -93,6 +93,49 @@
   max-width: 62ch;
 }
 
+.about-bio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.about-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--clr-border);
+  background: var(--clr-surface);
+  color: var(--clr-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.about-action-btn:hover {
+  border-color: var(--clr-accent);
+  color: var(--clr-accent);
+  transform: translateY(-2px);
+}
+
+.about-action-btn.is-primary {
+  background: var(--clr-accent);
+  border-color: var(--clr-accent);
+  color: #050308;
+  font-weight: 600;
+}
+
+[data-theme='light'] .about-action-btn.is-primary {
+  color: #FBFBFA;
+}
+
+.about-action-btn.is-primary:hover {
+  color: #050308;
+  opacity: 0.92;
+}
+
 /* ─── Stats ──────────────────────────────────────────────── */
 .cell-stats {
   grid-area: stats;

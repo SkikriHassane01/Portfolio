@@ -85,6 +85,22 @@ export const AboutSection: React.FC = () => {
           <p className="chart-label about-eyebrow">{PERSONAL.location}</p>
           <p className="about-tagline">{PERSONAL.tagline}</p>
           <p className="about-bio">{PERSONAL.bio}</p>
+          <div className="about-bio-actions">
+            <a
+              href={`${import.meta.env.BASE_URL}Skikri_Hassane_CV.pdf`}
+              download="Skikri_Hassane_CV.pdf"
+              className="about-action-btn is-primary chart-label"
+            >
+              Download CV ↓
+            </a>
+            <button
+              type="button"
+              className="about-action-btn chart-label"
+              onClick={() => window.dispatchEvent(new CustomEvent('portfolio:open-chat'))}
+            >
+              Ask AI Copilot ✦
+            </button>
+          </div>
         </div>
 
         {/* ── Stats ── */}

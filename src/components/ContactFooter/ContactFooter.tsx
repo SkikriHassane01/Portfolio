@@ -289,7 +289,7 @@ const TOPICS = ['AI ROLE', 'GENAI', 'RESEARCH', 'OTHER'] as const;
             <div className="contact-panel correspondence-panel glass">
               <div className="panel-header">
                 <span className="panel-tag"><span className="bullet">¶</span> CORRESPONDENCE</span>
-                <span className="panel-sub-tag">FOUR CHANNELS</span>
+                <span className="panel-sub-tag">DIRECT CHANNELS</span>
               </div>
 
               <div className="correspondence-list">
@@ -300,25 +300,37 @@ const TOPICS = ['AI ROLE', 'GENAI', 'RESEARCH', 'OTHER'] as const;
                   <span className="corr-arrow">→</span>
                 </a>
 
+                {/* Phone / WhatsApp */}
+                <a href={`tel:${PERSONAL.phone.replace(/\s+/g, '')}`} className="corr-item">
+                  <span className="corr-label">PHONE</span>
+                  <span className="corr-value">{PERSONAL.phone}</span>
+                  <span className="corr-arrow">→</span>
+                </a>
+
                 {/* LinkedIn Link */}
-                <a href="https://linkedin.com/in/hassane-skikri" target="_blank" rel="noopener noreferrer" className="corr-item">
+                <a href={PERSONAL.linkedinUrl} target="_blank" rel="noopener noreferrer" className="corr-item">
                   <span className="corr-label">LINKEDIN</span>
-                  <span className="corr-value">linkedin.com/in/hassane-skikri</span>
+                  <span className="corr-value">{PERSONAL.linkedin}</span>
                   <span className="corr-arrow">↗</span>
                 </a>
 
                 {/* GitHub Link */}
-                <a href="https://github.com/SkikriHassane01" target="_blank" rel="noopener noreferrer" className="corr-item">
+                <a href={PERSONAL.githubUrl} target="_blank" rel="noopener noreferrer" className="corr-item">
                   <span className="corr-label">GITHUB</span>
-                  <span className="corr-value">github.com/SkikriHassane01</span>
+                  <span className="corr-value">{PERSONAL.github}</span>
                   <span className="corr-arrow">↗</span>
                 </a>
 
-                {/* Located */}
-                <div className="corr-item disabled">
-                  <span className="corr-label">LOCATED</span>
-                  <span className="corr-value">Fes, Morocco</span>
-                </div>
+                {/* CV PDF */}
+                <a
+                  href={`${import.meta.env.BASE_URL}Skikri_Hassane_CV.pdf`}
+                  download="Skikri_Hassane_CV.pdf"
+                  className="corr-item"
+                >
+                  <span className="corr-label">RESUME</span>
+                  <span className="corr-value">Skikri_Hassane_CV.pdf</span>
+                  <span className="corr-arrow">↓</span>
+                </a>
               </div>
             </div>
 

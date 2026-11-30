@@ -29,7 +29,7 @@ export const SkillOrbit: React.FC<SkillOrbitProps> = ({
     });
   };
 
-  const items = category.items;
+  const items = category.items.slice(0, 8);
   const isMultiRing = items.length > 4;
 
   const innerItems = isMultiRing ? items.slice(0, Math.ceil(items.length / 2)) : items;

@@ -364,12 +364,12 @@ export const FrameScrubber: React.FC<FrameScrubberProps> = ({ theme, frames }) =
 
           <div className="stats-grid">
             <div className="stat-item">
-              <div className="stat-num">3+</div>
+              <div className="stat-num">5</div>
               <div className="stat-label">AI & DATA INTERNSHIPS</div>
             </div>
             <div className="stat-item">
-              <div className="stat-num">LLM</div>
-              <div className="stat-label">RAG & REACT AGENTS</div>
+              <div className="stat-num">60+</div>
+              <div className="stat-label">ML, CV & AGENT PROJECTS</div>
             </div>
           </div>
 

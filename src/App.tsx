@@ -9,6 +9,7 @@ import { ProjectsShowcase } from './components/ProjectsShowcase/ProjectsShowcase
 import { CertificationsMarquee } from './components/CertificationsMarquee/CertificationsMarquee';
 import { ContactFooter } from './components/ContactFooter/ContactFooter';
 import { SkyField } from './components/SkyField/SkyField';
+import { PortfolioChatbot } from './components/PortfolioChatbot/PortfolioChatbot';
 import { useFramePreloader } from './hooks/useFramePreloader';
 import './App.css';
 
@@ -83,6 +84,7 @@ function App(): React.ReactElement {
             <CertificationsMarquee />
             <ContactFooter />
           </main>
+          <PortfolioChatbot />
         </Suspense>
       )}
     </div>
