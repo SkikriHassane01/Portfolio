@@ -14,7 +14,7 @@ export const AboutSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
   const onSpotlight = useSpotlight();
-  const { cardRef: portraitRef, handleMouseMove: onPortraitMove, handleMouseLeave: onPortraitLeave } = useMouseTilt(12);
+  const { cardRef: portraitRef, handleMouseMove: onPortraitMove, handleMouseLeave: onPortraitLeave } = useMouseTilt(14);
 
   // Setup reveal for the section header
   const titleRef = useReveal<HTMLHeadingElement>();
@@ -63,21 +63,52 @@ export const AboutSection: React.FC = () => {
       </div>
 
       <div className="about-bento" onMouseMove={onSpotlight}>
-        {/* ── Portrait ── */}
+        {/* ── Portrait (borderless 3D depth asset) ── */}
         <div
-          className="bento-cell spotlight cell-portrait"
+          className="bento-cell cell-portrait"
           ref={portraitRef}
           onMouseMove={onPortraitMove}
           onMouseLeave={onPortraitLeave}
         >
-          {/* Base layer: the photograph */}
-          <img
-            className="portrait-img"
-            src={`${import.meta.env.BASE_URL}portrait.jpg`}
-            alt={PERSONAL.name}
-            loading="lazy"
-            decoding="async"
-          />
+          <div className="portrait-stage" aria-hidden="true">
+            <div className="portrait-aura" />
+            <svg
+              className="portrait-orbit"
+              viewBox="0 0 360 360"
+              fill="none"
+            >
+              <circle
+                cx="180"
+                cy="180"
+                r="146"
+                className="portrait-orbit-ring portrait-orbit-ring--outer"
+              />
+              <circle
+                cx="180"
+                cy="180"
+                r="112"
+                className="portrait-orbit-ring portrait-orbit-ring--inner"
+              />
+              <circle cx="326" cy="180" r="3" className="portrait-orbit-node" />
+              <circle cx="72" cy="148" r="2.2" className="portrait-orbit-node portrait-orbit-node--dim" />
+            </svg>
+            <div className="portrait-floor-shadow" />
+          </div>
+
+          <figure className="portrait-figure">
+            <img
+              className="portrait-img"
+              src={`${import.meta.env.BASE_URL}portrait-cutout.png`}
+              alt={`${PERSONAL.name} — ENSA Fès Class of 2026`}
+              loading="eager"
+              decoding="async"
+            />
+          </figure>
+
+          <span className="portrait-caption" aria-hidden="true">
+            <span className="portrait-caption-dot" />
+            ENSA FÈS · CLASS OF &apos;26
+          </span>
         </div>
 
         {/* ── Bio ── */}

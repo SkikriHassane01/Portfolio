@@ -39,30 +39,240 @@
   padding: 28px;
 }
 
-/* ─── Portrait ───────────────────────────────────────────── */
-.cell-portrait {
+/* ─── Portrait — borderless 3D sculptural cutout ────────── */
+.bento-cell.cell-portrait {
   grid-area: portrait;
   position: relative;
   padding: 0;
-  overflow: hidden;
-  min-height: 420px;
-  cursor: crosshair;
-  /* 3D setup */
-  perspective: 800px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  overflow: visible;
+  min-height: 440px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: grab;
+  /* 3D spatial depth rig driven by useMouseTilt */
+  perspective: 1000px;
   transform-style: preserve-3d;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  transition: opacity 0.7s var(--ease-out) var(--reveal-delay, 0s),
+              transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Base layer: the photograph. */
-.portrait-img {
+.bento-cell.cell-portrait:active {
+  cursor: grabbing;
+}
+
+.portrait-stage {
   position: absolute;
   inset: 0;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+/* Layer 1 (Z -60px): soft ambient glow behind head & shoulders */
+.portrait-aura {
+  position: absolute;
+  inset: 4% 0% 8%;
+  transform: translateZ(-60px) scale(1.04);
+  background: radial-gradient(
+    ellipse 58% 54% at 50% 48%,
+    rgba(197, 168, 128, 0.2) 0%,
+    rgba(168, 192, 232, 0.1) 46%,
+    transparent 74%
+  );
+  transition: background var(--dur-theme) var(--ease-out);
+}
+
+[data-theme='light'] .portrait-aura {
+  background: radial-gradient(
+    ellipse 56% 52% at 50% 48%,
+    rgba(140, 115, 85, 0.14) 0%,
+    rgba(62, 92, 138, 0.07) 46%,
+    transparent 72%
+  );
+}
+
+/* Layer 2 (Z -34px): tilted celestial astrolabe orbit */
+.portrait-orbit {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(94%, 360px);
+  height: auto;
+  transform: translate3d(-50%, -50%, -34px) rotateX(18deg) rotateY(-8deg);
+  animation: portrait-orbit-spin 34s linear infinite;
+}
+
+.portrait-orbit-ring {
+  stroke-width: 0.9;
+  transition: stroke var(--dur-theme) var(--ease-out);
+}
+
+.portrait-orbit-ring--outer {
+  stroke: rgba(197, 168, 128, 0.32);
+  stroke-dasharray: 4 7;
+}
+
+.portrait-orbit-ring--inner {
+  stroke: rgba(168, 192, 232, 0.24);
+  stroke-dasharray: 2 10;
+}
+
+.portrait-orbit-node {
+  fill: var(--clr-accent);
+  opacity: 0.85;
+}
+
+.portrait-orbit-node--dim {
+  fill: var(--clr-accent-2);
+  opacity: 0.65;
+}
+
+[data-theme='light'] .portrait-orbit-ring--outer {
+  stroke: rgba(140, 115, 85, 0.32);
+}
+
+[data-theme='light'] .portrait-orbit-ring--inner {
+  stroke: rgba(62, 92, 138, 0.26);
+}
+
+/* Layer 3 (Z 0px): soft contact shadow under the cutout */
+.portrait-floor-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 42px;
+  width: 72%;
+  height: 40px;
+  transform: translate3d(-50%, 0, 0) rotateX(72deg);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(197, 168, 128, 0.14) 50%,
+    transparent 74%
+  );
+  filter: blur(8px);
+  transition: background var(--dur-theme) var(--ease-out);
+}
+
+[data-theme='light'] .portrait-floor-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(30, 27, 24, 0.2) 0%,
+    rgba(140, 115, 85, 0.1) 50%,
+    transparent 74%
+  );
+}
+
+/* Layer 4 (Z +40px): transparent cutout with gentle 3D hover & bottom fade */
+.portrait-figure {
+  position: relative;
+  margin: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 62% 30%;
+  min-height: inherit;
+  padding-bottom: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transform: translateZ(40px);
+  animation: portrait-float 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.portrait-img {
+  width: 100%;
+  max-width: 365px;
+  height: auto;
+  max-height: 485px;
+  object-fit: contain;
+  object-position: center bottom;
   display: block;
-  filter: saturate(0.85) contrast(1.04);
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  filter:
+    brightness(0.96)
+    contrast(1.06)
+    saturate(0.94)
+    drop-shadow(0 24px 30px rgba(0, 0, 0, 0.85))
+    drop-shadow(0 -2px 14px rgba(197, 168, 128, 0.24))
+    drop-shadow(8px 0 18px rgba(168, 192, 232, 0.16));
+  transition: filter var(--dur-theme) var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+[data-theme='light'] .portrait-img {
+  filter:
+    brightness(1.03)
+    contrast(1.03)
+    saturate(0.98)
+    drop-shadow(0 20px 26px rgba(30, 27, 24, 0.22))
+    drop-shadow(0 6px 14px rgba(140, 115, 85, 0.15));
+}
+
+.bento-cell.cell-portrait:hover .portrait-img {
+  transform: scale(1.02);
+}
+
+/* Layer 5 (Z +52px): borderless foreground celestial coordinate label */
+.portrait-caption {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 52px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--clr-accent);
+  text-shadow: 0 2px 12px rgba(5, 3, 8, 0.9);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: color var(--dur-theme) var(--ease-out),
+              text-shadow var(--dur-theme) var(--ease-out);
+}
+
+[data-theme='light'] .portrait-caption {
+  background: transparent;
+  box-shadow: none;
+  text-shadow: 0 1px 10px rgba(251, 251, 250, 0.95);
+}
+
+.portrait-caption-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clr-accent);
+  box-shadow: 0 0 8px var(--clr-accent);
+}
+
+@keyframes portrait-float {
+  0%, 100% {
+    transform: translateZ(40px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(46px) translateY(-6px);
+  }
+}
+
+@keyframes portrait-orbit-spin {
+  from {
+    transform: translate3d(-50%, -50%, -34px) rotateX(18deg) rotateY(-8deg) rotateZ(0deg);
+  }
+  to {
+    transform: translate3d(-50%, -50%, -34px) rotateX(18deg) rotateY(-8deg) rotateZ(360deg);
+  }
 }
 
 /* ─── Bio ────────────────────────────────────────────────── */
@@ -254,7 +464,8 @@
       'languages';
   }
 
-  .cell-portrait { min-height: 340px; }
+  .bento-cell.cell-portrait { min-height: 360px; }
+  .portrait-img { max-height: 360px; }
   .bento-cell { padding: 22px; }
 
   .cell-stats {
@@ -280,8 +491,12 @@
     min-width: 100px;
   }
 
-  .cell-portrait {
-    min-height: 280px;
+  .bento-cell.cell-portrait {
+    min-height: 300px;
+  }
+
+  .portrait-img {
+    max-height: 300px;
   }
 
   .about-tagline {
@@ -305,4 +520,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bento-cell { opacity: 1; transform: none; transition: none; }
+  .portrait-figure,
+  .portrait-orbit {
+    animation: none;
+  }
 }
