@@ -1,6 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
-import { generatePortfolioReply, type ChatAction } from '../../utils/chatEngine';
+import { resolvePortfolioReply, type ChatAction } from '../../utils/chatEngine';
+import {
+  getEnvGeminiKey,
+  getStoredGeminiKey,
+  resolveGeminiApiKey,
+  setStoredGeminiKey,
+} from '../../utils/geminiClient';
 import { PERSONAL } from '../../data/portfolio-data';
 import './PortfolioChatbot.css';
 
@@ -11,6 +17,8 @@ interface ChatMessage {
   timestamp: string;
   quickReplies?: string[];
   actions?: ChatAction[];
+  source?: 'local' | 'gemini';
+  model?: string;
 }
 
 const INITIAL_QUICK_REPLIES = [
@@ -23,9 +31,10 @@ const INITIAL_QUICK_REPLIES = [
 const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   sender: 'assistant',
-  text: `Welcome! I'm **Skikri Copilot**, Hassane's portfolio assistant.\n\nAsk me about his **AI & ML engineering work**, **60+ projects**, **76 mastered tools**, certifications, or availability.`,
+  text: `Welcome! I'm **Skikri Copilot**, Hassane's portfolio assistant.\n\nAsk me about his **AI & ML engineering work**, **70 projects**, **76 mastered tools**, certifications, or availability.`,
   timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
   quickReplies: INITIAL_QUICK_REPLIES,
+  source: 'local',
 };
 
 /** Safe inline markdown parser: **bold**, *italic*, `code`, and [label](url). */
@@ -116,6 +125,11 @@ export const PortfolioChatbot: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  const [preferGemini, setPreferGemini] = useState(false);
+  const [keyDraft, setKeyDraft] = useState(() => getStoredGeminiKey());
+  const [hasGeminiReady, setHasGeminiReady] = useState(() => Boolean(resolveGeminiApiKey()));
+
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
   const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -124,6 +138,7 @@ export const PortfolioChatbot: React.FC = () => {
   const windowRef = useRef<HTMLDivElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const envKeyPresent = Boolean(getEnvGeminiKey());
 
   useEffect(() => {
     if (isOpen && !isMinimized) {
@@ -131,7 +146,7 @@ export const PortfolioChatbot: React.FC = () => {
     }
   }, [messages, isTyping, isOpen, isMinimized]);
 
-  // Listen for global open-chat triggers (e.g., About section button) & keyboard shortcuts
+  // Listen for global open-chat triggers & keyboard shortcuts
   useEffect(() => {
     const handleOpen = () => {
       setIsOpen(true);
@@ -187,14 +202,15 @@ export const PortfolioChatbot: React.FC = () => {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
 
+      const historySnapshot = messages
+        .filter((m) => m.id !== 'welcome')
+        .map((m) => ({ role: m.sender, text: m.text }));
+
       setMessages((prev) => [...prev, userMsg]);
       setInput('');
       setIsTyping(true);
 
-      // Brief natural response cadence
-      await new Promise((r) => setTimeout(r, 240));
-
-      const response = generatePortfolioReply(trimmed);
+      const response = await resolvePortfolioReply(trimmed, historySnapshot, preferGemini);
       const botMsg: ChatMessage = {
         id: `a-${Date.now()}`,
         sender: 'assistant',
@@ -202,12 +218,14 @@ export const PortfolioChatbot: React.FC = () => {
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         quickReplies: response.quickReplies,
         actions: response.actions,
+        source: response.source,
+        model: response.model,
       };
 
       setMessages((prev) => [...prev, botMsg]);
       setIsTyping(false);
     },
-    [isTyping],
+    [isTyping, messages, preferGemini],
   );
 
   const handleAction = (action: ChatAction) => {
@@ -243,6 +261,20 @@ export const PortfolioChatbot: React.FC = () => {
       id: `welcome-${Date.now()}`,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     }]);
+  };
+
+  const handleSaveGeminiKey = (e: React.FormEvent) => {
+    e.preventDefault();
+    setStoredGeminiKey(keyDraft);
+    setHasGeminiReady(Boolean(resolveGeminiApiKey()));
+    setShowSettings(false);
+  };
+
+  const handleClearGeminiKey = () => {
+    setKeyDraft('');
+    setStoredGeminiKey('');
+    setPreferGemini(false);
+    setHasGeminiReady(Boolean(resolveGeminiApiKey()));
   };
 
   const lastBotMsg = [...messages].reverse().find((m) => m.sender === 'assistant');
@@ -297,13 +329,22 @@ export const PortfolioChatbot: React.FC = () => {
                 <div className="copilot-status-row">
                   <span className="copilot-live-dot" aria-hidden="true" />
                   <span className="chart-label copilot-status-text">
-                    Portfolio AI · Online
+                    {hasGeminiReady ? 'Hybrid AI · Gemini Ready' : 'Local Engine · Online'}
                   </span>
                 </div>
               </div>
             </div>
 
             <div className="copilot-header-actions">
+              <button
+                type="button"
+                className={`copilot-icon-btn${showSettings ? ' is-active' : ''}`}
+                onClick={() => setShowSettings((s) => !s)}
+                title="Gemini AI Fallback Settings"
+                aria-label="Gemini AI Fallback Settings"
+              >
+                ⚙
+              </button>
               <button
                 type="button"
                 className="copilot-icon-btn"
@@ -348,11 +389,68 @@ export const PortfolioChatbot: React.FC = () => {
             </div>
           </header>
 
+          {/* Optional Gemini Settings Panel */}
+          {showSettings && (
+            <form className="copilot-settings-panel" onSubmit={handleSaveGeminiKey}>
+              <div className="copilot-settings-row">
+                <span className="chart-label">Gemini AI Fallback</span>
+                <span className="chart-label copilot-settings-badge">
+                  {hasGeminiReady ? 'Active' : 'Local Only'}
+                </span>
+              </div>
+              <p className="copilot-settings-note">
+                {envKeyPresent
+                  ? 'Gemini fallback is enabled automatically for complex, multi-turn, or multilingual questions.'
+                  : 'Optional: paste a Gemini API key (stored locally in your browser) to unlock Gemini 2.5 Flash for open-ended questions.'}
+              </p>
+              {!envKeyPresent && (
+                <div className="copilot-settings-input-row">
+                  <input
+                    type="password"
+                    value={keyDraft}
+                    onChange={(e) => setKeyDraft(e.target.value)}
+                    placeholder="AIza..."
+                    className="copilot-settings-input"
+                    aria-label="Gemini API key"
+                  />
+                  <button type="submit" className="copilot-settings-save chart-label">
+                    Save
+                  </button>
+                  {keyDraft && (
+                    <button
+                      type="button"
+                      className="copilot-settings-clear chart-label"
+                      onClick={handleClearGeminiKey}
+                    >
+                      Clear
+                    </button>
+                  )}
+                </div>
+              )}
+              {hasGeminiReady && (
+                <label className="copilot-settings-toggle">
+                  <input
+                    type="checkbox"
+                    checked={preferGemini}
+                    onChange={(e) => setPreferGemini(e.target.checked)}
+                  />
+                  <span>Always route questions through Gemini AI</span>
+                </label>
+              )}
+            </form>
+          )}
+
           {/* Messages */}
           <div className="copilot-messages" data-lenis-prevent>
             {messages.map((msg) => (
               <div key={msg.id} className={`copilot-msg-row is-${msg.sender}`}>
                 <div className={`copilot-bubble is-${msg.sender}`}>
+                  {msg.sender === 'assistant' && msg.source === 'gemini' && (
+                    <span className="chart-label copilot-source-badge">
+                      ✦ {msg.model || 'Gemini AI'}
+                    </span>
+                  )}
+
                   <div className="copilot-bubble-content">
                     {msg.sender === 'assistant' ? renderMarkdown(msg.text) : <p>{msg.text}</p>}
                   </div>

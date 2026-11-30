@@ -227,8 +227,7 @@ html.lenis body {
 }
 
 /* ─── Shared pulse animation ─────────────────────────────────
-   Used by ContactFooter's availability dot and SkillsField's
-   "battle-tested" usage marker. */
+   Used by ContactFooter's availability dot and Copilot's live pulse. */
 @keyframes availPulse {
   0%   { box-shadow: 0 0 0 0 rgba(232, 168, 124, 0.5); }
   70%  { box-shadow: 0 0 0 7px rgba(232, 168, 124, 0); }

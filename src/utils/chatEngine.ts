@@ -11,6 +11,11 @@ import {
   type ProjectCategory,
   type ProjectEntry,
 } from '../data/projects-archive';
+import {
+  askGeminiPortfolio,
+  resolveGeminiApiKey,
+  type GeminiHistoryTurn,
+} from './geminiClient';
 
 export interface ChatAction {
   label: string;
@@ -25,6 +30,8 @@ export interface ChatResponse {
   quickReplies: string[];
   actions?: ChatAction[];
   intent: string;
+  source?: 'local' | 'gemini';
+  model?: string;
 }
 
 const STOP_WORDS = new Set([
@@ -348,7 +355,8 @@ export function generatePortfolioReply(rawMessage: string): ChatResponse {
   // 13. Graceful Fallback
   return {
     intent: 'fallback',
-    reply: `I didn't find an exact match for *"${msg}"*, but I can help with anything in Hassane's portfolio!\n\nTry asking about:\n- **Internships & PFE** (Lear Corporation, 3D Smart Factory, Technocolabs, Capgemini, WWS)\n- **Specific Tools** (e.g. *PyTorch, LangChain, YOLOv8, FastAPI, Docker, Power BI*)\n- **Project Categories** (GenAI & Agents, Computer Vision, Deep Learning, ML, Data Analysis)\n- **CV, Certifications & Contact Info**`,
+    source: 'local',
+    reply: `I didn't find an exact match for *"${msg}"* in my quick index, but I can help with anything in Hassane's portfolio!\n\nTry asking about:\n- **Internships & PFE** (Lear Corporation, 3D Smart Factory, Technocolabs, Capgemini, WWS)\n- **Specific Tools** (e.g. *PyTorch, LangChain, YOLOv8, FastAPI, Docker, Power BI*)\n- **Project Categories** (GenAI & Agents, Computer Vision, Deep Learning, ML, Data Analysis)\n- **CV, Certifications & Contact Info**`,
     quickReplies: [
       'Tell me about his PFE & internships',
       'What tools & frameworks does he master?',
@@ -356,4 +364,89 @@ export function generatePortfolioReply(rawMessage: string): ChatResponse {
       'How can I contact or hire him?',
     ],
   };
+}
+
+/** Detect open-ended, comparative, multi-lingual, or complex queries better suited for Gemini. */
+function shouldEscalateToGemini(rawMessage: string, localIntent: string): boolean {
+  if (localIntent === 'fallback') return true;
+  if (localIntent === 'greeting' || localIntent === 'thanks' || localIntent === 'goodbye') {
+    return false;
+  }
+
+  const trimmed = rawMessage.trim();
+  const q = trimmed.toLowerCase();
+  const wordCount = trimmed.split(/\s+/).length;
+
+  // Non-ASCII text (Arabic, accented French, etc.) -> let Gemini respond naturally in that language
+  if (Array.from(trimmed).some((ch) => ch.charCodeAt(0) > 127)) return true;
+
+  // Complex reasoning / synthesis / follow-up indicators
+  if (
+    /\b(why|compare|difference|versus|vs|explain|summarize|summary|recommend|fit\s+for|suitable|how\s+does|elaborate|tell\s+me\s+more|architecture|pipeline|in\s+french|in\s+arabic|recruiter|cover\s+letter)\b/i.test(
+      q,
+    )
+  ) {
+    return true;
+  }
+
+  return wordCount >= 11;
+}
+
+function inferActionsFromText(query: string, reply: string): ChatAction[] {
+  const combined = `${query} ${reply}`.toLowerCase();
+  const actions: ChatAction[] = [];
+
+  if (/\b(cv|resume|pdf)\b/.test(combined)) {
+    actions.push({ label: 'Download CV (PDF)', type: 'download-cv' });
+  }
+  if (/\b(contact|email|hire|reach|linkedin|whatsapp|phone)\b/.test(combined)) {
+    actions.push({ label: 'Contact Section', type: 'scroll', target: 'contact' });
+  }
+  if (/\b(project|projects|repo|repository|github|archive)\b/.test(combined)) {
+    actions.push({ label: 'Open Projects Archive', type: 'scroll', target: 'projects-archive' });
+  }
+  if (/\b(tool|tools|skill|skills|stack|pytorch|langchain|docker)\b/.test(combined) && actions.length < 2) {
+    actions.push({ label: 'Open Full Tool Matrix', type: 'scroll', target: 'skills' });
+  }
+
+  return actions.slice(0, 2);
+}
+
+export async function resolvePortfolioReply(
+  rawMessage: string,
+  history: GeminiHistoryTurn[],
+  preferGemini = false,
+): Promise<ChatResponse> {
+  const localResult = generatePortfolioReply(rawMessage);
+  const hasGeminiKey = Boolean(resolveGeminiApiKey());
+
+  const wantsGemini = preferGemini || shouldEscalateToGemini(rawMessage, localResult.intent);
+
+  if (wantsGemini && hasGeminiKey) {
+    try {
+      const geminiRes = await askGeminiPortfolio(rawMessage, history);
+      const actions =
+        localResult.actions && localResult.actions.length > 0
+          ? localResult.actions
+          : inferActionsFromText(rawMessage, geminiRes.text);
+
+      return {
+        intent: 'gemini',
+        source: 'gemini',
+        model: geminiRes.model,
+        reply: geminiRes.text,
+        actions,
+        quickReplies: [
+          'Compare his PFE projects',
+          'Summarize his AI stack for a recruiter',
+          'How can I contact Hassane?',
+        ],
+      };
+    } catch {
+      // Graceful fallback to local deterministic answer if Gemini errors/throttles/times out
+      return { ...localResult, source: 'local' };
+    }
+  }
+
+  return { ...localResult, source: 'local' };
 }

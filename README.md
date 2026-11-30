@@ -11,8 +11,17 @@ An immersive, scroll-driven portfolio built with React 19, TypeScript, Vite, GSA
 - **Technical Toolkit (8 Domains · 76+ Mastered Tools)**: Orbital wave visualizer carousel paired with a searchable, filterable Full Tool Matrix showing proficiency tiers and real usage across roles and projects.
 - **Flagship Showcase + Complete Project Archive (70 Projects)**: Pinned horizontal GSAP case-study track followed by a searchable, categorized archive with sorting, pagination, and detailed project modals.
 - **Verified Credentials Archive**: Counter-scrolling photographic plate marquee with direct verification links to Coursera and Codecademy credentials.
-- **Skikri Copilot (Built-in AI Assistant)**: Zero-backend, always-online portfolio assistant supporting natural-language queries across projects, skills, experience, education, and contact channels (`Ctrl/Cmd + K`).
+- **Skikri Copilot (Hybrid AI Assistant)**: Built-in portfolio assistant running instantaneously client-side with an automatic **Gemini 2.5 Flash** API fallback for complex, comparative, or multilingual questions (`Ctrl/Cmd + K`).
 - **Live Contact Portal**: Direct submission via Web3Forms / FormSubmit fallback, one-click email copy, and CV download.
+
+---
+
+## Environment Variables (Optional)
+
+Copy `.env.example` to `.env.local` for local customization, or add repository secrets in GitHub Settings (`Settings → Secrets and variables → Actions`):
+
+- `VITE_WEB3FORMS_KEY` — Web3Forms access key for the contact form
+- `VITE_GEMINI_API_KEY` — Google Gemini API key enabling Gemini 2.5 Flash fallback in Skikri Copilot (visitors can also supply their own key via the in-chat settings gear)
 
 ---
 
