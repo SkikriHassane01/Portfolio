@@ -285,6 +285,18 @@
   background: rgba(197, 168, 128, 0.08);
 }
 
+.copilot-source-badge.is-local {
+  color: var(--clr-accent-2);
+  border-color: rgba(168, 192, 232, 0.3);
+  background: rgba(168, 192, 232, 0.08);
+}
+
+.copilot-source-badge.is-low {
+  color: var(--clr-accent-3);
+  border-color: rgba(232, 168, 124, 0.35);
+  background: rgba(232, 168, 124, 0.08);
+}
+
 /* ─── Messages Area ──────────────────────────────────────── */
 .copilot-messages {
   flex: 1;

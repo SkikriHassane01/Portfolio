@@ -9,8 +9,23 @@ import {
 } from '../data/portfolio-data';
 import { ALL_PROJECTS, type ProjectEntry } from '../data/projects-archive';
 
-const DEFAULT_GEMINI_MODEL =
-  (import.meta.env.VITE_GEMINI_MODEL as string | undefined)?.trim() || 'gemini-2.5-flash';
+const BASE_GEMINI_MODELS = [
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
+  'gemini-2.0-flash',
+  'gemini-2.0-flash-lite',
+] as const;
+
+export function getGeminiModelChain(): string[] {
+  const raw = ((import.meta.env.VITE_GEMINI_MODEL as string | undefined) ?? '').trim();
+  const configured = raw
+    ? raw
+        .split(',')
+        .map((m) => m.trim())
+        .filter(Boolean)
+    : [];
+  return Array.from(new Set([...configured, ...BASE_GEMINI_MODELS]));
+}
 
 const STORAGE_KEY = 'skikri_portfolio_gemini_key';
 
@@ -132,31 +147,17 @@ function buildPortfolioSystemPrompt(query: string): string {
   ].join('\n');
 }
 
-export async function askGeminiPortfolio(
-  userMessage: string,
-  history: GeminiHistoryTurn[],
-): Promise<{ text: string; model: string }> {
-  const apiKey = resolveGeminiApiKey();
-  if (!apiKey) {
-    throw new Error('MISSING_GEMINI_KEY');
-  }
-
+async function callGeminiModel(
+  model: string,
+  apiKey: string,
+  systemPrompt: string,
+  contents: Array<{ role: string; parts: Array<{ text: string }> }>,
+): Promise<string> {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 12000);
-
-  const contents = [
-    ...history.slice(-6).map((turn) => ({
-      role: turn.role === 'assistant' ? 'model' : 'user',
-      parts: [{ text: turn.text }],
-    })),
-    {
-      role: 'user',
-      parts: [{ text: userMessage }],
-    },
-  ];
+  const timer = window.setTimeout(() => controller.abort(), 10000);
 
   try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(DEFAULT_GEMINI_MODEL)}:generateContent`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: {
@@ -165,7 +166,7 @@ export async function askGeminiPortfolio(
       },
       body: JSON.stringify({
         systemInstruction: {
-          parts: [{ text: buildPortfolioSystemPrompt(userMessage) }],
+          parts: [{ text: systemPrompt }],
         },
         contents,
         generationConfig: {
@@ -179,7 +180,15 @@ export async function askGeminiPortfolio(
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
       const msg = data?.error?.message || `HTTP ${response.status}`;
-      throw new Error(`GEMINI_API_ERROR:${response.status}:${msg}`);
+      const isAuthError =
+        response.status === 401 ||
+        response.status === 403 ||
+        /API_KEY_INVALID|API key not valid|PERMISSION_DENIED/i.test(msg);
+      const err = new Error(
+        `${isAuthError ? 'GEMINI_AUTH_ERROR' : 'GEMINI_API_ERROR'}:${response.status}:${msg}`,
+      );
+      (err as Error & { fatal?: boolean }).fatal = isAuthError;
+      throw err;
     }
 
     const parts = data?.candidates?.[0]?.content?.parts;
@@ -188,11 +197,54 @@ export async function askGeminiPortfolio(
       : '';
 
     if (!text) {
-      throw new Error('GEMINI_EMPTY_RESPONSE');
+      throw new Error(`GEMINI_EMPTY_RESPONSE:${model}`);
     }
 
-    return { text, model: DEFAULT_GEMINI_MODEL };
+    return text;
   } finally {
     window.clearTimeout(timer);
   }
+}
+
+export async function askGeminiPortfolio(
+  userMessage: string,
+  history: GeminiHistoryTurn[],
+  explicitKey?: string,
+): Promise<{ text: string; model: string; triedModels: string[] }> {
+  const apiKey = (explicitKey ?? resolveGeminiApiKey()).trim();
+  if (!apiKey) {
+    throw new Error('MISSING_GEMINI_KEY');
+  }
+
+  const contents = [
+    ...history.slice(-6).map((turn) => ({
+      role: turn.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: turn.text }],
+    })),
+    {
+      role: 'user',
+      parts: [{ text: userMessage }],
+    },
+  ];
+
+  const systemPrompt = buildPortfolioSystemPrompt(userMessage);
+  const models = getGeminiModelChain();
+  const triedModels: string[] = [];
+  const failures: string[] = [];
+
+  for (const model of models) {
+    triedModels.push(model);
+    try {
+      const text = await callGeminiModel(model, apiKey, systemPrompt, contents);
+      return { text, model, triedModels };
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      failures.push(`${model}(${msg})`);
+      if ((err as Error & { fatal?: boolean }).fatal) {
+        throw err;
+      }
+    }
+  }
+
+  throw new Error(`GEMINI_ALL_MODELS_FAILED:${failures.join(' | ')}`);
 }

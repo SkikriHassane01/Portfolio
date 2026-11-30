@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom';
 import { resolvePortfolioReply, type ChatAction } from '../../utils/chatEngine';
 import {
   getEnvGeminiKey,
+  getGeminiModelChain,
   getStoredGeminiKey,
   resolveGeminiApiKey,
   setStoredGeminiKey,
@@ -19,6 +20,8 @@ interface ChatMessage {
   actions?: ChatAction[];
   source?: 'local' | 'gemini';
   model?: string;
+  confidence?: number;
+  localConfidence?: number;
 }
 
 const INITIAL_QUICK_REPLIES = [
@@ -220,6 +223,8 @@ export const PortfolioChatbot: React.FC = () => {
         actions: response.actions,
         source: response.source,
         model: response.model,
+        confidence: response.confidence,
+        localConfidence: response.localConfidence,
       };
 
       setMessages((prev) => [...prev, botMsg]);
@@ -246,6 +251,8 @@ export const PortfolioChatbot: React.FC = () => {
       link.click();
     } else if (action.type === 'external' && action.href) {
       window.open(action.href, '_blank', 'noopener,noreferrer');
+    } else if (action.type === 'open-settings') {
+      setShowSettings(true);
     }
   };
 
@@ -400,8 +407,8 @@ export const PortfolioChatbot: React.FC = () => {
               </div>
               <p className="copilot-settings-note">
                 {envKeyPresent
-                  ? 'Gemini fallback is enabled automatically for complex, multi-turn, or multilingual questions.'
-                  : 'Optional: paste a Gemini API key (stored locally in your browser) to unlock Gemini 2.5 Flash for open-ended questions.'}
+                  ? `Confidence gate (<72%) routes open-ended or multi-turn queries across: ${getGeminiModelChain().join(' → ')}.`
+                  : `Paste a Gemini API key (stored locally in your browser) to auto-route low-confidence (<72%) queries across ${getGeminiModelChain().join(' → ')}.`}
               </p>
               {!envKeyPresent && (
                 <div className="copilot-settings-input-row">
@@ -448,8 +455,24 @@ export const PortfolioChatbot: React.FC = () => {
                   {msg.sender === 'assistant' && msg.source === 'gemini' && (
                     <span className="chart-label copilot-source-badge">
                       ✦ {msg.model || 'Gemini AI'}
+                      {typeof msg.localConfidence === 'number'
+                        ? ` · Local ${Math.round(msg.localConfidence * 100)}%`
+                        : ''}
                     </span>
                   )}
+
+                  {msg.sender === 'assistant' &&
+                    msg.source === 'local' &&
+                    typeof msg.localConfidence === 'number' && (
+                      <span
+                        className={`chart-label copilot-source-badge${
+                          msg.localConfidence < 0.72 ? ' is-low' : ' is-local'
+                        }`}
+                      >
+                        {msg.localConfidence < 0.72 ? 'Low Confidence' : 'Local AI'} ·{' '}
+                        {Math.round(msg.localConfidence * 100)}%
+                      </span>
+                    )}
 
                   <div className="copilot-bubble-content">
                     {msg.sender === 'assistant' ? renderMarkdown(msg.text) : <p>{msg.text}</p>}
