@@ -42,7 +42,7 @@ const WELCOME_MESSAGE: ChatMessage = {
 
 /** Safe inline markdown parser: **bold**, *italic*, `code`, and [label](url). */
 function renderInline(line: string, keyPrefix: string): React.ReactNode[] {
-  const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
+  const tokenRegex = /(\[[^\]]+\]\([^)]+\)|\*\*[\s\S]+?\*\*|\*[^*\n]+?\*|`[^`\n]+?`)/g;
   const parts = line.split(tokenRegex);
 
   return parts.map((part, idx) => {
@@ -64,23 +64,38 @@ function renderInline(line: string, keyPrefix: string): React.ReactNode[] {
         </a>
       );
     }
-    if (part.startsWith('**') && part.endsWith('**')) {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return <strong key={key}>{part.slice(2, -2)}</strong>;
     }
-    if (part.startsWith('*') && part.endsWith('*')) {
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
       return <em key={key}>{part.slice(1, -1)}</em>;
     }
-    if (part.startsWith('`') && part.endsWith('`')) {
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
       return <code key={key} className="chat-md-code">{part.slice(1, -1)}</code>;
     }
     return <React.Fragment key={key}>{part}</React.Fragment>;
   });
 }
 
+function parseTableCells(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim());
+}
+
+function isTableSeparator(line: string): boolean {
+  const cells = parseTableCells(line);
+  return cells.length > 0 && cells.every((c) => /^:?-{2,}:?$/.test(c));
+}
+
 function renderMarkdown(text: string): React.ReactNode {
   const lines = text.split('\n');
   const blocks: React.ReactNode[] = [];
   let listItems: string[] = [];
+  let tableRows: string[] = [];
 
   const flushList = (keySuffix: number) => {
     if (listItems.length === 0) return;
@@ -94,10 +109,55 @@ function renderMarkdown(text: string): React.ReactNode {
     listItems = [];
   };
 
+  const flushTable = (keySuffix: number) => {
+    if (tableRows.length === 0) return;
+    const dataRows = tableRows.filter((r) => !isTableSeparator(r)).map(parseTableCells);
+    if (dataRows.length > 0) {
+      const [header, ...body] = dataRows;
+      blocks.push(
+        <div key={`tbl-${keySuffix}`} className="chat-md-table-wrap">
+          <table className="chat-md-table">
+            <thead>
+              <tr>
+                {header.map((cell, ci) => (
+                  <th key={`th-${keySuffix}-${ci}`}>{renderInline(cell, `th-${keySuffix}-${ci}`)}</th>
+                ))}
+              </tr>
+            </thead>
+            {body.length > 0 && (
+              <tbody>
+                {body.map((row, ri) => (
+                  <tr key={`tr-${keySuffix}-${ri}`}>
+                    {row.map((cell, ci) => (
+                      <td key={`td-${keySuffix}-${ri}-${ci}`}>
+                        {renderInline(cell, `td-${keySuffix}-${ri}-${ci}`)}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            )}
+          </table>
+        </div>,
+      );
+    }
+    tableRows = [];
+  };
+
   lines.forEach((rawLine, i) => {
     const line = rawLine.trimEnd();
-    if (line.trimStart().startsWith('- ')) {
-      listItems.push(line.trimStart().slice(2));
+    const trimmed = line.trimStart();
+
+    if (trimmed.startsWith('|') && trimmed.includes('|', 1)) {
+      flushList(i);
+      tableRows.push(trimmed);
+      return;
+    }
+
+    flushTable(i);
+
+    if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+      listItems.push(trimmed.slice(2));
       return;
     }
 
@@ -121,6 +181,7 @@ function renderMarkdown(text: string): React.ReactNode {
   });
 
   flushList(lines.length);
+  flushTable(lines.length + 1);
   return blocks;
 }
 

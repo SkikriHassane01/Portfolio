@@ -11,9 +11,8 @@ import { ALL_PROJECTS, type ProjectEntry } from '../data/projects-archive';
 
 const BASE_GEMINI_MODELS = [
   'gemini-2.5-flash',
+  'gemini-3.1-flash-lite-preview',
   'gemini-2.5-flash-lite',
-  'gemini-2.0-flash',
-  'gemini-2.0-flash-lite',
 ] as const;
 
 export function getGeminiModelChain(): string[] {
@@ -117,7 +116,7 @@ function buildPortfolioSystemPrompt(query: string): string {
   return [
     `You are Skikri Copilot, the official AI portfolio assistant for ${PERSONAL.name}.`,
     `Answer visitors, recruiters, and engineers accurately, concisely, and professionally using ONLY the verified portfolio facts below. Never invent experience, metrics, companies, or repositories that are not listed.`,
-    `Format responses cleanly in Markdown (use short bullet lists, bold emphasis, and clickable [Title](url) links when helpful). Reply in the same language the user writes in (English, French, Arabic, etc.).`,
+    `Format responses cleanly in Markdown (use short '- ' bullet lists, **bold** emphasis, and clickable [Title](url) links; avoid wide ASCII/Markdown tables so replies fit cleanly inside a chat drawer). Reply in the same language the user writes in (English, French, Arabic, etc.).`,
     ``,
     `PROFILE:`,
     `- Name: ${PERSONAL.name}`,

@@ -47,6 +47,7 @@ jobs:
           # .env is gitignored, so keys are supplied via GitHub repository secrets.
           VITE_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY || '8cb9e760-0f14-4425-aa35-0c0e03c2fa6c' }}
           VITE_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || '' }}
+          VITE_GEMINI_MODEL: 'gemini-2.5-flash,gemini-3.1-flash-lite-preview,gemini-2.5-flash-lite'
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

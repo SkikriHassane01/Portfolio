@@ -393,6 +393,40 @@
   color: var(--clr-accent);
 }
 
+.chat-md-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 4px 0;
+  border-radius: 8px;
+  border: 1px solid var(--clr-border);
+}
+
+.chat-md-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+}
+
+.chat-md-table th,
+.chat-md-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--clr-border);
+  vertical-align: top;
+}
+
+.chat-md-table th {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--clr-accent);
+  background: rgba(var(--clr-bg-rgb), 0.45);
+}
+
+.chat-md-table tr:last-child td {
+  border-bottom: none;
+}
+
 .copilot-actions-row {
   display: flex;
   flex-wrap: wrap;

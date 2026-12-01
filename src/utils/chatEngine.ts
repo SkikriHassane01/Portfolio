@@ -440,19 +440,22 @@ export function generatePortfolioReply(rawMessage: string): ChatResponse {
     };
   }
 
-  // 13. Low-Confidence Fallback (triggers Gemini API automatically when configured)
+  // 13. Low-Confidence Fallback (hands off to Gemini models whenever configured)
   return {
     intent: 'fallback',
     source: 'local',
     confidence: 0.18,
-    reply: `Local index confidence was low for *"${msg}"* (**18%**). Connect or configure a **Gemini API key** in settings (⚙) so Gemini models can handle open-ended queries cleanly, or explore Hassane's core sections below:`,
+    reply: `I can help you explore **Hassane Skikri's AI & ML engineering portfolio** — including his **5 AI & Data roles**, **70+ shipped projects**, **76+ mastered tools**, verified certifications, and CV.\n\nTry asking a specific question below or open **Browse All Projects** to inspect his work directly:`,
     quickReplies: [
       'Who is Hassane Skikri?',
       'Tell me about his PFE & internships',
       'What tools & frameworks does he master?',
       'Show GenAI & RAG projects',
     ],
-    actions: [{ label: 'Configure Gemini Key', type: 'open-settings' }],
+    actions: [
+      { label: 'Browse All Projects', type: 'scroll', target: 'projects-archive' },
+      { label: 'Download CV (PDF)', type: 'download-cv' },
+    ],
   };
 }
 
