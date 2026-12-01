@@ -1,0 +1,693 @@
+.exp-deck {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+  padding-top: var(--section-y);
+  padding-bottom: 0;
+  border-top: 1px solid var(--paper-rule);
+}
+
+.exp-deck__head {
+  margin-bottom: clamp(28px, 4vw, 56px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-deck__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--paper-muted);
+}
+
+.exp-deck__title {
+  font-size: var(--fs-h2);
+}
+
+.exp-deck__title .is-accent {
+  color: var(--accent);
+}
+
+/* =========================================================
+   Mechanical Vertical Slot-Roll (RollText · inline_13.js)
+   ========================================================= */
+.roll-field {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  clip-path: inset(-0.18em -0.06em);
+  vertical-align: bottom;
+}
+
+.roll-field > .roll-source,
+.roll-field > .roll-layers,
+.roll-layers > .roll-row {
+  grid-area: 1 / 1;
+}
+
+.roll-source {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.sr-only-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.roll-layers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  pointer-events: none;
+}
+
+.roll-row {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.roll-row--out {
+  animation: exp-roll-out 0.38s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+}
+
+.roll-row--in {
+  animation: exp-roll-in 0.54s cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+}
+
+@keyframes exp-roll-out {
+  from {
+    transform: translate3d(0, 0%, 0);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(0, calc(-120% * var(--roll-dir, 1)), 0);
+    opacity: 0;
+  }
+}
+
+@keyframes exp-roll-in {
+  from {
+    transform: translate3d(0, calc(120% * var(--roll-dir, 1)), 0);
+    opacity: 0.25;
+  }
+  to {
+    transform: translate3d(0, 0%, 0);
+    opacity: 1;
+  }
+}
+
+/* 2-Column Cue-Roll Layout */
+.exp-deck__grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 410px) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.exp-deck__card {
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.exp-poster {
+  background: #EEEDE8;
+  color: #0B0B0E;
+  padding: 16px;
+  border: 1px solid var(--paper-rule-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exp-poster__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.exp-poster__kicker {
+  font-size: 10px;
+  color: rgba(11, 11, 14, 0.65);
+}
+
+.exp-poster__counter {
+  background: #0B0B0E;
+  color: #EEEDE8;
+  padding: 4px 10px;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.exp-poster__counter-roll {
+  min-width: 2ch;
+  text-align: center;
+}
+
+.exp-poster__counter .is-accent {
+  color: #C5A880;
+}
+
+.exp-poster__company {
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 0.96;
+  color: #0B0B0E;
+  width: 100%;
+}
+
+.exp-poster__period {
+  font-size: 10px;
+  color: rgba(11, 11, 14, 0.72);
+  margin-bottom: 6px;
+  width: 100%;
+}
+
+.exp-poster__visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #DFDDD4;
+}
+
+.exp-poster__gold-block {
+  position: absolute;
+  inset: 10% 8% 0 12%;
+  background: #C5A880;
+  z-index: 1;
+}
+
+.exp-poster__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.16);
+  mix-blend-mode: multiply;
+  will-change: clip-path, transform;
+}
+
+.exp-poster__img--prev {
+  z-index: 2;
+}
+
+.exp-poster__img--curr {
+  z-index: 3;
+}
+
+.exp-poster__rec {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 4;
+  background: #0B0B0E;
+  color: #EEEDE8;
+  padding: 4px 9px;
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exp-poster__rec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #C5A880;
+  animation: exp-rec-blink 1.3s steps(1) infinite;
+}
+
+@keyframes exp-rec-blink {
+  50% { opacity: 0.2; }
+}
+
+.exp-deck__now {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.exp-deck__now-label {
+  color: var(--paper-muted);
+  font-size: 10px;
+}
+
+.exp-deck__now-title {
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 0.98;
+  width: 100%;
+}
+
+.exp-deck__now-role {
+  color: var(--accent);
+  font-size: 11px;
+  line-height: 1.45;
+  width: 100%;
+}
+
+.exp-deck__now-italic {
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--paper-muted);
+  width: 100%;
+}
+
+.exp-deck__bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--paper-muted);
+  line-height: 1.5;
+  animation: exp-fade-up 0.42s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+}
+
+@keyframes exp-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.exp-deck__bullets li {
+  padding-left: 14px;
+  position: relative;
+}
+
+.exp-deck__bullets li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.exp-deck__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.exp-deck__tag {
+  font-size: 10px;
+  padding: 4px 8px;
+  border: 1px solid var(--paper-rule);
+  color: var(--paper-muted);
+}
+
+/* Deck Controls */
+.exp-deck__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--paper-rule);
+}
+
+.exp-deck__btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exp-deck__circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--paper-rule-strong);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.exp-deck__circle:hover {
+  border-color: var(--accent);
+}
+
+.exp-deck__circle.is-primary {
+  width: 52px;
+  height: 52px;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+  font-size: 16px;
+}
+
+.exp-deck__circle.is-primary:hover {
+  transform: scale(1.06);
+}
+
+.exp-deck__eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 22px;
+}
+
+.exp-deck__eq span {
+  width: 3px;
+  height: 22px;
+  background: var(--accent);
+  transform-origin: bottom center;
+  transform: scaleY(0.28);
+  transition: transform 0.2s var(--ease);
+}
+
+.exp-deck__eq span:nth-child(2) { transform: scaleY(0.62); }
+.exp-deck__eq span:nth-child(4) { transform: scaleY(0.82); }
+.exp-deck__eq span:nth-child(6) { transform: scaleY(0.45); }
+
+.exp-deck__eq.is-live span {
+  animation: eq-scale 0.85s var(--ease-io) infinite alternate;
+}
+
+.exp-deck__eq.is-live span:nth-child(2) { animation-duration: 0.68s; animation-delay: -0.25s; }
+.exp-deck__eq.is-live span:nth-child(3) { animation-duration: 1.05s; animation-delay: -0.45s; }
+.exp-deck__eq.is-live span:nth-child(4) { animation-duration: 0.62s; animation-delay: -0.15s; }
+.exp-deck__eq.is-live span:nth-child(5) { animation-duration: 0.92s; animation-delay: -0.35s; }
+.exp-deck__eq.is-live span:nth-child(6) { animation-duration: 0.74s; animation-delay: -0.2s; }
+
+@keyframes eq-scale {
+  from { transform: scaleY(0.15); }
+  to { transform: scaleY(1); }
+}
+
+/* Right Cue-Roll Rows (tovmach.com sliding accent wipe) */
+.exp-deck__list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--paper-rule);
+}
+
+.exp-row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1.3fr) auto auto 46px;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  padding: clamp(18px, 2.2vw, 28px) clamp(14px, 1.8vw, 24px);
+  border-bottom: 1px solid var(--paper-rule);
+  cursor: pointer;
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.exp-row::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+  transition: transform 0.52s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.exp-row:hover:not(.is-active) {
+  background: rgba(197, 168, 128, 0.06);
+}
+
+.exp-row.is-active {
+  color: var(--on-accent);
+  border-bottom-color: var(--accent);
+}
+
+.exp-row.is-active::before {
+  transform: scaleX(1);
+}
+
+.exp-row__num {
+  font-size: 16px;
+  color: var(--accent);
+  transition: color 0.35s var(--ease);
+}
+
+.exp-row.is-active .exp-row__num {
+  color: var(--on-accent);
+}
+
+.exp-row__main {
+  min-width: 0;
+}
+
+.exp-row__company {
+  font-size: clamp(28px, 3.2vw, 48px);
+  line-height: 0.94;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.exp-row.is-active .exp-row__company {
+  transform: translate3d(10px, 0, 0);
+}
+
+.exp-row__sub {
+  font-size: 10px;
+  color: var(--paper-muted);
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.35s var(--ease), transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+.exp-row.is-active .exp-row__sub {
+  transform: translate3d(10px, 0, 0);
+}
+
+.exp-row.is-active .exp-row__sub,
+.exp-row.is-active .exp-row__period {
+  color: rgba(11, 11, 14, 0.78);
+}
+
+.exp-row__period {
+  font-size: 10px;
+  color: var(--paper-muted);
+  white-space: nowrap;
+  transition: color 0.35s var(--ease);
+}
+
+.exp-row__stars {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--accent);
+  transition: color 0.35s var(--ease);
+}
+
+.exp-row.is-active .exp-row__stars {
+  color: var(--on-accent);
+}
+
+.exp-row__play {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--paper-rule-strong);
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: transform 0.25s var(--ease), background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.exp-row.is-active .exp-row__play {
+  background: var(--on-accent);
+  color: var(--accent);
+  border-color: var(--on-accent);
+}
+
+.exp-row__play:hover {
+  transform: scale(1.08);
+}
+
+/* =========================================================
+   Bottom Hairline Marquee Strip (tovmach.com tn2-band)
+   Sits cleanly above #reviews torn-paper edge
+   ========================================================= */
+.exp-deck__ticker {
+  position: relative;
+  margin-top: clamp(48px, 6vw, 88px);
+  overflow: hidden;
+  padding-block: clamp(14px, 1.8vw, 22px);
+  background: var(--ink);
+}
+
+.exp-deck__ticker-rule {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--paper-rule);
+}
+
+.exp-deck__ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.exp-deck__ticker-group {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: clamp(22px, 2.8vw, 40px);
+  padding-right: clamp(22px, 2.8vw, 40px);
+}
+
+.exp-deck__ticker-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.exp-deck__ticker-name {
+  font-size: clamp(18px, 2.1vw, 28px);
+  color: var(--paper);
+  letter-spacing: 0.01em;
+}
+
+.exp-deck__ticker-sep {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.exp-deck__ticker-meta {
+  font-size: 10px;
+  color: var(--paper-muted);
+}
+
+.exp-deck__ticker-star {
+  width: 11px;
+  height: 11px;
+  margin-left: clamp(8px, 1.4vw, 18px);
+  opacity: 0.85;
+}
+
+/* Detail Modal */
+.exp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 5, 8, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.exp-modal {
+  width: 100%;
+  max-width: 640px;
+  background: var(--ink-2);
+  color: var(--paper);
+  border: 1px solid var(--accent);
+  padding: clamp(22px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.exp-modal__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--paper-muted);
+}
+
+.exp-modal__close {
+  background: none;
+  border: 1px solid var(--paper-rule);
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.exp-modal__close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.exp-modal__title {
+  font-size: clamp(32px, 4vw, 52px);
+}
+
+.exp-modal__role {
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.exp-modal__bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--paper);
+}
+
+.exp-modal__bullets li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.exp-modal__bullets li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+@media (max-width: 1024px) {
+  .exp-deck__grid {
+    grid-template-columns: 1fr;
+  }
+  .exp-deck__card {
+    position: static;
+  }
+  .exp-row {
+    grid-template-columns: 38px minmax(0, 1fr) 42px;
+  }
+  .exp-row__period,
+  .exp-row__stars {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-row--out,
+  .roll-row--in,
+  .exp-deck__bullets,
+  .exp-poster__rec-dot {
+    animation: none !important;
+  }
+  .roll-row--out {
+    display: none;
+  }
+}

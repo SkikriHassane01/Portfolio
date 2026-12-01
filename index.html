@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,24 +11,23 @@
       content="AI and machine learning engineer building LLM pipelines, computer vision systems, and autonomous agents. Portfolio of Skikri Hassane — Fez, Morocco."
     />
     <meta name="author" content="Skikri Hassane" />
-    <meta name="theme-color" content="#050308" />
+    <meta name="theme-color" content="#0B0B0E" />
     <link rel="canonical" href="https://skikrihassane01.github.io/SkikriHassane-Main-Portfolio/" />
 
-    <!-- Open Graph — controls how the site renders when shared -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Skikri Hassane" />
     <meta property="og:title" content="Skikri Hassane — AI &amp; Machine Learning Engineer" />
     <meta
       property="og:description"
-      content="Building LLM pipelines, computer vision systems, and autonomous agents. Scroll to explore."
+      content="Building LLM pipelines, computer vision systems, and autonomous agents."
     />
     <meta property="og:url" content="https://skikrihassane01.github.io/SkikriHassane-Main-Portfolio/" />
     <meta property="og:image" content="https://skikrihassane01.github.io/SkikriHassane-Main-Portfolio/og-image.jpg" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="720" />
-    <meta property="og:image:alt" content="Skikri Hassane holding a lens to his eye, revealing an H constellation in a starfield." />
 
-    <!-- Twitter/X card -->
+    <!-- Twitter/X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Skikri Hassane — AI &amp; Machine Learning Engineer" />
     <meta
@@ -39,54 +38,19 @@
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-    <!-- First hero frame. Starts downloading during HTML parse rather than
-         after the JS bundle boots, which is the biggest single win on the
-         critical path. The preloader's format probe requests the same URL, so
-         a supporting browser gets it from cache.
-         `media` keeps phones off the desktop-sized file — without it, mobile
-         would download a full-res frame it never draws. -->
-    <link
-      rel="preload"
-      as="image"
-      type="image/avif"
-      href="/SkikriHassane-Main-Portfolio/frames/dark/full/000.avif"
-      media="(min-width: 769px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      type="image/avif"
-      href="/SkikriHassane-Main-Portfolio/frames/dark/half/000.avif"
-      media="(max-width: 768px)"
-      fetchpriority="high"
-    />
+    <!-- Preload hero portrait for instant above-the-fold paint -->
+    <link rel="preload" as="image" href="./portrait-cutout.png" fetchpriority="high" />
 
-    <!-- Fonts. Loaded here rather than via @import in CSS: an @import
-         serializes the font request behind the stylesheet parse. -->
+    <!-- Editorial 5-Font System (Antonio, Hanken Grotesk, Red Hat Mono, Doto, Instrument Serif) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
-    />
-    <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      media="print"
-      onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Doto:wght@500;700;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Red+Hat+Mono:wght@400;500;600&display=swap"
     />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      />
-    </noscript>
 
-    <!-- Dark background immediately — prevents flash of white -->
     <style>
-      html, body { background: #050308; margin: 0; padding: 0; }
+      html, body { background: #0B0B0E; color: #EEEDE8; margin: 0; padding: 0; }
     </style>
   </head>
   <body>
