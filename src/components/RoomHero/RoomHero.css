@@ -278,7 +278,7 @@
   max-width: none;
   object-fit: contain;
   object-position: bottom right;
-  filter: grayscale(100%) contrast(1.24);
+  filter: drop-shadow(-8px 12px 24px rgba(11, 11, 14, 0.22));
   z-index: 1;
   pointer-events: none;
 }

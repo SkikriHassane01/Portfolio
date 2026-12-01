@@ -120,12 +120,11 @@
 .rec-poster__img {
   position: relative;
   z-index: 2;
-  width: min(88%, 360px);
+  width: min(92%, 380px);
   max-height: 460px;
-  object-fit: cover;
-  object-position: top center;
-  filter: grayscale(100%) contrast(1.22);
-  mix-blend-mode: multiply;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 14px 28px rgba(11, 11, 14, 0.24));
   will-change: transform;
 }
 

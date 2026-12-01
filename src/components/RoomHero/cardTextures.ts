@@ -168,7 +168,7 @@ function drawFrameBorder(ctx: CanvasRenderingContext2D, color: string): void {
   ctx.restore();
 }
 
-// Convert loaded portrait image into crisp high-contrast editorial B&W cutout
+// Keep loaded portrait image in natural full color (zero color/grayscale filter)
 function buildGrayscalePortrait(img: HTMLImageElement): HTMLCanvasElement {
   const pw = Math.min(900, img.naturalWidth || 640);
   const ph = Math.round(pw * ((img.naturalHeight || 900) / (img.naturalWidth || 640)));
@@ -177,23 +177,9 @@ function buildGrayscalePortrait(img: HTMLImageElement): HTMLCanvasElement {
   off.height = ph;
   const octx = off.getContext('2d');
   if (!octx) return off;
+  octx.imageSmoothingEnabled = true;
+  octx.imageSmoothingQuality = 'high';
   octx.drawImage(img, 0, 0, pw, ph);
-  try {
-    const data = octx.getImageData(0, 0, pw, ph);
-    const buf = data.data;
-    for (let i = 0; i < buf.length; i += 4) {
-      if (buf[i + 3] < 10) continue;
-      // Editorial high-contrast luminance curve with subtle warm paper tint
-      const lum = 0.299 * buf[i] + 0.587 * buf[i + 1] + 0.114 * buf[i + 2];
-      const boosted = Math.max(0, Math.min(255, (lum - 118) * 1.32 + 128));
-      buf[i] = Math.min(255, boosted * 1.01);
-      buf[i + 1] = boosted;
-      buf[i + 2] = Math.max(0, boosted * 0.96);
-    }
-    octx.putImageData(data, 0, 0);
-  } catch {
-    // Fallback if canvas tainted — keep original image
-  }
   return off;
 }
 
