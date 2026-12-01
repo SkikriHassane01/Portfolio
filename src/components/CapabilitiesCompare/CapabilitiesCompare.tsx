@@ -45,7 +45,7 @@ export const CapabilitiesCompare: React.FC = () => {
   const [selectedDomain, setSelectedDomain] = useState<string>(SKILLS[3].id); // Default to GenAI & LLM
   const activeSkill = SKILLS.find((s) => s.id === selectedDomain) ?? SKILLS[0];
   const domainTools = MASTERED_TOOLS.filter((t) => t.categoryId === activeSkill.id);
-  const portraitSrc = `${import.meta.env.BASE_URL}portrait-cutout.png`;
+  const portraitSrc = `${import.meta.env.BASE_URL}frames/dark/full/000.webp`;
 
   return (
     <section
@@ -77,7 +77,6 @@ export const CapabilitiesCompare: React.FC = () => {
                 src={portraitSrc}
                 alt="Skikri Hassane engineering dual track"
                 className="cap-vs__img"
-                loading="lazy"
                 decoding="async"
               />
             </div>

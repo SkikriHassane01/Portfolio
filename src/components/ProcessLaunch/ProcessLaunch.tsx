@@ -356,7 +356,7 @@ export const ProcessLaunch: React.FC = () => {
 
   const activeCode = isLiftoff ? 'T-00' : STEPS[Math.min(checksConfirmed, STEPS.length - 1)].code;
   const activeStepIdx = isLiftoff ? STEPS.length : Math.min(checksConfirmed, STEPS.length - 1);
-  const portraitSrc = `${import.meta.env.BASE_URL}portrait-cutout.png`;
+  const portraitSrc = `${import.meta.env.BASE_URL}frames/light/full/000.webp`;
 
   return (
     <section

@@ -48,7 +48,7 @@ export const ContactSection: React.FC = () => {
     if (fab) fab.click();
   };
 
-  const portraitSrc = `${import.meta.env.BASE_URL}portrait-cutout.png`;
+  const portraitSrc = `${import.meta.env.BASE_URL}demos/contact-constellation.webp`;
 
   return (
     <section
