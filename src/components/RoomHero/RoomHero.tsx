@@ -270,7 +270,8 @@ export const RoomHero: React.FC = () => {
     };
   }, []);
 
-  const portraitSrc = `${import.meta.env.BASE_URL}portrait-cutout.png`;
+  const portraitGradSrc = `${import.meta.env.BASE_URL}portrait-cutout.png`;
+  const portraitSuitSrc = `${import.meta.env.BASE_URL}portrait-suit-cutout.png`;
   const activeMeta = CARD_META[activeCard] ?? CARD_META[0];
 
   return (
@@ -308,7 +309,7 @@ export const RoomHero: React.FC = () => {
               <HeroPanorama
                 ref={panoramaRef}
                 className="room-panorama-canvas"
-                portraitUrl={portraitSrc}
+                portraitUrl={portraitSuitSrc}
                 onActiveCardChange={setActiveCard}
               />
             </div>
@@ -413,8 +414,8 @@ export const RoomHero: React.FC = () => {
                     </div>
                   </div>
                   <img
-                    src={portraitSrc}
-                    alt="Skikri Hassane portrait"
+                    src={portraitGradSrc}
+                    alt="Skikri Hassane ENSA Fez 2026 graduation portrait"
                     className="room-right__portrait"
                     decoding="async"
                   />

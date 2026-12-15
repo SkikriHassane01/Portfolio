@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { MASTERED_TOOLS, SKILLS } from '../../data/portfolio-data';
+import { SpatialPortrait3D, type SpatialPortraitVariant } from '../SpatialPortrait3D/SpatialPortrait3D';
 import './CapabilitiesCompare.css';
 
 const COMPARE_ROWS = [
@@ -45,7 +46,20 @@ export const CapabilitiesCompare: React.FC = () => {
   const [selectedDomain, setSelectedDomain] = useState<string>(SKILLS[3].id); // Default to GenAI & LLM
   const activeSkill = SKILLS.find((s) => s.id === selectedDomain) ?? SKILLS[0];
   const domainTools = MASTERED_TOOLS.filter((t) => t.categoryId === activeSkill.id);
-  const portraitSrc = `${import.meta.env.BASE_URL}frames/dark/full/000.webp`;
+  const portraitVariants = useMemo<SpatialPortraitVariant[]>(
+    () => [
+      {
+        id: 'suit',
+        label: 'SUIT',
+        backdropSrc: `${import.meta.env.BASE_URL}portrait-suit.webp`,
+        cutoutSrc: `${import.meta.env.BASE_URL}portrait-suit-cutout.png`,
+        alt: 'Skikri Hassane engineering dual track portrait',
+        theme: 'obsidian',
+        objectPosition: '50% 15%',
+      },
+    ],
+    []
+  );
 
   return (
     <section
@@ -71,14 +85,14 @@ export const CapabilitiesCompare: React.FC = () => {
 
           <div className="cap-vs__center">
             <div className="cap-vs__portrait-box" data-reveal="up">
-              <span className="cap-vs__badge ed-display" aria-hidden="true">VS</span>
-              <div className="cap-vs__gold-bg" aria-hidden="true" />
-              <img
-                src={portraitSrc}
-                alt="Skikri Hassane engineering dual track"
-                className="cap-vs__img"
-                decoding="async"
-              />
+              <SpatialPortrait3D
+                variants={portraitVariants}
+                maxTilt={11}
+                showCorners
+                showDepthBadge
+              >
+                <span className="cap-vs__badge ed-display" aria-hidden="true">VS</span>
+              </SpatialPortrait3D>
             </div>
             <div className="cap-vs__caption ed-mono" data-reveal="fade">
               <span>ENGINEER: SKIKRI HASSANE</span>

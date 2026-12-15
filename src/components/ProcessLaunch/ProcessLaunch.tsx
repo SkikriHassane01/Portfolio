@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SpatialPortrait3D, type SpatialPortraitVariant } from '../SpatialPortrait3D/SpatialPortrait3D';
 import './ProcessLaunch.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -356,7 +357,20 @@ export const ProcessLaunch: React.FC = () => {
 
   const activeCode = isLiftoff ? 'T-00' : STEPS[Math.min(checksConfirmed, STEPS.length - 1)].code;
   const activeStepIdx = isLiftoff ? STEPS.length : Math.min(checksConfirmed, STEPS.length - 1);
-  const portraitSrc = `${import.meta.env.BASE_URL}frames/light/full/000.webp`;
+  const directorVariants = useMemo<SpatialPortraitVariant[]>(
+    () => [
+      {
+        id: 'suit',
+        label: 'LEAD',
+        backdropSrc: `${import.meta.env.BASE_URL}portrait-suit.webp`,
+        cutoutSrc: `${import.meta.env.BASE_URL}portrait-suit-cutout.png`,
+        alt: 'Skikri Hassane engineering director in suit',
+        theme: 'obsidian',
+        objectPosition: '50% 15%',
+      },
+    ],
+    []
+  );
 
   return (
     <section
@@ -398,13 +412,10 @@ export const ProcessLaunch: React.FC = () => {
                   {isLiftoff ? 'UP' : 'GO'}
                 </div>
                 <div className="proc-director__visual">
-                  <div className="proc-director__gold" aria-hidden="true" />
-                  <img
-                    src={portraitSrc}
-                    alt="Skikri Hassane engineering director"
-                    className="proc-director__img"
-                    loading="lazy"
-                    decoding="async"
+                  <SpatialPortrait3D
+                    variants={directorVariants}
+                    maxTilt={10}
+                    showCorners
                   />
                 </div>
                 <div className="proc-director__quote">

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { PERSONAL } from '../../data/portfolio-data';
+import { SpatialPortrait3D, type SpatialPortraitVariant } from '../SpatialPortrait3D/SpatialPortrait3D';
 import './ContactSection.css';
 
 type EngagementType = 'FULL-TIME' | 'PFE / INTERN' | 'FREELANCE';
@@ -48,7 +49,29 @@ export const ContactSection: React.FC = () => {
     if (fab) fab.click();
   };
 
-  const portraitSrc = `${import.meta.env.BASE_URL}demos/contact-constellation.webp`;
+  const portraitVariants = useMemo<SpatialPortraitVariant[]>(
+    () => [
+      {
+        id: 'suit',
+        label: '01 · SUIT',
+        backdropSrc: `${import.meta.env.BASE_URL}portrait-suit.webp`,
+        cutoutSrc: `${import.meta.env.BASE_URL}portrait-suit-cutout.png`,
+        alt: 'Skikri Hassane executive suit portrait',
+        theme: 'obsidian',
+        objectPosition: '50% 15%',
+      },
+      {
+        id: 'grad',
+        label: '02 · GRAD',
+        backdropSrc: `${import.meta.env.BASE_URL}portrait-grad-studio.webp`,
+        cutoutSrc: `${import.meta.env.BASE_URL}portrait-cutout.png`,
+        alt: 'Skikri Hassane ENSA Fez 2026 graduation portrait on studio white background',
+        theme: 'studio-white',
+        objectPosition: '50% 18%',
+      },
+    ],
+    []
+  );
 
   return (
     <section
@@ -69,31 +92,31 @@ export const ContactSection: React.FC = () => {
           {/* Left Editorial Portrait / AI Copilot Card */}
           <aside className="contact-card">
             <div className="contact-card__frame" data-reveal="up">
-              <span className="contact-card__badge ed-mono">AI COPILOT PRESENTATION</span>
-              <div className="contact-card__gold" aria-hidden="true" />
-              <img
-                src={portraitSrc}
-                alt="Skikri Hassane"
-                className="contact-card__img"
-                loading="lazy"
-                decoding="async"
-              />
-              <button
-                type="button"
-                className="contact-card__play"
-                onClick={openCopilot}
-                aria-label="Launch Hassane AI Copilot"
-                title="Ask my AI Copilot anything"
+              <SpatialPortrait3D
+                variants={portraitVariants}
+                initialVariantId="suit"
+                maxTilt={12}
+                showCorners
+                showModeToggle
               >
-                ▶
-              </button>
-              <button
-                type="button"
-                className="contact-card__press ed-mono"
-                onClick={openCopilot}
-              >
-                ASK AI COPILOT
-              </button>
+                <span className="contact-card__badge ed-mono">AI COPILOT PRESENTATION</span>
+                <button
+                  type="button"
+                  className="contact-card__play"
+                  onClick={openCopilot}
+                  aria-label="Launch Hassane AI Copilot"
+                  title="Ask my AI Copilot anything"
+                >
+                  ▶
+                </button>
+                <button
+                  type="button"
+                  className="contact-card__press ed-mono"
+                  onClick={openCopilot}
+                >
+                  ASK AI COPILOT
+                </button>
+              </SpatialPortrait3D>
             </div>
 
             <div className="contact-card__foot ed-mono" data-reveal="fade">
