@@ -563,20 +563,31 @@
 
 @media (max-width: 640px) {
   .room-hero {
-    height: 340vh;
+    height: 190vh;
+  }
+  /* Simplify 3D room on phones: keep the crisp 3D panorama centerpiece without cramped side walls */
+  .room-wall:not(.room-wall--back) {
+    display: none;
+  }
+  .room-wall--back {
+    transform: none !important;
   }
   .room-hud {
     grid-template-columns: 1fr;
     justify-items: center;
-    gap: 8px;
-    padding: 10px 12px 68px;
+    gap: 10px;
+    padding: 12px 14px 20px;
   }
   .room-hud__center {
     justify-self: center;
+    font-size: 11px;
   }
   .room-hud__actions {
     justify-self: center;
     margin-right: 0;
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
   }
 }
 

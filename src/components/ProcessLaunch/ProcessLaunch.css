@@ -440,6 +440,33 @@
   }
 }
 
+@media (max-width: 640px) {
+  .proc-launch__top {
+    justify-content: center;
+  }
+  .proc-launch__top-mid,
+  .proc-launch__top-right {
+    display: none;
+  }
+  .proc-director {
+    padding: 16px;
+    gap: 12px;
+  }
+  .proc-director__go {
+    display: none;
+  }
+  .proc-director__visual {
+    width: 100%;
+    max-width: 260px;
+    aspect-ratio: 4 / 4.2;
+    margin-inline: auto;
+    min-height: 260px;
+  }
+  .proc-pad {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .proc-launch__track {
     height: auto;

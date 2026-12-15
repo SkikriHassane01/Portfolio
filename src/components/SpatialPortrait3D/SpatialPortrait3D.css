@@ -286,6 +286,18 @@
   pointer-events: auto;
 }
 
+@media (max-width: 600px) {
+  .spatial-portrait__switcher {
+    top: 12px;
+    right: 50%;
+    transform: translateX(50%) translateZ(44px);
+  }
+  .spatial-portrait__tab {
+    padding: 6px 11px;
+    font-size: 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .spatial-portrait__card {
     transform: none !important;

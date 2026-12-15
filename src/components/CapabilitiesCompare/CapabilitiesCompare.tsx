@@ -36,8 +36,8 @@ const COMPARE_ROWS = [
   },
   {
     label: 'VERIFIED IMPACT',
-    left: 'Lear Corp & 3D Smart Factory Enterprise AI Systems',
-    right: 'Technocolabs Virtual Try-On, Capgemini & Healthcare AI',
+    left: 'Lear Corp PFE (18.50/20) Secure Local RAG & ReAct System',
+    right: 'Technocolabs Virtual Try-On, Capgemini PTA & ENSA Fez Healthcare AI',
     isDot: false,
   },
 ];

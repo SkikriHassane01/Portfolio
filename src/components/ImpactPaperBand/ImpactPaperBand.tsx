@@ -4,32 +4,32 @@ import './ImpactPaperBand.css';
 
 const PROOF_CARDS = [
   {
-    score: '5.0',
-    tag: 'ENTERPRISE GENAI · LEAR CORP',
+    score: '18.5',
+    tag: 'PFE DISTINCTION · LEAR CORP',
     quote:
-      'Engineered an on-premise RAG & ReAct AI agent over production Excel datasets using Mistral-7B, FastAPI, ChromaDB, and React.',
-    author: 'PFE Engineering Lead · Meknes, MA',
-  },
-  {
-    score: '5.0',
-    tag: 'MULTI-AGENT RAG · 3D SMART FACTORY',
-    quote:
-      'Architected an automated course-generation pipeline combining LangChain agents with Chroma & Pinecone hybrid semantic retrieval.',
-    author: 'AI Systems Track · Remote',
+      'Engineered an on-premise RAG & ReAct AI agent over production Excel datasets using Mistral 7B (Ollama), FastAPI, ChromaDB, and React — awarded 18.50/20.',
+    author: 'PFE · Feb – Jul 2026 · Meknes, MA',
   },
   {
     score: '5.0',
     tag: 'COMPUTER VISION · TECHNOCOLABS',
     quote:
-      'Built an end-to-end virtual fashion try-on platform uniting DeepLab segmentation with Stable Diffusion garment synthesis.',
-    author: 'Deep Learning Internship · Remote',
+      'Built an end-to-end virtual fashion try-on Django app uniting DeepLab semantic segmentation with Stable Diffusion garment synthesis.',
+    author: 'Deep Learning Internship · Aug – Oct 2025',
   },
   {
     score: '5.0',
-    tag: 'INDUSTRIAL & CLINICAL ML',
+    tag: 'AUTOMOTIVE DATA · CAPGEMINI',
     quote:
-      'Delivered automated automotive PTA diff tooling at Capgemini and a 6-model clinical diagnostic network at World Wise Solutions.',
-    author: `${EDUCATION[0].institution} · 2021–2026`,
+      'Delivered an automated specification-variation detector and interactive Streamlit PTA comparison platform for industrial automotive datasets.',
+    author: 'Data Analysis Internship · Jun – Jul 2025 · Fez',
+  },
+  {
+    score: '5.0',
+    tag: 'HEALTHCARE AI · ENSA FEZ',
+    quote:
+      'Built a 6-model Scikit-learn multi-pathology clinical diagnostic prototype paired with structured patient diagnostic history tracking.',
+    author: `${EDUCATION[0].institution} · Jul – Oct 2024`,
   },
 ];
 
@@ -90,7 +90,7 @@ export const ImpactPaperBand: React.FC = () => {
                 <span className="paper-band__rating">
                   <span className="paper-band__score">5.0</span>
                   <span className="paper-band__stars" aria-hidden="true">★★★★★</span>
-                  <span className="paper-band__count">ENSA Fez · 5 Roles · 9 Certs</span>
+                  <span className="paper-band__count">ENSA Fez · 4 Roles · 9 Certs</span>
                 </span>
               </div>
               <span className="ed-mono paper-band__badge">PRODUCTION VERIFIED</span>

@@ -89,27 +89,15 @@ export const EDUCATION = [
 export const EXPERIENCES: Experience[] = [
   {
     id: 'lear',
-    period: 'Feb 2026 – Present',
-    role: 'PFE — Intelligent RAG System for Data Analysis with LLMs',
+    period: 'Feb – Jul 2026',
+    role: 'PFE — RAG Data Analysis System (18.50/20)',
     company: 'Lear Corporation',
     location: 'Meknes, Morocco',
     bullets: [
-      'Developing a chatbot based on RAG and a ReAct AI agent for natural language querying, statistical analysis, and visualization from Excel datasets.',
-      'Designing a scalable AI pipeline using FastAPI, ChromaDB, and a local LLM (Mistral 7B via Ollama) with secure inference and React interface.',
+      'Designed an analytical conversational assistant combining Retrieval-Augmented Generation (RAG) and a ReAct AI agent for natural language querying, statistical analysis, and visualization of Excel files.',
+      'Architected a secure local AI pipeline with FastAPI, ChromaDB, and Mistral 7B (via Ollama) under a React interface, guaranteeing data confidentiality and documentary search accuracy.',
     ],
     techTags: ['RAG', 'ReAct Agent', 'FastAPI', 'ChromaDB', 'Mistral 7B', 'Ollama', 'React'],
-  },
-  {
-    id: '3dsf',
-    period: 'Feb 2026 – Present',
-    role: 'PFE — AI System for Automated Course Generation',
-    company: '3D Smart Factory',
-    location: 'Remote',
-    bullets: [
-      'Designing an AI-driven system combining LLMs, RAG pipelines, and AI agents to automatically generate structured and personalized educational content.',
-      'Implementing semantic retrieval using vector databases (Chroma/Pinecone) with full-stack FastAPI + LangChain + React.',
-    ],
-    techTags: ['LLMs', 'RAG', 'AI Agents', 'LangChain', 'Pinecone', 'FastAPI'],
   },
   {
     id: 'technocolabs',
@@ -118,10 +106,10 @@ export const EXPERIENCES: Experience[] = [
     company: 'Technocolabs',
     location: 'Remote',
     bullets: [
-      'Developed a virtual try-on system integrating DeepLab body segmentation with auto-correction and text-to-image garment generation using Stable Diffusion.',
-      'Built a Django web application enabling users to generate realistic clothing visualizations from images and text prompts.',
+      'Developed a virtual try-on pipeline integrating DeepLab semantic segmentation with automatic mask refinement and text-to-image garment generation via Stable Diffusion.',
+      'Built a complete Django web application generating realistic clothing visualizations from reference images and natural language prompts.',
     ],
-    techTags: ['Stable Diffusion', 'DeepLab', 'Computer Vision', 'Django', 'GANs'],
+    techTags: ['Stable Diffusion', 'DeepLab', 'Computer Vision', 'Django', 'PyTorch'],
   },
   {
     id: 'capgemini',
@@ -130,22 +118,22 @@ export const EXPERIENCES: Experience[] = [
     company: 'Capgemini',
     location: 'Fez, Morocco',
     bullets: [
-      'Developed a data analysis tool to automatically detect automotive spring changes.',
-      'Implemented a Streamlit application for automated PTA file comparison, simplifying data import, analysis, and reporting.',
+      'Delivered an automated data analysis tool to detect and track technical specification variations across industrial automotive datasets.',
+      'Deployed an interactive Streamlit application for automated PTA file comparison, optimizing ingestion, validation, and business reporting.',
     ],
-    techTags: ['Python', 'Streamlit', 'Data Analysis', 'Pandas'],
+    techTags: ['Python', 'Streamlit', 'Data Analysis', 'Pandas', 'PTA Diff'],
   },
   {
-    id: 'wws',
+    id: 'ensa-fez',
     period: 'Jul – Oct 2024',
-    role: 'Machine Learning Internship — Healthcare AI',
-    company: 'World Wise Solutions',
-    location: 'Remote',
+    role: 'Initiation Internship — AI Applied to Healthcare',
+    company: 'ENSA Fez',
+    location: 'Fez, Morocco',
     bullets: [
-      'Developed an AI-based medical diagnosis system integrating six machine learning models for disease prediction.',
-      'Designed a patient diagnostic history tracking system.',
+      'Developed a medical diagnostic prototype integrating six supervised learning models (Scikit-learn) for multi-pathology prediction and comparative performance evaluation.',
+      'Designed and implemented a patient diagnostic history tracking module to structure clinical records and prediction results.',
     ],
-    techTags: ['ML Models', 'Flask', 'React', 'Docker', 'Healthcare AI'],
+    techTags: ['Scikit-learn', 'Supervised ML', 'Healthcare AI', 'Flask', 'React'],
   },
 ];
 

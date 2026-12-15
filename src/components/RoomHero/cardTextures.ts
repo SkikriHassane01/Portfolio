@@ -41,10 +41,10 @@ export interface CardMeta {
 export const CARD_META: readonly CardMeta[] = [
   { id: '01', index: '(01)', title: 'SKIKRI HASSANE', subtitle: 'AI & ML Engineer' },
   { id: '02', index: '(02)', title: '70+ SYSTEMS', subtitle: 'AI, GenAI, CV & ML' },
-  { id: '03', index: '(03)', title: 'LEAR CORPORATION', subtitle: 'Mistral-7B RAG & ReAct' },
-  { id: '04', index: '(04)', title: '3D SMART FACTORY', subtitle: 'Multi-Agent Course Pipeline' },
+  { id: '03', index: '(03)', title: 'LEAR CORPORATION', subtitle: 'PFE 18.50/20 · RAG & ReAct' },
+  { id: '04', index: '(04)', title: 'CAPGEMINI', subtitle: 'Automotive PTA Data Tool' },
   { id: '05', index: '(05)', title: 'COMPUTER VISION', subtitle: 'Virtual Try-On & YOLOv8' },
-  { id: '06', index: '(06)', title: '5 AI & ML ROLES', subtitle: '2024 — 2026 Experience' },
+  { id: '06', index: '(06)', title: '4 AI & ML ROLES', subtitle: '2024 — 2026 Experience' },
   { id: '07', index: '(07)', title: '09 CREDENTIALS', subtitle: 'IBM · Stanford · GitHub' },
   { id: '08', index: '(08)', title: 'OPEN FOR 2026', subtitle: 'ENSA Fez · Ready to Ship' },
 ];
@@ -555,7 +555,7 @@ function drawCard03(ctx: CanvasRenderingContext2D): void {
   drawFrameBorder(ctx, C.ruleLight);
 }
 
-// ── CARD 04: (04) 3D SMART FACTORY — Multi-Agent Automated Course Gen ───
+// ── CARD 04: (04) CAPGEMINI — Automotive PTA Data Analysis ──────────────
 function drawCard04(ctx: CanvasRenderingContext2D): void {
   // High-contrast Warm Paper upper half + Obsidian lower blueprint half
   ctx.fillStyle = C.paper;
@@ -568,27 +568,27 @@ function drawCard04(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = C.goldDeep;
   ctx.font = `600 14px ${F.mono}`;
   ctx.textBaseline = 'top';
-  ctx.fillText('(04) 3D SMART FACTORY · PFE 2026', 44, 36);
+  ctx.fillText('(04) CAPGEMINI · FEZ, MOROCCO · 2025', 44, 36);
 
-  drawPill(ctx, 730, 30, '● MULTI-AGENT RAG', C.obsidian, C.obsidian);
+  drawPill(ctx, 730, 30, '● AUTOMOTIVE DATA', C.obsidian, C.obsidian);
 
   // Monumental paper headline
   ctx.fillStyle = C.obsidian;
   ctx.font = `700 110px ${F.display}`;
-  ctx.fillText('AUTOMATED COURSE', 40, 86);
+  ctx.fillText('AUTOMOTIVE PTA', 40, 86);
   ctx.fillStyle = C.goldDeep;
-  ctx.fillText('GENERATION PIPELINE', 40, 196);
+  ctx.fillText('VARIATION ENGINE', 40, 196);
 
-  // Lower dark schematic: 4-stage multi-agent flow
+  // Lower dark schematic: 4-stage pipeline flow
   ctx.fillStyle = C.blue;
   ctx.font = `600 13px ${F.mono}`;
-  ctx.fillText('EXECUTION ARCHITECTURE // AUTONOMOUS ORCHESTRATION', 44, 358);
+  ctx.fillText('EXECUTION ARCHITECTURE // AUTOMATED SPECIFICATION DIFF', 44, 358);
 
   const stages = [
-    { num: '01', name: 'INGEST', sub: 'Docs + Syllabus', accent: C.paper },
-    { num: '02', name: 'VECTOR RAG', sub: 'Chroma & Pinecone', accent: C.gold },
-    { num: '03', name: 'AGENT GRAPH', sub: 'LangChain Planners', accent: C.blue },
-    { num: '04', name: 'SYNTHESIS', sub: 'Personalized Modules', accent: C.goldBright },
+    { num: '01', name: 'INGEST', sub: 'Industrial PTA Files', accent: C.paper },
+    { num: '02', name: 'VALIDATE', sub: 'Schema & Specs Check', accent: C.gold },
+    { num: '03', name: 'DIFF ENGINE', sub: 'Variation Tracking', accent: C.blue },
+    { num: '04', name: 'REPORTING', sub: 'Streamlit QA App', accent: C.goldBright },
   ];
 
   const boxW = 212;
@@ -645,7 +645,7 @@ function drawCard04(ctx: CanvasRenderingContext2D): void {
   // Footer stack
   ctx.fillStyle = C.mutedLight;
   ctx.font = `500 13px ${F.mono}`;
-  ctx.fillText('FASTAPI · LANGCHAIN · CHROMADB · PINECONE · REACT · PERSONALIZED CURRICULUM AI', 44, 636);
+  ctx.fillText('PYTHON · PANDAS · STREAMLIT · AUTOMATED PTA COMPARISON · INDUSTRIAL QA REPORTING', 44, 636);
 
   drawFrameBorder(ctx, C.ruleLight);
 }
@@ -778,7 +778,7 @@ function drawCard05(ctx: CanvasRenderingContext2D): void {
   drawFrameBorder(ctx, C.ruleLight);
 }
 
-// ── CARD 06: (06) 5 AI & ML ROLES — Experience Ledger ───────────────────
+// ── CARD 06: (06) 4 AI & ML ROLES — Experience Ledger ───────────────────
 function drawCard06(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = C.obsidian;
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
@@ -793,50 +793,43 @@ function drawCard06(ctx: CanvasRenderingContext2D): void {
   ctx.fillStyle = C.paper;
   ctx.font = `700 44px ${F.display}`;
   ctx.textAlign = 'right';
-  ctx.fillText('5 AI & ML ROLES', CARD_WIDTH - 44, 24);
+  ctx.fillText('4 AI & ML ROLES', CARD_WIDTH - 44, 24);
   ctx.textAlign = 'left';
 
   const roles = [
     {
       num: '01',
       company: 'LEAR CORPORATION',
-      role: 'PFE · Mistral-7B RAG & ReAct Analytics Agent',
+      role: 'PFE (18.50/20) · Mistral-7B RAG & ReAct Agent',
       date: '2026',
       highlight: true,
     },
     {
       num: '02',
-      company: '3D SMART FACTORY',
-      role: 'PFE · Multi-Agent Automated Course Pipeline',
-      date: '2026',
-      highlight: false,
-    },
-    {
-      num: '03',
       company: 'TECHNOCOLABS',
       role: 'Deep Learning · Virtual Try-On & Stable Diffusion',
       date: '2025',
       highlight: false,
     },
     {
-      num: '04',
+      num: '03',
       company: 'CAPGEMINI',
       role: 'Data Analysis · Automated Automotive PTA Tool',
       date: '2025',
       highlight: false,
     },
     {
-      num: '05',
-      company: 'WORLD WISE SOLUTIONS',
-      role: 'Machine Learning · 6-Model Medical Diagnosis AI',
+      num: '04',
+      company: 'ENSA FEZ',
+      role: 'Healthcare AI · 6-Model Medical Diagnosis',
       date: '2024',
       highlight: false,
     },
   ];
 
-  let ry = 108;
-  const rowH = 104;
-  const rowGap = 12;
+  let ry = 114;
+  const rowH = 128;
+  const rowGap = 16;
 
   for (const r of roles) {
     drawRoundRect(ctx, 44, ry, CARD_WIDTH - 88, rowH, 5);

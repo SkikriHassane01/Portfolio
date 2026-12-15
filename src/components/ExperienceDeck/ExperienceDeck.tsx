@@ -2,27 +2,24 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import gsap from 'gsap';
 import { EXPERIENCES, type Experience } from '../../data/portfolio-data';
 import learImg from '../../assets/experiences/lear-corporation.webp';
-import dsfImg from '../../assets/experiences/3d-smart-factory.webp';
 import technoImg from '../../assets/experiences/technocolabs.webp';
 import capgeminiImg from '../../assets/experiences/capgemini.webp';
-import wwsImg from '../../assets/experiences/world-wise-solutions.webp';
+import healthcareImg from '../../assets/experiences/world-wise-solutions.webp';
 import './ExperienceDeck.css';
 
 const EXP_IMAGES: Record<string, string> = {
   lear: learImg,
-  '3dsf': dsfImg,
   technocolabs: technoImg,
   capgemini: capgeminiImg,
-  wws: wwsImg,
+  'ensa-fez': healthcareImg,
 };
 
 const TICKER_ITEMS = [
-  { primary: 'LEAR CORPORATION', meta: 'Enterprise RAG & ReAct' },
-  { primary: '3D SMART FACTORY', meta: 'Multi-Agent Pipelines' },
+  { primary: 'LEAR CORPORATION', meta: 'PFE RAG & ReAct · 18.50/20' },
   { primary: 'TECHNOCOLABS', meta: 'DeepLab & Stable Diffusion' },
   { primary: 'CAPGEMINI', meta: 'Automotive Data Engineering' },
-  { primary: 'WORLD WISE SOLUTIONS', meta: 'Clinical ML Systems' },
-  { primary: 'ENSA FEZ', meta: 'CS & AI Engineering · 2021–2026' },
+  { primary: 'ENSA FEZ', meta: 'Healthcare AI · 6 ML Models' },
+  { primary: 'CS & AI ENGINEERING', meta: 'ENSA Fez · 2021–2026' },
   { primary: 'PYTORCH · LANGCHAIN · FASTAPI', meta: 'Production AI Stack' },
 ] as const;
 
@@ -275,7 +272,7 @@ export const ExperienceDeck: React.FC = () => {
             <span className="ed-asterisk" /> (02) PRODUCTION EXPERIENCE · CUE ROLL
           </div>
           <h2 id="exp-deck-title" className="exp-deck__title ed-display" data-reveal="up">
-            FIELD-TESTED ACROSS <span className="is-accent">FIVE AI &amp; ML ROLES</span>
+            FIELD-TESTED ACROSS <span className="is-accent">FOUR AI &amp; ML ROLES</span>
           </h2>
         </header>
 

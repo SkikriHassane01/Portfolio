@@ -681,6 +681,18 @@
   }
 }
 
+@media (max-width: 640px) {
+  .exp-deck__head {
+    gap: 12px;
+  }
+  .exp-deck__card {
+    padding: 14px;
+  }
+  .exp-row {
+    padding-block: 14px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .roll-row--out,
   .roll-row--in,

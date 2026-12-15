@@ -168,7 +168,7 @@ export function generatePortfolioReply(rawMessage: string): ChatResponse {
     return {
       intent: 'greeting',
       confidence: scoreIntentConfidence(msg, 0.95),
-      reply: `Hello! I'm **Skikri Copilot**, Hassane's built-in portfolio assistant.\n\nI can answer questions about his **${EXPERIENCES.length} AI & Data internships** (including Lear Corporation & 3D Smart Factory), **${ALL_PROJECTS.length}+ shipped projects**, **${MASTERED_TOOLS.length}+ mastered tools**, certifications, or how to hire him. What would you like to explore?`,
+      reply: `Hello! I'm **Skikri Copilot**, Hassane's built-in portfolio assistant.\n\nI can answer questions about his **${EXPERIENCES.length} AI & Data internships** (including his **18.50/20** PFE at Lear Corporation, Technocolabs, Capgemini & ENSA Fez), **${ALL_PROJECTS.length}+ shipped projects**, **${MASTERED_TOOLS.length}+ mastered tools**, certifications, or how to hire him. What would you like to explore?`,
       quickReplies: [
         'Tell me about his PFE & internships',
         'What tools & frameworks does he master?',
@@ -206,7 +206,7 @@ export function generatePortfolioReply(rawMessage: string): ChatResponse {
     return {
       intent: 'about',
       confidence: scoreIntentConfidence(msg, 0.92),
-      reply: `**${PERSONAL.name}** is a final-year **Computer Science Engineering student at ENSA Fez (2021–2026)** specializing in Artificial Intelligence, Deep Learning, and Generative AI.\n\n- **Focus**: LLM pipelines, RAG architectures, ReAct AI agents, and Computer Vision\n- **Experience**: 5 AI & Data roles across Lear Corporation, 3D Smart Factory, Technocolabs, Capgemini, and World Wise Solutions\n- **Languages**: ${LANGUAGES.map((l) => `${l.name} (${l.level})`).join(', ')}\n- **Status**: ${PERSONAL.availability.label} (${PERSONAL.availability.detail})`,
+      reply: `**${PERSONAL.name}** is a **Computer Science Engineering graduate from ENSA Fez (2021–2026)** specializing in Artificial Intelligence, Deep Learning, and Generative AI.\n\n- **Focus**: LLM pipelines, RAG architectures, ReAct AI agents, and Computer Vision\n- **Experience**: 4 AI & Data internships across Lear Corporation (PFE 18.50/20), Technocolabs, Capgemini, and ENSA Fez (Healthcare AI)\n- **Languages**: ${LANGUAGES.map((l) => `${l.name} (${l.level})`).join(', ')}\n- **Status**: ${PERSONAL.availability.label} (${PERSONAL.availability.detail})`,
       quickReplies: [
         'Tell me about his internships',
         'What are his top projects?',
@@ -445,7 +445,7 @@ export function generatePortfolioReply(rawMessage: string): ChatResponse {
     intent: 'fallback',
     source: 'local',
     confidence: 0.18,
-    reply: `I can help you explore **Hassane Skikri's AI & ML engineering portfolio** — including his **5 AI & Data roles**, **70+ shipped projects**, **76+ mastered tools**, verified certifications, and CV.\n\nTry asking a specific question below or open **Browse All Projects** to inspect his work directly:`,
+    reply: `I can help you explore **Hassane Skikri's AI & ML engineering portfolio** — including his **4 AI & Data internships**, **70+ shipped projects**, **76+ mastered tools**, verified certifications, and CV.\n\nTry asking a specific question below or open **Browse All Projects** to inspect his work directly:`,
     quickReplies: [
       'Who is Hassane Skikri?',
       'Tell me about his PFE & internships',
