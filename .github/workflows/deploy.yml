@@ -1,22 +1,22 @@
-# Official two-job workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+name: Deploy Final Portfolio to GitHub Pages
 
 on:
   push:
     branches: ["main"]
+    paths:
+      - 'final-version/**'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 
 concurrency:
   group: "pages"
   cancel-in-progress: false
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,32 +27,26 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: final-version/package-lock.json
 
       - name: Install dependencies
+        working-directory: final-version
         run: npm ci
 
-      - name: Build
+      - name: Build final portfolio
+        working-directory: final-version
         run: npm run build
         env:
           VITE_WEB3FORMS_KEY: ${{ secrets.WEB3FORMS_KEY || '8cb9e760-0f14-4425-aa35-0c0e03c2fa6c' }}
           VITE_GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || '' }}
           VITE_GEMINI_MODEL: 'gemini-2.5-flash,gemini-3.1-flash-lite-preview,gemini-2.5-flash-lite'
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
+      - name: Add .nojekyll
+        run: touch final-version/dist/.nojekyll
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Deploy to gh-pages branch
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          path: './dist'
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          folder: final-version/dist
+          branch: gh-pages
+          clean: true
