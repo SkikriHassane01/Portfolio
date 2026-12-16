@@ -1,0 +1,604 @@
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   #HERO — 420vh Multi-Phase 3D Perspective Room +
+   WebGL2 Fluid Bayer4 Halftone + 3D Helical Curved Panorama
+   Obsidian (#0B0B0E) · Warm Paper (#EEEDE8) · Burnished Gold (#C5A880) · Stellar Blue (#A8C0E8)
+   ========================================================= */
+
+.room-hero {
+  --room-opening-scale: 0.43;
+  --perspective: calc(min(100vw, 100svh) * 0.95);
+  --depth: calc(var(--perspective) * (1 / var(--room-opening-scale) - 1));
+  --back-z: calc(var(--depth) * -1);
+  --camera-z: 0px;
+  --room-ox: 50%;
+  --room-oy: 50%;
+  --room-progress: 0;
+
+  position: relative;
+  height: 420vh;
+  background: #0B0B0E;
+  color: #EEEDE8;
+}
+
+.room-hero__sticky {
+  position: sticky;
+  top: 66px;
+  height: calc(100svh - 66px);
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0B0B0E;
+}
+
+/* LAYER 0: Razor-sharp WebGL2 Fluid + Dithered Dot-Matrix Field */
+.room-hero__field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.room-hero__field-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* LAYER 1: True CSS 3D Perspective Room */
+.room-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  perspective: var(--perspective);
+  perspective-origin: var(--room-ox) var(--room-oy);
+}
+
+.room-camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.room-wall {
+  position: absolute;
+  backface-visibility: hidden;
+  overflow: hidden;
+  will-change: transform;
+}
+
+/* Hide side walls cleanly once Phase 1 zoom fills the viewport */
+.room-hero[data-wall-filled] .room-wall:not(.room-wall--back) {
+  visibility: hidden;
+}
+
+/* BACK WALL: Transparent aperture revealing live FluidDitherCanvas + WebGL2 3-pass Panorama */
+.room-wall--back {
+  inset: 0;
+  background: transparent;
+  pointer-events: auto;
+  transform: translateZ(calc(var(--camera-z) + var(--back-z)));
+}
+
+.room-panorama-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Shared Tile Architecture for Perspective Room Walls */
+.room-tiles {
+  --tile-unit: min(var(--depth) / 1133, 100svh / 900);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: max(2px, calc(7 * var(--tile-unit)));
+  padding: max(2px, calc(7 * var(--tile-unit)));
+  background: #060608;
+}
+
+.room-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(24 * var(--tile-unit)) calc(28 * var(--tile-unit));
+  overflow: hidden;
+}
+
+.room-tile--obsidian {
+  background: #0B0B0E;
+  color: #EEEDE8;
+}
+
+.room-tile--gold {
+  background: #C5A880;
+  color: #0B0B0E;
+}
+
+.room-tile--paper {
+  background: #EEEDE8;
+  color: #0B0B0E;
+}
+
+.room-tile-caption {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(12 * var(--tile-unit));
+  font-size: max(10px, calc(19 * var(--tile-unit)));
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.room-tile-caption--overline {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 7%;
+  padding-inline: calc(28 * var(--tile-unit));
+}
+
+.room-fit-type,
+.room-ceiling-brand {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.room-fit-type > span,
+.room-ceiling-brand > span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  white-space: nowrap;
+  width: max-content;
+  font-size: max(48px, calc(190 * var(--tile-unit)));
+  line-height: 0.915;
+  letter-spacing: -0.02em;
+}
+
+.room-fit-type--gold {
+  color: #8E7048;
+}
+
+/* CEILING */
+.room-wall--ceiling {
+  inset: 0 0 auto;
+  height: var(--depth);
+  transform-origin: 50% 0%;
+  transform: translateZ(var(--camera-z)) rotateX(-90deg);
+}
+
+.room-tiles--ceiling {
+  --tile-unit: min(100vw / 1600, var(--depth) / 1133);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.65fr);
+}
+
+.room-ceiling-brand {
+  flex: 1 1 0;
+  margin-top: calc(10 * var(--tile-unit));
+}
+
+.room-ceiling-lines {
+  position: absolute;
+  inset: 14% calc(28 * var(--tile-unit)) 4%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(20 * var(--tile-unit));
+}
+
+/* LEFT WALL */
+.room-wall--left {
+  inset: 0 auto 0 0;
+  width: var(--depth);
+  transform-origin: 0% 50%;
+  transform: translateZ(var(--camera-z)) rotateY(90deg);
+}
+
+.room-side-lines {
+  position: absolute;
+  inset: 9% calc(28 * var(--tile-unit)) 4.5%;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3.5%;
+}
+
+/* RIGHT WALL */
+.room-wall--right {
+  inset: 0 0 0 auto;
+  width: var(--depth);
+  transform-origin: 100% 50%;
+  transform: translateZ(var(--camera-z)) rotateY(-90deg);
+}
+
+.room-tiles--right {
+  grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
+}
+
+.room-tile-stack {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: inherit;
+}
+
+.room-tile--badge .room-tile-caption {
+  font-size: max(10px, calc(22 * var(--tile-unit)));
+}
+
+.room-badge-lines {
+  position: absolute;
+  inset: auto calc(24 * var(--tile-unit)) calc(24 * var(--tile-unit));
+  height: 44%;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: calc(12 * var(--tile-unit));
+}
+
+.room-right-copy {
+  position: absolute;
+  inset: 11% auto auto 4%;
+  width: 40%;
+  height: 32%;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 3%;
+}
+
+.room-right__portrait {
+  position: absolute;
+  right: calc(-26 * var(--tile-unit));
+  bottom: 0;
+  height: 76%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom right;
+  filter: drop-shadow(-8px 12px 24px rgba(11, 11, 14, 0.22));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* FLOOR: 4 Monumental Perspective Bands */
+.room-wall--floor {
+  inset: auto 0 0;
+  height: var(--depth);
+  transform-origin: 50% 100%;
+  transform: translateZ(var(--camera-z)) rotateX(90deg);
+  transform-style: preserve-3d;
+}
+
+.room-bands {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: max(2px, calc(6 * var(--depth) / 1133));
+  background: #060608;
+}
+
+.room-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-inline: 2.75%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.room-band > span {
+  flex: none;
+  transform-origin: 0% 50%;
+  font-size: clamp(34px, 6.8vw, 124px);
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+}
+
+.room-band--gold {
+  background: #C5A880;
+  color: #0B0B0E;
+}
+
+.room-band--paper {
+  background: #EEEDE8;
+  color: #0B0B0E;
+}
+
+.room-band--paper-2 {
+  background: #DBD8CE;
+  color: #0B0B0E;
+}
+
+.room-band--obsidian-gold {
+  background: #101016;
+  color: #C5A880;
+}
+
+/* =========================================================
+   LAYER 2: Bottom Editorial HUD Bar (CTAs + Card Telemetry)
+   ========================================================= */
+
+.room-hud {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px clamp(14px, 2.2vw, 32px) 14px;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(11, 11, 14, 0.72) 0%, rgba(11, 11, 14, 0) 100%);
+}
+
+.room-hud__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  color: rgba(238, 237, 232, 0.72);
+  font-size: 10px;
+}
+
+.room-hud__center {
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: rgba(11, 11, 14, 0.76);
+  border: 1px solid rgba(238, 237, 232, 0.18);
+  backdrop-filter: blur(8px);
+  color: rgba(238, 237, 232, 0.85);
+  font-size: 10px;
+}
+
+.room-hud__scroll {
+  letter-spacing: 0.14em;
+  color: rgba(238, 237, 232, 0.72);
+}
+
+.room-hud__telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+}
+
+.room-hud__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #A8C0E8;
+  box-shadow: 0 0 8px rgba(168, 192, 232, 0.7);
+}
+
+.room-hud__idx {
+  font-size: 13px;
+  color: #C5A880;
+}
+
+.room-hud__sep {
+  width: 1px;
+  height: 11px;
+  background: rgba(238, 237, 232, 0.25);
+}
+
+.room-hud__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: end;
+  margin-right: clamp(134px, 11.5vw, 158px);
+  pointer-events: auto;
+}
+
+.room-btn {
+  padding: 8px 14px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  border: 1px solid rgba(238, 237, 232, 0.26);
+  white-space: nowrap;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.room-btn--gold {
+  background: #C5A880;
+  color: #0B0B0E;
+  border-color: #C5A880;
+  font-weight: 600;
+}
+
+.room-btn--gold:hover {
+  background: #D8BE98;
+  transform: translateY(-1px);
+}
+
+.room-btn--ghost {
+  background: rgba(11, 11, 14, 0.78);
+  color: #EEEDE8;
+}
+
+.room-btn--ghost:hover {
+  border-color: #C5A880;
+  color: #C5A880;
+}
+
+/* =========================================================
+   GRACEFUL CSS 3D FALLBACK (when WebGL2 is unavailable)
+   ========================================================= */
+
+.hero-panorama-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-panorama-fallback__layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hero-panorama-fallback__layer.is-back {
+  z-index: 2;
+}
+
+.hero-panorama-fallback__layer.is-front {
+  z-index: 4;
+}
+
+.hero-panorama-fallback__card {
+  position: absolute;
+  width: clamp(220px, 28vw, 440px);
+  aspect-ratio: 1.431;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+  will-change: transform, opacity;
+}
+
+.hero-panorama-fallback__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-panorama-fallback__manifesto {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 0.92;
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: clamp(22px, 3.6vh, 42px);
+  letter-spacing: -0.02em;
+  color: #F3F2ED;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.72);
+}
+
+.hero-panorama-fallback__line.is-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.15em;
+}
+
+.hero-panorama-fallback__line.is-gold {
+  color: #DFC49A;
+}
+
+/* =========================================================
+   RESPONSIVE ADAPTATION
+   ========================================================= */
+
+@media (max-width: 960px) {
+  .room-tiles--right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .room-tile-stack {
+    display: none;
+  }
+  .room-right-copy {
+    inset: 9% 6% auto;
+    width: auto;
+    height: 24%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
+    gap: 4%;
+  }
+  .room-right__portrait {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    height: 64%;
+  }
+  .room-hud {
+    grid-template-columns: 1fr auto;
+  }
+  .room-hud__meta {
+    display: none;
+  }
+  .room-hud__center {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .room-hero {
+    height: 190vh;
+  }
+  /* Simplify 3D room on phones: keep the crisp 3D panorama centerpiece without cramped side walls */
+  .room-wall:not(.room-wall--back) {
+    display: none;
+  }
+  .room-wall--back {
+    transform: none !important;
+  }
+  .room-hud {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 10px;
+    padding: 12px 14px 20px;
+  }
+  .room-hud__center {
+    justify-self: center;
+    font-size: 11px;
+  }
+  .room-hud__actions {
+    justify-self: center;
+    margin-right: 0;
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-hero {
+    height: calc(100svh - 66px);
+  }
+  .room-wall:not(.room-wall--back) {
+    visibility: hidden;
+  }
+  .room-wall--back {
+    transform: none;
+  }
+}

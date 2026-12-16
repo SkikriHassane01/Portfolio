@@ -1,0 +1,167 @@
+/* ─── Certifications — plate archive ─────────────────────────
+   Observations were once catalogued as glass plates in numbered
+   sleeves. Two counter-scrolling rows, speed driven by scroll velocity. */
+
+.certs-section {
+  position: relative;
+  width: 100%;
+  padding: 9vh 0;
+  overflow: hidden;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+.certs-header {
+  padding: 0 6vw;
+  max-width: 640px;
+  margin-bottom: 4vh;
+}
+
+.certs-designation {
+  color: var(--clr-accent);
+  margin-bottom: 14px;
+}
+
+.certs-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--clr-text);
+}
+
+.certs-title em {
+  font-style: italic;
+  color: var(--clr-accent);
+}
+
+/* ─── Rows ───────────────────────────────────────────────── */
+.certs-archive {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* Fade the strip into the page edges rather than cutting it. */
+  -webkit-mask-image: linear-gradient(
+    to right, transparent, #000 9%, #000 91%, transparent
+  );
+  mask-image: linear-gradient(
+    to right, transparent, #000 9%, #000 91%, transparent
+  );
+}
+
+.plate-row {
+  overflow: hidden;
+}
+
+.plate-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  will-change: transform;
+}
+
+/* ─── A single plate ─────────────────────────────────────── */
+.plate {
+  display: flex;
+  align-items: stretch;
+  width: 340px;
+  flex-shrink: 0;
+  border: 1px solid var(--clr-border);
+  border-radius: 3px; /* plates are square-cornered objects */
+  background: rgba(var(--clr-bg-rgb), 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+
+.plate-row:hover .plate:hover {
+  border-color: var(--clr-accent);
+  transform: translateY(-3px);
+}
+
+/* The sleeve edge — a plate held in its sleeve. */
+.plate-edge {
+  width: 5px;
+  flex-shrink: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--clr-accent) 0 3px,
+    transparent 3px 8px
+  );
+  opacity: 0.45;
+  border-radius: 3px 0 0 3px;
+}
+
+.plate-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.plate-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  min-width: 0;
+  flex: 1;
+}
+
+.plate-top-row,
+.plate-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.plate-designation {
+  color: var(--clr-accent-2);
+  letter-spacing: 0.2em;
+}
+
+.plate-verify {
+  color: var(--clr-accent);
+  font-size: 0.62rem;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.plate-link:hover .plate-verify {
+  opacity: 1;
+}
+
+.plate-title {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--clr-text);
+}
+
+.plate-issuer {
+  color: var(--clr-text-dim);
+  opacity: 0.75;
+  letter-spacing: 0.1em;
+}
+
+.plate-date {
+  font-size: 0.62rem;
+  opacity: 0.6;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .certs-section { padding: 80px 0; }
+  .plate { width: 280px; }
+}
+
+@media (max-width: 400px) {
+  .plate {
+    width: 240px;
+  }
+  .plate-body {
+    padding: 14px 16px;
+  }
+}

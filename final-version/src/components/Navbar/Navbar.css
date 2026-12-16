@@ -1,0 +1,200 @@
+/* ─── Floating Vertical Navbar ───────────────────────────── */
+.vertical-navbar {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-150%);
+  z-index: 1000;
+  border-radius: 40px; /* Fully rounded capsule collapsed */
+  padding: 24px 0; /* Zero horizontal padding so content spans full width */
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              border-radius 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.4s var(--ease-out);
+  width: 52px; /* Sized exactly as template collapsed state */
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(18, 17, 16, 0.85); /* Solid dark capsule background */
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  will-change: transform, opacity, width, border-radius;
+}
+
+[data-theme='light'] .vertical-navbar {
+  background: rgba(245, 245, 247, 0.95);
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Visibility toggled by ScrollTrigger */
+.vertical-navbar.nav-visible {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Expanding Sidebar Hover state */
+.vertical-navbar:hover {
+  width: 240px; /* Expands to full details width */
+  padding: 24px 0; /* Maintain zero horizontal padding */
+  border-radius: 28px; /* Transitions to rounded rectangle on expand */
+}
+
+/* Items List Stack */
+.nav-items-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Elegant spacing between items */
+  width: 100%;
+}
+
+/* Individual Item link button */
+.nav-item {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  height: 32px; /* Sized to perfectly frame text and pills */
+  width: 100%;
+  padding: 0;
+  text-decoration: none;
+  justify-content: flex-start; /* Left aligned layout */
+}
+
+/* Active Highlight Capsule Wrapper (Wraps number only collapsed, stretches expanded) */
+.active-capsule {
+  position: absolute;
+  left: 8px; /* Safe padding from left edge */
+  right: 8px; /* Safe padding from right edge */
+  top: 4px;
+  bottom: 4px;
+  border: 1px solid var(--clr-accent);
+  border-radius: 12px;
+  pointer-events: none;
+  background: rgba(197, 168, 128, 0.08);
+  z-index: 1;
+  animation: capsuleEntry 0.3s var(--ease-out) forwards;
+}
+
+[data-theme='light'] .active-capsule {
+  background: rgba(197, 168, 128, 0.12);
+}
+
+@keyframes capsuleEntry {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Number Label - Fixed 52px width centers numbers perfectly in collapsed state */
+.nav-num {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.3s var(--ease-out);
+  width: 52px; /* Matches collapsed vertical-navbar width */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  flex-shrink: 0;
+}
+
+[data-theme='light'] .nav-num {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.nav-item:hover .nav-num {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='light'] .nav-item:hover .nav-num {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.nav-item.active .nav-num {
+  color: var(--clr-accent);
+}
+
+/* Side details (line and text) - Hidden by default, slides out on hover */
+.nav-details {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateX(-12px);
+  white-space: nowrap;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 2;
+  margin-left: 0; /* Positioned directly relative to the 52px wide number slot */
+}
+
+.vertical-navbar:hover .nav-details {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.nav-divider {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.15);
+  letter-spacing: -0.05em;
+  transition: color 0.3s var(--ease-out);
+}
+
+[data-theme='light'] .nav-divider {
+  color: rgba(0, 0, 0, 0.1);
+}
+
+.nav-item:hover .nav-divider {
+  color: rgba(197, 168, 128, 0.6);
+}
+
+.nav-item.active .nav-divider {
+  color: var(--clr-accent);
+}
+
+.nav-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.4);
+  transition: color 0.3s var(--ease-out);
+}
+
+[data-theme='light'] .nav-label {
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.nav-item:hover .nav-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='light'] .nav-item:hover .nav-label {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+.nav-item.active .nav-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='light'] .nav-item.active .nav-label {
+  color: rgba(0, 0, 0, 0.9);
+}
+
+/* ─── Responsive Breakpoints ────────────────────────────── */
+@media (max-width: 768px) {
+  /* Hide vertical navigation bar completely on mobile for optimal screen space */
+  .vertical-navbar {
+    display: none !important;
+  }
+}

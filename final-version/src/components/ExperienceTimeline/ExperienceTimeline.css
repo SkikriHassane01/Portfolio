@@ -1,0 +1,62 @@
+/* ─── Experience — 3D Interactive Timeline ───────────────────────────── */
+
+.experience-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 4vw;
+  overflow: hidden;
+}
+
+/* ─── Header ─────────────────────────────────────────────── */
+.experience-header {
+  max-width: 1200px;
+  margin: 0 auto 40px auto;
+  text-align: center;
+  z-index: 10;
+}
+
+.experience-eyebrow {
+  margin-bottom: 12px;
+  color: var(--clr-accent);
+}
+
+.experience-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--clr-text);
+  margin-bottom: 12px;
+}
+
+.experience-title em {
+  font-style: italic;
+  color: var(--clr-accent);
+}
+
+.experience-subtitle {
+  font-size: 0.95rem;
+  color: var(--clr-text-dim);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ─── Timeline Wrapper ───────────────────────────────────── */
+.experience-timeline-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .experience-section {
+    padding: 60px 2vw;
+  }
+}

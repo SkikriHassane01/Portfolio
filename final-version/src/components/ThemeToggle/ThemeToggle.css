@@ -1,0 +1,204 @@
+/* ─── Theme Toggle Button (Transparent, Floating) ────────── */
+.theme-toggle {
+  position: fixed;
+  top: 36px;
+  right: 36px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+  box-shadow: none;
+  transition: transform 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle:focus-visible .toggle-ring {
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.6);
+}
+
+/* ─── Icon and Orbit Container ───────────────────────────── */
+.toggle-icon-container {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Orbiting Ring (Centered around icon) ────────────────── */
+.toggle-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.2px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+  transition: border-color 0.5s ease;
+  animation: ringOrbit 25s linear infinite;
+}
+
+.theme-light .toggle-ring {
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+@keyframes ringOrbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Dashed orbital detail */
+.toggle-ring::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 0.8px dashed rgba(255, 255, 255, 0.08);
+  animation: ringOrbit 40s linear infinite reverse;
+}
+
+.theme-light .toggle-ring::before {
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* ─── Central Celestial Icon ─────────────────────────────── */
+.toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.celestial-svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+/* Bouncy rotational intro on change */
+.theme-dark .toggle-icon svg {
+  animation: moonIntro 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.theme-light .toggle-icon svg {
+  animation: sunIntro 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes moonIntro {
+  from {
+    transform: rotate(-60deg) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0deg) scale(1.0);
+    opacity: 1;
+  }
+}
+
+@keyframes sunIntro {
+  from {
+    transform: rotate(90deg) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0deg) scale(1.0);
+    opacity: 1;
+  }
+}
+
+/* Night mode — moonlight glow */
+.theme-dark .toggle-icon {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.35));
+}
+
+/* Day mode — warm sunlight glow */
+.theme-light .toggle-icon {
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.5));
+}
+
+.theme-toggle:hover .toggle-icon {
+  transform: scale(1.1);
+}
+
+.theme-light:hover .toggle-icon svg {
+  transform: rotate(45deg);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-toggle:active .toggle-icon {
+  transform: scale(0.9);
+}
+
+/* ─── DAY / NIGHT Label (Bottom) ─────────────────────────── */
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  margin-right: -0.25em; /* offsets tracking on last letter */
+  transition: color 0.5s ease;
+}
+
+.label-day,
+.label-night {
+  opacity: 0.3;
+  transition: opacity 0.5s ease, color 0.5s ease;
+}
+
+.label-active {
+  opacity: 1.0;
+  font-weight: 900;
+}
+
+.label-slash {
+  opacity: 0.2;
+  font-weight: 300;
+}
+
+/* Night theme label text colors */
+.theme-dark .toggle-label {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.theme-dark .label-active {
+  color: #FFFFFF;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
+}
+
+/* Day theme label text colors */
+.theme-light .toggle-label {
+  color: rgba(30, 27, 24, 0.4);
+}
+
+.theme-light .label-active {
+  color: #1E1B18; /* Bold dark espresso */
+}
+
+@media (max-width: 600px) {
+  .theme-toggle {
+    top: 20px;
+    right: 20px;
+    transform: scale(0.85);
+    transform-origin: top right;
+  }
+
+  .theme-toggle:hover .toggle-icon {
+    transform: scale(1.05);
+  }
+}
+

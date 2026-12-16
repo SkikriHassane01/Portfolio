@@ -1,0 +1,75 @@
+.pixel-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--paper);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.56s cubic-bezier(0.87, 0, 0.13, 1);
+  will-change: clip-path;
+}
+
+.pixel-loader.is-leaving {
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+}
+
+.pixel-loader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.pixel-loader__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 14px);
+  grid-template-rows: repeat(3, 14px);
+  gap: 4px;
+}
+
+.pixel-loader__cell {
+  background: var(--paper);
+  transform: scale(0);
+  animation: pl-snake 1.4s linear infinite backwards;
+}
+
+.pixel-loader__cell.is-accent {
+  background: var(--accent);
+}
+
+/* Snake order matching tovmach.com */
+.pixel-loader__grid > :nth-child(1) { animation-delay: 0s; }
+.pixel-loader__grid > :nth-child(2) { animation-delay: 0.08s; }
+.pixel-loader__grid > :nth-child(3) { animation-delay: 0.16s; }
+.pixel-loader__grid > :nth-child(6) { animation-delay: 0.24s; }
+.pixel-loader__grid > :nth-child(5) { animation-delay: 0.32s; }
+.pixel-loader__grid > :nth-child(4) { animation-delay: 0.40s; }
+.pixel-loader__grid > :nth-child(7) { animation-delay: 0.48s; }
+.pixel-loader__grid > :nth-child(8) { animation-delay: 0.56s; }
+.pixel-loader__grid > :nth-child(9) { animation-delay: 0.64s; }
+
+@keyframes pl-snake {
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  14% { transform: scale(1); }
+  52% { transform: scale(1); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 1); }
+  66%, 100% { transform: scale(0); }
+}
+
+.pixel-loader__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pixel-loader__brand {
+  color: var(--paper-muted);
+}
+
+.pixel-loader__pct {
+  color: var(--accent);
+  font-size: 16px;
+}

@@ -1,0 +1,31 @@
+/* ─── SkyField ───────────────────────────────────────────────
+   Fixed behind everything. The wrapper carries a static gradient that
+   stands in when WebGL is unavailable or reduced motion is set — the
+   canvas simply paints over it when it runs. */
+.skyfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%,
+      rgba(168, 192, 232, 0.07), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 20% 100%,
+      rgba(232, 168, 124, 0.05), transparent 60%),
+    var(--clr-bg);
+}
+
+.skyfield-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+[data-theme='light'] .skyfield {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%,
+      rgba(62, 92, 138, 0.05), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 20% 100%,
+      rgba(181, 101, 46, 0.04), transparent 60%),
+    var(--clr-bg);
+}
