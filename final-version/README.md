@@ -1,4 +1,12 @@
-# Skikri Hassane — AI & Machine Learning Portfolio
+# Skikri Hassane — AI & Machine Learning Portfolio (Final Version)
+
+> **Live Demo:** **[https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/](https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/)**
+
+<div align="center">
+  <a href="https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/">
+    <img src="../assets/final-preview.png" alt="Skikri Hassane — Final Version Portfolio Preview" width="880" />
+  </a>
+</div>
 
 An immersive, scroll-driven portfolio built with React 19, TypeScript, Vite, GSAP, and Lenis — uniting all projects, technical tools, verified credentials, and an interactive AI Portfolio Copilot in one place.
 
@@ -37,8 +45,8 @@ Copy `.env.example` to `.env.local` for local customization, or add repository s
 ## Local Development
 
 ```bash
-git clone https://github.com/SkikriHassane01/SkikriHassane-Main-Portfolio.git
-cd SkikriHassane-Main-Portfolio
+git clone https://github.com/SkikriHassane01/Hassane_Portfolio_With_Chatbot.git
+cd Hassane_Portfolio_With_Chatbot/final-version
 npm install
 npm run dev
 ```

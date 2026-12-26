@@ -9,7 +9,7 @@
 
 A modern, responsive portfolio website with an integrated AI-powered chatbot built using React, Tailwind CSS, and Flask. The chatbot utilizes a hybrid approach combining TensorFlow for intent classification and Azure OpenAI for advanced responses.
 
-![Portfolio Website Preview](https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWIyYzI4aXZkNWJmbGJtZWxkc3Rxb2hoNWVoNHBpdWFqenk3eXBmbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/vokeEQ13s71BdYpySM/giphy.gif)
+![Portfolio Website Preview](../assets/v1-preview.png)
 
 ## 📋 Table of Contents
 
