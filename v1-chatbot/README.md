@@ -1,4 +1,4 @@
-# [Portfolio Website with AI Chatbot](https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/)
+# [Portfolio Website with AI Chatbot](https://skikrihassane01.github.io/Portfolio/)
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -146,7 +146,7 @@ Built with several components:
 ### Clone the Repository
 
 ```bash
-git clone https://github.com/SkikriHassane01/Hassane_Portfolio_With_Chatbot.git
+git clone https://github.com/SkikriHassane01/Portfolio.git
 cd portfolio-website
 ```
 
@@ -225,7 +225,7 @@ This project is licensed under the MIT license - see the [LICENSE](LICENSE) file
 
 Email: `hassaneskikri@gmail.com`
 
-Project Link: [Here](https://github.com/SkikriHassane01/Hassane_Portfolio_With_Chatbot)
+Project Link: [Here](https://github.com/SkikriHassane01/Portfolio)
 
 ---
 

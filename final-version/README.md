@@ -1,9 +1,9 @@
 # Skikri Hassane — AI & Machine Learning Portfolio (Final Version)
 
-> **Live Demo:** **[https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/](https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/)**
+> **Live Demo:** **[https://skikrihassane01.github.io/Portfolio/](https://skikrihassane01.github.io/Portfolio/)**
 
 <div align="center">
-  <a href="https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/">
+  <a href="https://skikrihassane01.github.io/Portfolio/">
     <img src="../assets/final-preview.png" alt="Skikri Hassane — Final Version Portfolio Preview" width="880" />
   </a>
 </div>
@@ -45,8 +45,8 @@ Copy `.env.example` to `.env.local` for local customization, or add repository s
 ## Local Development
 
 ```bash
-git clone https://github.com/SkikriHassane01/Hassane_Portfolio_With_Chatbot.git
-cd Hassane_Portfolio_With_Chatbot/final-version
+git clone https://github.com/SkikriHassane01/Portfolio.git
+cd Portfolio/final-version
 npm install
 npm run dev
 ```

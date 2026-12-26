@@ -4,7 +4,7 @@
 
 **Evolution of my personal engineering portfolio — from a full-stack React + Flask/TensorFlow chatbot app (`v1`) to a Swiss-editorial WebGL2 experience with a hybrid Gemini AI Copilot (`final`).**
 
-[![Live Portfolio](https://img.shields.io/badge/Live_Demo-Visit_Final_Portfolio-10B981?style=for-the-badge&logo=githubpages&logoColor=white)](https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/)
+[![Live Portfolio](https://img.shields.io/badge/Live_Demo-Visit_Final_Portfolio-10B981?style=for-the-badge&logo=githubpages&logoColor=white)](https://skikrihassane01.github.io/Portfolio/)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](final-version/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](final-version/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](final-version/)
@@ -16,11 +16,11 @@
 
 ## Final Version — Swiss-Editorial WebGL2 Portfolio & AI Copilot
 
-> **Live Site:** **[https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/](https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/)**
+> **Live Site:** **[https://skikrihassane01.github.io/Portfolio/](https://skikrihassane01.github.io/Portfolio/)**
 > Source: [`final-version/`](final-version/) · Docs: [`final-version/README.md`](final-version/README.md)
 
 <div align="center">
-  <a href="https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/">
+  <a href="https://skikrihassane01.github.io/Portfolio/">
     <img src="assets/final-preview.png" alt="Skikri Hassane — Final Version Portfolio Preview" width="900" />
   </a>
 </div>
@@ -77,14 +77,14 @@ npm run dev
 | **AI Assistant** | Client-side Copilot + **Gemini 2.5 Flash** fallback | Flask API + **TensorFlow** intent model + **Azure OpenAI** |
 | **Backend Required** | None — 100% static GitHub Pages deploy | Flask REST API (Dockerized) |
 | **Projects & Data** | 70-project archive, 76+ tools matrix, video demos | Classic project cards & skills grid |
-| **Live Deployment** | [GitHub Pages (Live)](https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/) | Archived in [`v1-chatbot/`](v1-chatbot/) |
+| **Live Deployment** | [GitHub Pages (Live)](https://skikrihassane01.github.io/Portfolio/) | Archived in [`v1-chatbot/`](v1-chatbot/) |
 
 ---
 
 ## Repository Structure
 
 ```text
-Hassane_Portfolio_With_Chatbot/
+Portfolio/
 ├── assets/
 │   ├── final-preview.png      # Live screenshot of the Final Version portfolio
 │   └── v1-preview.png         # Live screenshot of the v1 Chatbot portfolio
@@ -109,6 +109,6 @@ Hassane_Portfolio_With_Chatbot/
 
 **Skikri Hassane** — AI & Machine Learning Engineer
 
-[![Live Portfolio](https://img.shields.io/badge/Portfolio-Live_Site-10B981?style=flat-square&logo=googlechrome&logoColor=white)](https://skikrihassane01.github.io/Hassane_Portfolio_With_Chatbot/)
+[![Live Portfolio](https://img.shields.io/badge/Portfolio-Live_Site-10B981?style=flat-square&logo=googlechrome&logoColor=white)](https://skikrihassane01.github.io/Portfolio/)
 [![GitHub](https://img.shields.io/badge/GitHub-SkikriHassane01-181717?style=flat-square&logo=github)](https://github.com/SkikriHassane01)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Hassane_Skikri-0A66C2?style=flat-square&logo=linkedin)](https://www.linkedin.com/in/hassane-skikri/)

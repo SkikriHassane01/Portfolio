@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/Hassane_Portfolio_With_Chatbot/',
+  base: '/Portfolio/',
   build: {
     rolldownOptions: {
       output: {
